@@ -1,0 +1,598 @@
+---
+import { Icon } from 'astro-icon/components';
+import { site } from '../data/site';
+
+const faqData = site.faq;
+
+const visualIcons = [
+  "lucide:file-check-2",
+  "lucide:chart-no-axes-combined",
+  "lucide:folder-sync",
+  "lucide:database",
+  "lucide:calendar-clock",
+  "lucide:headset"
+];
+
+const faqs = faqData.items.map((item, i) => ({
+  question: item.q,
+  answer: item.a,
+  icon: visualIcons[i] ?? "lucide:info"
+}));
+
+const totalLabel = String(faqs.length).padStart(2, '0');
+---
+
+<section
+  id={faqData.id}
+  class="faq-section relative isolate overflow-hidden bg-[#F4F7FD] py-24 sm:py-32 lg:py-36"
+  data-faq-section
+  aria-labelledby="faq-titulo"
+>
+  <!-- FONDO (degradados radiales: sin blur pesado) -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+    <div class="faq-orb faq-orb-a absolute -right-40 -top-48 size-[650px] rounded-full"></div>
+    <div class="faq-orb faq-orb-b absolute -bottom-48 -left-40 size-[650px] rounded-full"></div>
+    <div class="faq-orb faq-orb-c absolute left-1/2 top-1/2 size-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full"></div>
+
+    <div
+      class="absolute inset-0 opacity-[0.045]"
+      style="background-image: linear-gradient(rgba(30,64,175,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(30,64,175,.35) 1px, transparent 1px); background-size: 48px 48px;"
+    ></div>
+
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/70 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-200 to-transparent"></div>
+  </div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+    <!-- ENCABEZADO -->
+    <header class="faq-reveal mx-auto mb-16 max-w-4xl text-center lg:mb-20">
+
+      <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-indigo-200 bg-white px-5 py-2.5 shadow-[0_8px_25px_-12px_rgba(30,64,175,0.2)]">
+        <span class="relative flex size-2.5" aria-hidden="true">
+          <span class="faq-ping absolute inline-flex size-full rounded-full bg-indigo-500 opacity-50"></span>
+          <span class="relative size-2.5 rounded-full bg-indigo-600"></span>
+        </span>
+        <span class="text-[11px] font-extrabold tracking-[0.22em] text-indigo-800 sm:text-xs">
+          CENTRO DE AYUDA
+        </span>
+      </div>
+
+      <h2 id="faq-titulo" class="text-4xl font-extrabold leading-[1.12] tracking-[-0.045em] text-[#101C38] sm:text-5xl lg:text-[4rem]">
+        Todo lo que necesita
+        <br />
+        <span class="bg-gradient-to-r from-indigo-700 via-blue-700 to-sky-600 bg-clip-text text-transparent">
+          saber sobre SpiraGrados.
+        </span>
+      </h2>
+
+      <p class="mx-auto mt-7 max-w-2xl text-base font-medium leading-8 text-[#3f4d63] sm:text-lg">
+        Resolvemos las principales consultas sobre nuestra solución y cómo puede ayudar a su universidad a gestionar sus procesos académicos.
+      </p>
+
+      <div class="mx-auto mt-8 h-1 w-20 rounded-full bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400" aria-hidden="true"></div>
+    </header>
+
+    <!-- CONTENIDO -->
+    <div class="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16 xl:gap-20">
+
+      <!-- COLUMNA IZQUIERDA -->
+      <aside class="faq-reveal faq-reveal-left lg:sticky lg:top-28">
+
+        <!-- PANEL PRINCIPAL -->
+        <div class="faq-info-panel relative overflow-hidden rounded-[30px] border border-blue-900/10 bg-[#101D3A] p-7 shadow-[0_30px_80px_-25px_rgba(15,35,75,0.38)] sm:rounded-[34px] sm:p-9">
+
+          <div class="faq-glow-blue pointer-events-none absolute -right-28 -top-28 size-96 rounded-full" aria-hidden="true"></div>
+          <div class="faq-glow-violet pointer-events-none absolute -bottom-36 -left-24 size-80 rounded-full" aria-hidden="true"></div>
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/[0.13] via-transparent to-violet-500/[0.12]" aria-hidden="true"></div>
+
+          <div class="relative z-10">
+
+            <div class="flex items-center justify-between">
+              <span class="rounded-full border border-blue-200/30 bg-blue-400/15 px-3.5 py-2 text-[11px] font-extrabold tracking-[0.18em] text-blue-100">
+                SPIRAGRADOS
+              </span>
+              <Icon name="lucide:sparkles" class="size-5 text-sky-300" aria-hidden="true" />
+            </div>
+
+            <!-- ILUSTRACIÓN (decorativa) -->
+            <div class="faq-illustration relative mx-auto my-9 flex h-[190px] max-w-[300px] items-center justify-center" aria-hidden="true">
+
+              <div class="absolute size-[174px] rounded-full border border-blue-200/20"></div>
+              <div class="faq-ring-spin absolute size-[138px] rounded-full border border-dashed border-blue-200/35"></div>
+              <div class="faq-icon-glow absolute size-[160px] rounded-full"></div>
+
+              <div class="faq-main-icon relative flex size-[94px] items-center justify-center rounded-[28px] border border-blue-200/35 bg-gradient-to-br from-blue-400/35 to-indigo-600/40">
+                <Icon name="lucide:graduation-cap" class="size-12 text-sky-200" aria-hidden="true" />
+              </div>
+
+              <div class="faq-float absolute left-3 top-6 flex size-11 items-center justify-center rounded-2xl border border-white/20 bg-[#253C65] text-blue-100 shadow-xl">
+                <Icon name="lucide:file-check-2" class="size-5" aria-hidden="true" />
+              </div>
+
+              <div class="faq-float faq-float-delay absolute bottom-5 right-3 flex size-12 items-center justify-center rounded-2xl border border-white/20 bg-[#302B60] text-violet-100 shadow-xl">
+                <Icon name="lucide:shield-check" class="size-6" aria-hidden="true" />
+              </div>
+
+              <div class="faq-dot absolute right-12 top-4 size-2 rounded-full bg-sky-300"></div>
+              <div class="faq-dot faq-dot-violet absolute bottom-7 left-12 size-1.5 rounded-full bg-violet-300"></div>
+            </div>
+
+            <p class="text-[11px] font-extrabold uppercase tracking-[0.22em] text-sky-200">
+              Estamos aquí para ayudarle
+            </p>
+
+            <h3 class="mt-3 text-2xl font-extrabold leading-tight tracking-tight text-white sm:text-3xl">
+              Una gestión más clara comienza con la información correcta.
+            </h3>
+
+            <p class="mt-4 text-sm font-medium leading-7 text-slate-200">
+              Conozca cómo nuestra solución puede adaptarse a los procesos y necesidades de su institución.
+            </p>
+
+            <div class="my-7 h-px bg-gradient-to-r from-blue-300/40 via-white/20 to-transparent" aria-hidden="true"></div>
+
+            <div class="flex items-center gap-3">
+              <div class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-sky-300" aria-hidden="true">
+                <Icon name="lucide:headset" class="size-5" aria-hidden="true" />
+              </div>
+              <div>
+                <p class="text-sm font-bold text-white">Acompañamiento institucional</p>
+                <p class="mt-1 text-xs font-medium text-slate-200">Atención durante la implementación</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INDICADORES -->
+        <div class="faq-stats mt-5 grid grid-cols-2 gap-4">
+
+          <div class="faq-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(15,35,75,0.25)]">
+            <div class="mb-3 flex size-10 items-center justify-center rounded-xl bg-blue-50 text-blue-700" aria-hidden="true">
+              <Icon name="lucide:building-2" class="size-5" aria-hidden="true" />
+            </div>
+            <p class="text-sm font-extrabold text-[#101C38]">Universidades</p>
+            <p class="mt-1 text-xs font-semibold leading-relaxed text-slate-600">Enfoque institucional</p>
+          </div>
+
+          <div class="faq-stat rounded-2xl border border-slate-200 bg-white p-5 shadow-[0_12px_30px_-20px_rgba(15,35,75,0.25)]">
+            <div class="mb-3 flex size-10 items-center justify-center rounded-xl bg-violet-50 text-violet-700" aria-hidden="true">
+              <Icon name="lucide:settings-2" class="size-5" aria-hidden="true" />
+            </div>
+            <p class="text-sm font-extrabold text-[#101C38]">Adaptabilidad</p>
+            <p class="mt-1 text-xs font-semibold leading-relaxed text-slate-600">Según cada institución</p>
+          </div>
+
+        </div>
+      </aside>
+
+      <!-- COLUMNA DERECHA -->
+      <div class="faq-reveal faq-reveal-right min-w-0">
+
+        <!-- TÍTULO -->
+        <div class="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p class="text-xs font-extrabold tracking-[0.2em] text-indigo-800">
+              INFORMACIÓN IMPORTANTE
+            </p>
+            <h3 class="mt-2 text-2xl font-extrabold tracking-tight text-[#101C38] sm:text-3xl">
+              {faqData.title}
+            </h3>
+            <p class="mt-2 text-sm font-medium text-slate-600">
+              Encuentre respuestas a sus principales consultas.
+            </p>
+          </div>
+
+          <span class="inline-flex w-fit items-center gap-2 rounded-full border border-indigo-200 bg-white px-4 py-2.5 text-xs font-extrabold text-indigo-800 shadow-sm">
+            <Icon name="lucide:message-circle-question" class="size-4" aria-hidden="true" />
+            {totalLabel} preguntas
+          </span>
+        </div>
+
+        <!-- ACORDEÓN -->
+        <div class="space-y-4">
+
+          {faqs.map((faq, i) => (
+            <details
+              class="faq-item group relative overflow-hidden rounded-[20px] border border-slate-200 bg-white shadow-[0_8px_25px_-18px_rgba(15,35,75,0.3)] open:border-indigo-300 open:shadow-[0_18px_40px_-18px_rgba(79,70,229,0.2)]"
+              open={i === 0}
+            >
+              <div class="absolute inset-y-5 left-0 w-[4px] origin-center scale-y-0 rounded-r-full bg-gradient-to-b from-indigo-600 to-sky-400 transition-transform duration-300 group-open:scale-y-100" aria-hidden="true"></div>
+
+              <summary class="faq-summary flex cursor-pointer list-none items-center gap-3.5 p-5 sm:gap-4 sm:p-6 [&::-webkit-details-marker]:hidden">
+
+                <span class="faq-number flex size-10 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-xs font-extrabold text-slate-700 group-open:border-indigo-600 group-open:bg-indigo-600 group-open:text-white" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+
+                <span class="min-w-0 flex-1 text-[15px] font-extrabold leading-relaxed text-[#14213D] group-open:text-indigo-800 sm:text-base">
+                  {faq.question}
+                </span>
+
+                <span class="faq-chevron flex size-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-600 group-open:rotate-180 group-open:border-indigo-600 group-open:bg-indigo-600 group-open:text-white" aria-hidden="true">
+                  <Icon name="lucide:chevron-down" class="size-[18px]" aria-hidden="true" />
+                </span>
+              </summary>
+
+              <div class="faq-answer">
+                <div class="mx-5 border-t border-slate-200 sm:mx-6" aria-hidden="true"></div>
+
+                <div class="flex gap-3.5 px-5 pb-6 pt-5 sm:gap-4 sm:px-6 sm:pb-7">
+                  <div class="mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-xl border border-indigo-100 bg-indigo-50 text-indigo-700" aria-hidden="true">
+                    <Icon name={faq.icon} class="size-[17px]" aria-hidden="true" />
+                  </div>
+
+                  <p class="text-sm font-medium leading-7 text-[#3f4d63] sm:text-[15px]">
+                    {faq.answer}
+                  </p>
+                </div>
+              </div>
+            </details>
+          ))}
+
+        </div>
+
+        <!-- NOTA -->
+        <div class="faq-note mt-7 flex items-start gap-3.5 rounded-2xl border border-blue-200 bg-[#EAF2FF] p-5">
+          <div class="flex size-10 shrink-0 items-center justify-center rounded-xl border border-blue-100 bg-white text-blue-700 shadow-sm" aria-hidden="true">
+            <Icon name="lucide:info" class="size-[18px]" aria-hidden="true" />
+          </div>
+          <p class="pt-0.5 text-[13px] font-semibold leading-6 text-[#2b3a50] sm:text-sm">
+            La implementación y configuración de SpiraGrados se definen de acuerdo con los requerimientos y características de cada institución.
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CIERRE -->
+    <div class="faq-reveal mt-20 flex flex-col items-center justify-center gap-3 text-center">
+      <div class="flex items-center gap-3" aria-hidden="true">
+        <span class="h-px w-9 bg-gradient-to-r from-transparent to-indigo-300"></span>
+        <Icon name="lucide:sparkles" class="size-4 text-indigo-500" aria-hidden="true" />
+        <span class="h-px w-9 bg-gradient-to-l from-transparent to-indigo-300"></span>
+      </div>
+      <p class="text-[11px] font-extrabold tracking-[0.22em] text-slate-700 sm:text-xs">
+        SPIRA TECH · TECNOLOGÍA PARA LA GESTIÓN ACADÉMICA
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<style>
+  /* =========================================
+     FONDO
+  ========================================= */
+
+  /* Luces: degradado radial en lugar de blur gigante */
+  .faq-orb-a { background: radial-gradient(circle, rgba(191, 219, 254, 0.7), transparent 68%); }
+  .faq-orb-b { background: radial-gradient(circle, rgba(199, 210, 254, 0.65), transparent 68%); }
+  .faq-orb-c { background: radial-gradient(circle, rgba(224, 242, 254, 0.8), transparent 68%); }
+
+  .faq-glow-blue { background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 68%); }
+  .faq-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.35), transparent 68%); }
+  .faq-icon-glow { background: radial-gradient(circle, rgba(59, 130, 246, 0.35), transparent 65%); }
+
+  /* Brillos de los puntos y del icono: solo PC */
+  .faq-section[data-motion="full"] .faq-main-icon { box-shadow: 0 0 60px rgba(59, 130, 246, 0.3); }
+  .faq-section[data-motion="full"] .faq-dot { box-shadow: 0 0 15px rgba(56, 189, 248, 0.9); }
+  .faq-section[data-motion="full"] .faq-dot-violet { box-shadow: 0 0 15px rgba(167, 139, 250, 0.9); }
+
+  /* =========================================
+     TARJETAS Y ACORDEÓN
+  ========================================= */
+
+  .faq-info-panel { transition: box-shadow 0.4s ease; }
+
+  .faq-stat { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+
+  .faq-item {
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .faq-number,
+  .faq-chevron {
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+
+  .faq-summary:focus-visible {
+    outline: 3px solid #4f46e5;
+    outline-offset: -3px;
+    border-radius: 20px;
+  }
+
+  /* Aparición suave de la respuesta (opacidad y subida corta) */
+  @keyframes faq-answer-in {
+    from { opacity: 0; transform: translate3d(0, -6px, 0); }
+    to { opacity: 1; transform: translate3d(0, 0, 0); }
+  }
+
+  .faq-section:not([data-motion="off"]) .faq-item[open] .faq-answer {
+    animation: faq-answer-in 0.3s ease-out both;
+  }
+
+  /* Hover: solo con mouse */
+  @media (hover: hover) and (pointer: fine) {
+    .faq-info-panel:hover { box-shadow: 0 35px 90px -25px rgba(15, 35, 75, 0.48); }
+    .faq-stat:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgba(15, 35, 75, 0.3); }
+    .faq-item:hover {
+      transform: translateY(-2px);
+      border-color: #a5b4fc;
+      box-shadow: 0 16px 35px -18px rgba(79, 70, 229, 0.22);
+    }
+  }
+
+  /* =========================================
+     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
+  ========================================= */
+
+  .faq-ping { display: none; }
+  .faq-section[data-motion="full"] .faq-ping {
+    display: inline-flex;
+    animation: faq-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+  }
+
+  .faq-section[data-motion="full"] .faq-ring-spin { animation: faq-spin 35s linear infinite; }
+  .faq-section[data-motion="full"] .faq-main-icon { animation: faqIconFloat 4.5s ease-in-out infinite; }
+  .faq-section[data-motion="full"] .faq-float { animation: faqFloat 4s ease-in-out infinite; }
+  .faq-section[data-motion="full"] .faq-float-delay { animation-delay: -2s; }
+
+  @keyframes faq-ping {
+    75%, 100% { transform: scale(2); opacity: 0; }
+  }
+
+  @keyframes faq-spin {
+    to { transform: rotate(360deg); }
+  }
+
+  @keyframes faqIconFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+  }
+
+  @keyframes faqFloat {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(3deg); }
+  }
+
+  /* Pausa cuando la sección no se ve */
+  .faq-section:not(.is-live) .faq-ping,
+  .faq-section:not(.is-live) .faq-ring-spin,
+  .faq-section:not(.is-live) .faq-main-icon,
+  .faq-section:not(.is-live) .faq-float {
+    animation-play-state: paused;
+  }
+
+  /* =========================================
+     ENTRADA AL HACER SCROLL
+     lite = fundido + subida corta, una sola vez
+     full = desenfoque, se repite
+  ========================================= */
+
+  /* lite */
+  .faq-section[data-motion="lite"].faq-motion-ready .faq-reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+
+  .faq-section[data-motion="lite"].faq-motion-ready .faq-reveal {
+    transition: opacity 0.5s ease, transform 0.55s ease-out;
+  }
+
+  /* full */
+  .faq-section[data-motion="full"].faq-motion-ready .faq-reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, 42px, 0) scale(0.985);
+    filter: blur(7px);
+    will-change: opacity, transform, filter;
+  }
+
+  .faq-section[data-motion="full"].faq-motion-ready .faq-reveal-left:not(.is-visible) {
+    transform: translate3d(-24px, 38px, 0) scale(0.985);
+  }
+
+  .faq-section[data-motion="full"].faq-motion-ready .faq-reveal-right:not(.is-visible) {
+    transform: translate3d(24px, 38px, 0) scale(0.985);
+  }
+
+  .faq-section[data-motion="full"].faq-motion-ready .faq-reveal {
+    transition:
+      opacity 750ms ease,
+      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+      filter 800ms ease;
+  }
+
+  .faq-section.faq-motion-ready .faq-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+
+  /* =========================================
+     SIN MOVIMIENTO
+  ========================================= */
+
+  .faq-section[data-motion="off"] *,
+  .faq-section[data-motion="off"] *::before,
+  .faq-section[data-motion="off"] *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .faq-section[data-motion="off"] .faq-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .faq-section *,
+    .faq-section *::before,
+    .faq-section *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    .faq-reveal {
+      opacity: 1 !important;
+      transform: none !important;
+      filter: none !important;
+    }
+  }
+</style>
+
+<script>
+  type Level = 'full' | 'lite' | 'off';
+
+  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+  function detectLevel(): Level {
+    const fromRoot = document.documentElement.dataset.motion as Level | undefined;
+    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+    const nav = navigator as Navigator & {
+      deviceMemory?: number;
+      connection?: { saveData?: boolean };
+    };
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const saveData = !!nav.connection?.saveData;
+    const small = matchMedia('(max-width: 1024px)').matches;
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const cores = navigator.hardwareConcurrency || 4;
+    const mem = nav.deviceMemory || 4;
+
+    if (reduce || saveData) return 'off';
+    if (small || touch || cores <= 4 || mem <= 4) return 'lite';
+    return 'full';
+  }
+
+  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
+  function watchPerformance(section: HTMLElement) {
+    if (section.dataset.motion !== 'full') return;
+
+    let frames = 0;
+    let last = 0;
+    let total = 0;
+
+    const tick = (now: number) => {
+      if (last) {
+        total += now - last;
+        frames++;
+      }
+      last = now;
+
+      if (frames < 24) {
+        requestAnimationFrame(tick);
+        return;
+      }
+      if (total / frames > 34) section.dataset.motion = 'lite';
+    };
+
+    requestAnimationFrame(tick);
+  }
+
+  const initFaqAnimations = () => {
+    const sections = document.querySelectorAll<HTMLElement>('[data-faq-section]');
+
+    sections.forEach((section) => {
+      if (section.dataset.faqInitialized === 'true') return;
+      section.dataset.faqInitialized = 'true';
+
+      const level = detectLevel();
+      section.dataset.motion = level;
+
+      const elements = Array.from(section.querySelectorAll<HTMLElement>('.faq-reveal'));
+
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        elements.forEach((e) => e.classList.add('is-visible'));
+        section.classList.add('is-live');
+        return;
+      }
+
+      section.classList.add('faq-motion-ready');
+
+      const repeat = level === 'full';
+      let perfChecked = false;
+
+      /* ---------- Entrada al hacer scroll ---------- */
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const element = entry.target as HTMLElement;
+
+            if (entry.isIntersecting) {
+              element.classList.add('is-visible');
+              if (!repeat) observer.unobserve(element);
+            } else if (repeat) {
+              element.classList.remove('is-visible');
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -45px 0px' }
+      );
+
+      elements.forEach((e) => observer.observe(e));
+
+      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
+
+      const liveObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((e) => e.isIntersecting);
+          section.classList.toggle('is-live', visible);
+
+          if (visible && !perfChecked) {
+            perfChecked = true;
+            watchPerformance(section);
+          }
+        },
+        { threshold: 0 }
+      );
+      liveObserver.observe(section);
+
+      /* ---------- Cambio de preferencia de movimiento ---------- */
+
+      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+        if (!event.matches) return;
+
+        observer.disconnect();
+        liveObserver.disconnect();
+
+        section.dataset.motion = 'off';
+        section.classList.remove('faq-motion-ready');
+        elements.forEach((e) => e.classList.add('is-visible'));
+      });
+    });
+  };
+
+  document.addEventListener('astro:page-load', initFaqAnimations);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initFaqAnimations, { once: true });
+  } else {
+    initFaqAnimations();
+  }
+
+  /* UNA SOLA PREGUNTA ABIERTA A LA VEZ */
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+
+    const summary = target.closest('.faq-item summary');
+    if (!summary) return;
+
+    const currentItem = summary.closest('details');
+    if (!currentItem) return;
+
+    requestAnimationFrame(() => {
+      if (!currentItem.open) return;
+
+      const section = currentItem.closest('.faq-section');
+      if (!section) return;
+
+      section.querySelectorAll<HTMLDetailsElement>('.faq-item[open]').forEach((item) => {
+        if (item !== currentItem) item.open = false;
+      });
+    });
+  });
+</script>
