@@ -4,43 +4,49 @@ import { site } from '../data/site';
 
 const howWeWork = site.howWeWork;
 
-// Ruta base para GitHub Pages (siempre termina en "/")
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 const img = (file: string) => `${base}images/${file}`;
 
-// Mantenemos tus iconos e imágenes
 const visualConfig = [
   {
-    icon: "lucide:monitor-play",
-    accent: "blue",
-    image: img("01-gestion-academica.png"),
-    imageAlt: "Gestión académica universitaria con SpiraGrados"
+    icon: 'lucide:monitor-play',
+    accent: 'blue',
+    image: img('01-gestion-academica.png'),
+    imageAlt: 'Demostración de SpiraGrados para la gestión de grados y títulos universitarios',
   },
   {
-    icon: "lucide:file-check-2",
-    accent: "indigo",
-    image: img("02-diploma-y-graduacion.png"),
-    imageAlt: "Diplomas y graduación universitaria"
+    icon: 'lucide:file-check-2',
+    accent: 'indigo',
+    image: img('02-diploma-y-graduacion.png'),
+    imageAlt: 'Adaptación de diplomas y resoluciones a los formatos oficiales de la universidad',
   },
   {
-    icon: "lucide:graduation-cap",
-    accent: "sky",
-    image: img("03-verificacion-digital.png"),
-    imageAlt: "Verificación digital de documentos académicos"
+    icon: 'lucide:graduation-cap',
+    accent: 'sky',
+    image: img('03-verificacion-digital.png'),
+    imageAlt: 'Implementación de herramientas digitales para procesos académicos universitarios',
   },
   {
-    icon: "lucide:headset",
-    accent: "violet",
-    image: img("04-soporte-universitario.png"),
-    imageAlt: "Acompañamiento y soporte universitario"
-  }
+    icon: 'lucide:headset',
+    accent: 'violet',
+    image: img('04-soporte-universitario.png'),
+    imageAlt: 'Acompañamiento y soporte técnico para el personal universitario',
+  },
 ];
+
+if (howWeWork.steps.length !== visualConfig.length) {
+  throw new Error(
+    'La cantidad de etapas de howWeWork debe coincidir con la configuración visual.'
+  );
+}
 
 const steps = howWeWork.steps.map((step, index) => ({
   ...step,
-  number: `0${index + 1}`,
-  ...visualConfig[index]
+  ...visualConfig[index],
+  number: String(index + 1).padStart(2, '0'),
 }));
+
+const totalSteps = String(steps.length).padStart(2, '0');
 ---
 
 <section
@@ -49,7 +55,6 @@ const steps = howWeWork.steps.map((step, index) => ({
   data-how-section
   aria-labelledby="how-titulo"
 >
-
   <div class="how-background" aria-hidden="true">
     <div class="ambient-grid"></div>
     <div class="ambient-light light-one"></div>
@@ -70,11 +75,17 @@ const steps = howWeWork.steps.map((step, index) => ({
       </div>
 
       <h2 id="how-titulo" class="how-title">
-        Estamos a su lado
+        {howWeWork.title}
         <span class="heading-gradient">
-          en cada etapa del proceso
+          en cada etapa de la gestión de grados y títulos
         </span>
       </h2>
+
+      <p class="how-intro">
+        Acompañamos a su universidad desde la demostración de
+        SpiraGrados hasta la implementación, capacitación y soporte
+        continuo, facilitando la gestión de grados y títulos universitarios.
+      </p>
 
       <div class="heading-decoration" aria-hidden="true">
         <span></span>
@@ -85,11 +96,6 @@ const steps = howWeWork.steps.map((step, index) => ({
     </header>
 
     <div class="process-wrapper">
-
-      <div class="timeline-track" aria-hidden="true">
-        <div class="timeline-progress"></div>
-        <div class="timeline-pulse"></div>
-      </div>
 
       <div class="process-grid">
 
@@ -109,8 +115,12 @@ const steps = howWeWork.steps.map((step, index) => ({
                 <div class="number-ring"></div>
               </div>
 
-              <span class="step-caption">
+              <span class="step-caption" aria-hidden="true">
                 ETAPA {step.number}
+              </span>
+
+              <span class="step-line" aria-hidden="true">
+                <span class="step-line-fill"></span>
               </span>
 
             </div>
@@ -138,7 +148,7 @@ const steps = howWeWork.steps.map((step, index) => ({
                 </div>
 
                 <div class="image-counter" aria-hidden="true">
-                  {step.number} / 04
+                  {step.number} / {totalSteps}
                 </div>
 
               </div>
@@ -209,7 +219,8 @@ const steps = howWeWork.steps.map((step, index) => ({
           </h3>
 
           <p>
-            Tecnología, acompañamiento y soporte para una gestión académica más eficiente.
+            Tecnología, acompañamiento y soporte para una gestión
+            académica más eficiente.
           </p>
 
         </div>
@@ -250,10 +261,6 @@ const steps = howWeWork.steps.map((step, index) => ({
 </section>
 
 <style>
-/* ==========================================
-   SECCIÓN PRINCIPAL
-========================================== */
-
 .how-section {
   position: relative;
   isolation: isolate;
@@ -289,7 +296,6 @@ const steps = howWeWork.steps.map((step, index) => ({
   mask-image: linear-gradient(to bottom, black, transparent 95%);
 }
 
-/* Luces: degradado radial (sin blur pesado) */
 .ambient-light {
   position: absolute;
   border-radius: 50%;
@@ -320,13 +326,21 @@ const steps = howWeWork.steps.map((step, index) => ({
   background: radial-gradient(circle, rgba(14,165,233,.22), transparent 68%);
 }
 
-/* Flotación de luces: solo PC y solo si la sección se ve */
 .how-section[data-motion="full"] .ambient-light {
   animation: ambientFloat 17s ease-in-out infinite alternate;
 }
-.how-section[data-motion="full"] .light-two { animation-delay: -5s; }
-.how-section[data-motion="full"] .light-three { animation-delay: -9s; }
-.how-section:not(.is-live) .ambient-light { animation-play-state: paused; }
+
+.how-section[data-motion="full"] .light-two {
+  animation-delay: -5s;
+}
+
+.how-section[data-motion="full"] .light-three {
+  animation-delay: -9s;
+}
+
+.how-section:not(.is-live) .ambient-light {
+  animation-play-state: paused;
+}
 
 .background-line {
   position: absolute;
@@ -344,12 +358,10 @@ const steps = howWeWork.steps.map((step, index) => ({
   100% { transform: translate3d(-20px,40px,0) scale(.96); }
 }
 
-/* ==========================================
-   ENCABEZADO
-========================================== */
+/* ENCABEZADO */
 
 .how-header {
-  max-width: 850px;
+  max-width: 900px;
   margin: 0 auto 75px;
   text-align: center;
 }
@@ -376,6 +388,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   position: relative;
   width: 8px;
   height: 8px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #52a5ff;
 }
@@ -391,7 +404,10 @@ const steps = howWeWork.steps.map((step, index) => ({
 .how-section[data-motion="full"] .eyebrow-indicator span {
   animation: indicatorPulse 2s ease-out infinite;
 }
-.how-section:not(.is-live) .eyebrow-indicator span { animation-play-state: paused; }
+
+.how-section:not(.is-live) .eyebrow-indicator span {
+  animation-play-state: paused;
+}
 
 @keyframes indicatorPulse {
   0% { transform: scale(.7); opacity: .9; }
@@ -417,6 +433,15 @@ const steps = howWeWork.steps.map((step, index) => ({
   color: transparent;
 }
 
+.how-intro {
+  max-width: 730px;
+  margin: 25px auto 0;
+  color: #cbd7e6;
+  font-size: 16px;
+  line-height: 1.85;
+  text-wrap: pretty;
+}
+
 .heading-decoration {
   display: flex;
   align-items: center;
@@ -426,7 +451,10 @@ const steps = howWeWork.steps.map((step, index) => ({
   color: #86bfff;
 }
 
-.heading-decoration svg { width: 22px; height: 22px; }
+.heading-decoration svg {
+  width: 22px;
+  height: 22px;
+}
 
 .heading-decoration span {
   width: 55px;
@@ -438,86 +466,43 @@ const steps = howWeWork.steps.map((step, index) => ({
   background: linear-gradient(90deg, #8065ff, transparent);
 }
 
-/* ==========================================
-   LÍNEA DEL PROCESO
-========================================== */
+/* CUADRÍCULA */
 
-.process-wrapper { position: relative; }
-
-.timeline-track {
-  position: absolute;
-  z-index: 1;
-  top: 35px;
-  left: 12.5%;
-  right: 12.5%;
-  height: 2px;
-  overflow: hidden;
-  border-radius: 10px;
-  background: rgba(125,160,207,.2);
+.process-wrapper {
+  position: relative;
 }
-
-/* La barra crece con transform (barato) y no con width */
-.timeline-progress {
-  width: 100%;
-  height: 100%;
-  border-radius: 10px;
-  background: linear-gradient(90deg,#3185ff,#52b7ff,#8c75ff);
-  transform: scaleX(0);
-  transform-origin: left center;
-}
-
-.how-section.is-active .timeline-progress { transform: scaleX(1); }
-
-.how-section[data-motion="lite"] .timeline-progress { transition: transform .9s ease-out; }
-.how-section[data-motion="full"] .timeline-progress { transition: transform 2s cubic-bezier(.16,1,.3,1); }
-
-/* Destello viajero: solo PC */
-.timeline-pulse {
-  display: none;
-  position: absolute;
-  top: -3px;
-  left: 0;
-  width: 40px;
-  height: 8px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(168,216,255,.95), transparent 70%);
-  opacity: 0;
-}
-
-.how-section[data-motion="full"] .timeline-pulse { display: block; }
-.how-section[data-motion="full"].is-active .timeline-pulse {
-  animation: timelineTravel 2.1s ease-out forwards;
-}
-
-@keyframes timelineTravel {
-  0% { transform: translateX(0); opacity: 0; }
-  10% { opacity: 1; }
-  100% { transform: translateX(calc(var(--track-w, 900px))); opacity: 0; }
-}
-
-/* ==========================================
-   CUADRÍCULA
-========================================== */
 
 .process-grid {
+  --col-gap: 23px;
   position: relative;
   z-index: 2;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 23px;
+  gap: 23px var(--col-gap);
 }
 
-.process-card { min-width: 0; }
+.process-card {
+  /* Cuánto sale la línea de la etapa hacia la siguiente tarjeta */
+  --line-out: calc(var(--col-gap) - 10px);
+  --line-track: rgba(125,160,207,.22);
+  --line-fill: linear-gradient(90deg, #3185ff, #52b7ff, #8c75ff);
+  min-width: 0;
+}
 
-/* ==========================================
-   NÚMEROS
-========================================== */
+/* La última etapa (y las que cierran fila) terminan con la línea que se desvanece */
+.process-card:last-child {
+  --line-out: 0px;
+  --line-track: linear-gradient(90deg, rgba(125,160,207,.22), transparent);
+  --line-fill: linear-gradient(90deg, #3185ff, #8c75ff, transparent);
+}
+
+/* ENCABEZADO DE CADA ETAPA: número, etiqueta y línea hacia la siguiente */
 
 .step-header {
   display: flex;
   min-height: 68px;
   align-items: center;
-  justify-content: space-between;
+  gap: 14px;
   margin-bottom: 19px;
 }
 
@@ -534,14 +519,18 @@ const steps = howWeWork.steps.map((step, index) => ({
   background: linear-gradient(145deg,#173965,#102342);
   color: #c3e0ff;
   box-shadow:
-    0 0 0 7px #071329,
-    0 0 0 8px rgba(96,165,250,.15);
+    0 0 0 6px rgba(96,165,250,.06),
+    0 0 0 7px rgba(96,165,250,.15),
+    0 10px 24px -10px rgba(49,133,255,.55);
   font-size: 20px;
   font-weight: 900;
   transition: transform .4s ease, border-color .4s ease;
 }
 
-.step-number span { position: relative; z-index: 2; }
+.step-number span {
+  position: relative;
+  z-index: 2;
+}
 
 .number-ring {
   position: absolute;
@@ -554,15 +543,82 @@ const steps = howWeWork.steps.map((step, index) => ({
 }
 
 .step-caption {
+  flex-shrink: 0;
   color: #b4c5dc;
   font-size: 11px;
   font-weight: 900;
   letter-spacing: .12em;
+  white-space: nowrap;
 }
 
-/* ==========================================
-   TARJETAS
-========================================== */
+.step-line {
+  position: relative;
+  flex: 1;
+  min-width: 14px;
+  height: 2px;
+  margin-right: calc(var(--line-out) * -1);
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--line-track);
+}
+
+.step-line-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--line-fill);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+/* Brillo que recorre la línea (solo PC y laptop) */
+.step-line::after {
+  content: "";
+  display: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent 0, transparent 80%, rgba(168,216,255,.95) 100%);
+  transform: translateX(-100%);
+}
+
+.how-section[data-motion="full"] .step-line::after {
+  display: block;
+}
+
+.how-section[data-motion="full"] .process-card.is-visible .step-line::after {
+  animation: linePulse 1.3s ease-out both;
+  animation-delay: calc(var(--card-delay, 0ms) + 450ms);
+}
+
+@keyframes linePulse {
+  0% { transform: translateX(-100%); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* La línea se dibuja al entrar la tarjeta y se repite al subir y bajar */
+
+.how-section[data-motion="lite"] .step-line-fill,
+.how-section[data-motion="full"] .step-line-fill {
+  transition: transform .3s ease;
+}
+
+.how-section[data-motion="lite"] .process-card.is-visible .step-line-fill {
+  transform: scaleX(1);
+  transition: transform .7s ease-out calc(var(--card-delay, 0ms) / 2 + 250ms);
+}
+
+.how-section[data-motion="full"] .process-card.is-visible .step-line-fill {
+  transform: scaleX(1);
+  transition: transform 1.1s cubic-bezier(.16,1,.3,1) calc(var(--card-delay, 0ms) + 350ms);
+}
+
+.how-section[data-motion="off"] .step-line-fill {
+  transform: scaleX(1);
+}
+
+/* TARJETAS */
 
 .card-inner {
   position: relative;
@@ -579,9 +635,7 @@ const steps = howWeWork.steps.map((step, index) => ({
     border-color .4s ease;
 }
 
-/* ==========================================
-   IMÁGENES
-========================================== */
+/* IMÁGENES */
 
 .process-image {
   position: relative;
@@ -646,11 +700,11 @@ const steps = howWeWork.steps.map((step, index) => ({
   font-weight: 800;
 }
 
-.how-section[data-motion="full"] .image-counter { backdrop-filter: blur(8px); }
+.how-section[data-motion="full"] .image-counter {
+  backdrop-filter: blur(8px);
+}
 
-/* ==========================================
-   DETALLES DECORATIVOS
-========================================== */
+/* DETALLES DECORATIVOS */
 
 .card-glow {
   position: absolute;
@@ -672,12 +726,12 @@ const steps = howWeWork.steps.map((step, index) => ({
   width: 76%;
   height: 1px;
   background: linear-gradient(90deg, transparent, rgba(91,166,255,.6), transparent);
+  opacity: .7;
+  transition: opacity .4s ease;
   pointer-events: none;
 }
 
-/* ==========================================
-   CONTENIDO
-========================================== */
+/* CONTENIDO */
 
 .card-content {
   position: relative;
@@ -720,15 +774,34 @@ const steps = howWeWork.steps.map((step, index) => ({
   transition: opacity .5s ease, transform .5s ease;
 }
 
-/* COLORES DE CADA ETAPA */
+/* COLORES DE LAS ETAPAS */
 
-.process-indigo .step-number { border-color: rgba(129,140,248,.45); color: #cdd0ff; }
-.process-sky .step-number { border-color: rgba(56,189,248,.45); color: #b5e8ff; }
-.process-violet .step-number { border-color: rgba(167,139,250,.45); color: #ddd0ff; }
+.process-indigo .step-number {
+  border-color: rgba(129,140,248,.45);
+  color: #cdd0ff;
+}
 
-.process-indigo .card-glow { background: radial-gradient(circle, rgba(99,102,241,.32), transparent 68%); }
-.process-sky .card-glow { background: radial-gradient(circle, rgba(14,165,233,.3), transparent 68%); }
-.process-violet .card-glow { background: radial-gradient(circle, rgba(139,92,246,.32), transparent 68%); }
+.process-sky .step-number {
+  border-color: rgba(56,189,248,.45);
+  color: #b5e8ff;
+}
+
+.process-violet .step-number {
+  border-color: rgba(167,139,250,.45);
+  color: #ddd0ff;
+}
+
+.process-indigo .card-glow {
+  background: radial-gradient(circle, rgba(99,102,241,.32), transparent 68%);
+}
+
+.process-sky .card-glow {
+  background: radial-gradient(circle, rgba(14,165,233,.3), transparent 68%);
+}
+
+.process-violet .card-glow {
+  background: radial-gradient(circle, rgba(139,92,246,.32), transparent 68%);
+}
 
 .process-indigo .icon-container {
   color: #b8c0ff;
@@ -748,9 +821,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   background: linear-gradient(145deg,rgba(139,92,246,.32),rgba(109,40,217,.15));
 }
 
-/* ==========================================
-   TEXTOS
-========================================== */
+/* TEXTOS */
 
 .step-title {
   color: #f8faff;
@@ -765,11 +836,10 @@ const steps = howWeWork.steps.map((step, index) => ({
   color: #cbd7e6;
   font-size: 14px;
   line-height: 1.85;
+  text-wrap: pretty;
 }
 
-/* ==========================================
-   PIE DE TARJETA
-========================================== */
+/* PIE DE TARJETA */
 
 .card-footer {
   margin-top: auto;
@@ -809,11 +879,12 @@ const steps = howWeWork.steps.map((step, index) => ({
   transition: transform .4s ease, background-color .4s ease, color .4s ease;
 }
 
-.card-arrow svg { width: 18px; height: 18px; }
+.card-arrow svg {
+  width: 18px;
+  height: 18px;
+}
 
-/* ==========================================
-   HOVER: SOLO CON MOUSE
-========================================== */
+/* HOVER */
 
 @media (hover: hover) and (pointer: fine) {
 
@@ -822,19 +893,41 @@ const steps = howWeWork.steps.map((step, index) => ({
     border-color: rgba(96,165,250,.5);
   }
 
-  .process-card:hover .process-image img { transform: scale(1.065); }
+  .process-card:hover .card-top-line {
+    opacity: 1;
+  }
+
+  .process-card:hover .process-image img {
+    transform: scale(1.065);
+  }
 
   .process-card:hover .step-number {
     transform: scale(1.07);
     border-color: #64adff;
   }
 
-  .process-card:hover .number-ring { opacity: 1; transform: scale(1); }
+  .process-card:hover .number-ring {
+    opacity: 1;
+    transform: scale(1);
+  }
 
-  .process-card:hover .icon-container { transform: translateY(-4px) scale(1.06); }
-  .process-card:hover .icon-halo { transform: scale(1.12); opacity: 1; }
-  .process-card:hover .card-glow { opacity: 1; transform: scale(1.2); }
-  .process-card:hover .step-title { color: #9acbff; }
+  .process-card:hover .icon-container {
+    transform: translateY(-4px) scale(1.06);
+  }
+
+  .process-card:hover .icon-halo {
+    transform: scale(1.12);
+    opacity: 1;
+  }
+
+  .process-card:hover .card-glow {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+
+  .process-card:hover .step-title {
+    color: #9acbff;
+  }
 
   .process-card:hover .card-arrow {
     transform: translate(3px,-3px);
@@ -845,9 +938,7 @@ const steps = howWeWork.steps.map((step, index) => ({
 
 }
 
-/* ==========================================
-   PANEL DE CONFIANZA
-========================================== */
+/* PANEL DE CONFIANZA */
 
 .trust-panel {
   position: relative;
@@ -900,9 +991,14 @@ const steps = howWeWork.steps.map((step, index) => ({
   color: #b3d8ff;
 }
 
-.trust-icon svg { width: 32px; height: 32px; }
+.trust-icon svg {
+  width: 32px;
+  height: 32px;
+}
 
-.trust-text { flex: 1; }
+.trust-text {
+  flex: 1;
+}
 
 .trust-label {
   color: #a4d0ff;
@@ -916,6 +1012,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   color: white;
   font-size: 23px;
   font-weight: 850;
+  line-height: 1.35;
 }
 
 .trust-text p {
@@ -943,7 +1040,11 @@ const steps = howWeWork.steps.map((step, index) => ({
   text-decoration: none;
 }
 
-.trust-button svg { width: 17px; height: 17px; }
+.trust-button svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
 
 .trust-button:focus-visible {
   outline: 3px solid #7dd3fc;
@@ -957,9 +1058,7 @@ const steps = howWeWork.steps.map((step, index) => ({
   }
 }
 
-/* ==========================================
-   INFORMACIÓN INFERIOR
-========================================== */
+/* INFORMACIÓN INFERIOR */
 
 .bottom-message {
   display: flex;
@@ -979,29 +1078,28 @@ const steps = howWeWork.steps.map((step, index) => ({
   font-weight: 600;
 }
 
-.bottom-item svg { width: 17px; height: 17px; color: #7cc0ff; }
+.bottom-item svg {
+  width: 17px;
+  height: 17px;
+  color: #7cc0ff;
+  flex-shrink: 0;
+}
 
-/* ==========================================
-   ENTRADA AL HACER SCROLL
-   lite = fundido + subida corta, una sola vez
-   full = desenfoque, de arriba hacia abajo, se repite
-========================================== */
+/* ANIMACIONES DE ENTRADA */
 
-/* lite */
 .how-section[data-motion="lite"].motion-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0,18px,0);
   transition:
     opacity .5s ease,
     transform .55s ease-out;
-  transition-delay: var(--card-delay, 0ms);
+  transition-delay: var(--card-delay,0ms);
 }
 
 .how-section[data-motion="lite"].motion-ready .process-card {
-  transition-delay: calc(var(--card-delay, 0ms) / 2);
+  transition-delay: calc(var(--card-delay,0ms) / 2);
 }
 
-/* full */
 .how-section[data-motion="full"].motion-ready [data-reveal] {
   opacity: 0;
   filter: blur(7px);
@@ -1009,14 +1107,15 @@ const steps = howWeWork.steps.map((step, index) => ({
     opacity 850ms ease,
     transform 1000ms cubic-bezier(.16,1,.3,1),
     filter 850ms ease;
-  will-change: opacity, transform, filter;
 }
 
-.how-section[data-motion="full"].motion-ready .how-header { transform: translate3d(0,-40px,0); }
+.how-section[data-motion="full"].motion-ready .how-header {
+  transform: translate3d(0,-40px,0);
+}
 
 .how-section[data-motion="full"].motion-ready .process-card {
   transform: translate3d(0,-55px,0) scale(.97);
-  transition-delay: var(--card-delay, 0ms);
+  transition-delay: var(--card-delay,0ms);
 }
 
 .how-section[data-motion="full"].motion-ready .trust-panel,
@@ -1024,16 +1123,15 @@ const steps = howWeWork.steps.map((step, index) => ({
   transform: translate3d(0,-35px,0);
 }
 
-/* Visible */
 .how-section.motion-ready [data-reveal].is-visible {
   opacity: 1;
   filter: none;
   transform: translate3d(0,0,0) scale(1);
 }
 
-/* Entrada de los números: solo PC */
+/* "backwards" (y no "both") para que el hover del número siga funcionando después de entrar */
 .how-section[data-motion="full"].motion-ready .process-card.is-visible .step-number {
-  animation: numberEntrance .7s cubic-bezier(.16,1,.3,1) both;
+  animation: numberEntrance .7s cubic-bezier(.16,1,.3,1) backwards;
   animation-delay: calc(var(--card-delay,0ms) + 200ms);
 }
 
@@ -1043,36 +1141,56 @@ const steps = howWeWork.steps.map((step, index) => ({
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* ==========================================
-   TABLETS
-========================================== */
+/* TABLETS */
 
 @media (max-width: 1100px) {
 
   .process-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 40px 25px;
+    --col-gap: 25px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 40px var(--col-gap);
   }
 
-  .timeline-track { display: none; }
+  /* En 2 columnas, la segunda de cada fila cierra con la línea que se desvanece */
+  .process-card:nth-child(even) {
+    --line-out: 0px;
+    --line-track: linear-gradient(90deg, rgba(125,160,207,.22), transparent);
+    --line-fill: linear-gradient(90deg, #3185ff, #8c75ff, transparent);
+  }
 
-  .card-inner { min-height: 540px; }
-  .process-image { height: 230px; }
+  .card-inner {
+    min-height: 540px;
+  }
 
-  .trust-content { flex-wrap: wrap; }
-  .trust-button { margin-left: 92px; }
+  .process-image {
+    height: 230px;
+  }
+
+  .trust-content {
+    flex-wrap: wrap;
+  }
+
+  .trust-button {
+    margin-left: 92px;
+  }
 
 }
 
-/* ==========================================
-   MÓVILES
-========================================== */
+/* MÓVILES */
 
 @media (max-width: 640px) {
 
-  .how-section { padding: 75px 0; }
-  .how-container { width: calc(100% - 36px); }
-  .how-header { margin-bottom: 48px; }
+  .how-section {
+    padding: 75px 0;
+  }
+
+  .how-container {
+    width: calc(100% - 36px);
+  }
+
+  .how-header {
+    margin-bottom: 48px;
+  }
 
   .section-eyebrow {
     padding: 10px 13px;
@@ -1082,23 +1200,58 @@ const steps = howWeWork.steps.map((step, index) => ({
 
   .how-title {
     margin-top: 24px;
-    font-size: clamp(32px, 9vw, 39px);
+    font-size: clamp(32px,9vw,39px);
+  }
+
+  .how-intro {
+    margin-top: 20px;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .process-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0,1fr);
     gap: 35px;
   }
 
-  .step-number { width: 58px; height: 58px; font-size: 18px; }
-  .step-header { min-height: 58px; margin-bottom: 16px; }
+  /* En 1 columna todas las líneas se desvanecen hacia la derecha */
+  .process-card {
+    --line-out: 0px;
+    --line-track: linear-gradient(90deg, rgba(125,160,207,.22), transparent);
+    --line-fill: linear-gradient(90deg, #3185ff, #8c75ff, transparent);
+  }
 
-  .card-inner { min-height: auto; }
-  .process-image { height: 230px; }
-  .card-content { padding: 24px; }
-  .icon-container { margin-bottom: 22px; }
+  .step-number {
+    width: 58px;
+    height: 58px;
+    font-size: 18px;
+  }
 
-  .trust-panel { margin-top: 55px; padding: 26px 21px; }
+  .step-header {
+    min-height: 58px;
+    margin-bottom: 16px;
+  }
+
+  .card-inner {
+    min-height: auto;
+  }
+
+  .process-image {
+    height: 230px;
+  }
+
+  .card-content {
+    padding: 24px;
+  }
+
+  .icon-container {
+    margin-bottom: 22px;
+  }
+
+  .trust-panel {
+    margin-top: 55px;
+    padding: 26px 21px;
+  }
 
   .trust-content {
     flex-direction: column;
@@ -1106,31 +1259,46 @@ const steps = howWeWork.steps.map((step, index) => ({
     gap: 20px;
   }
 
-  .trust-text h3 { font-size: 21px; }
+  .trust-text h3 {
+    font-size: 21px;
+  }
 
-  .trust-button { width: 100%; margin-left: 0; }
+  .trust-button {
+    width: 100%;
+    margin-left: 0;
+  }
 
   .bottom-message {
     flex-direction: column;
     align-items: flex-start;
     gap: 18px;
-    margin-left: 15px;
+    width: fit-content;
+    margin-inline: auto;
   }
 
 }
 
 @media (max-width: 380px) {
 
-  .how-container { width: calc(100% - 28px); }
-  .process-image { height: 195px; }
-  .card-content { padding: 20px; }
-  .step-title { font-size: 19px; }
+  .how-container {
+    width: calc(100% - 28px);
+  }
+
+  .process-image {
+    height: 195px;
+  }
+
+  .card-content {
+    padding: 20px;
+  }
+
+  .step-title {
+    font-size: 19px;
+  }
 
 }
 
-/* ==========================================
-   SIN MOVIMIENTO
-========================================== */
+/* SIN MOVIMIENTO */
 
 .how-section[data-motion="off"] *,
 .how-section[data-motion="off"] *::before,
@@ -1144,8 +1312,6 @@ const steps = howWeWork.steps.map((step, index) => ({
   filter: none !important;
   transform: none !important;
 }
-
-.how-section[data-motion="off"] .timeline-progress { transform: scaleX(1); }
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -1163,7 +1329,9 @@ const steps = howWeWork.steps.map((step, index) => ({
     transform: none !important;
   }
 
-  .timeline-progress { transform: scaleX(1); }
+  .how-section .step-line-fill {
+    transform: scaleX(1);
+  }
 
 }
 </style>
@@ -1171,50 +1339,69 @@ const steps = howWeWork.steps.map((step, index) => ({
 <script>
 type Level = 'full' | 'lite' | 'off';
 
-/* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
 function detectLevel(): Level {
   const fromRoot = document.documentElement.dataset.motion as Level | undefined;
-  if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+  if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') {
+    return fromRoot;
+  }
 
   const nav = navigator as Navigator & {
-    deviceMemory?: number;
     connection?: { saveData?: boolean };
   };
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const saveData = !!nav.connection?.saveData;
-  const small = matchMedia('(max-width: 1024px)').matches;
-  const touch = matchMedia('(pointer: coarse)').matches;
-  const cores = navigator.hardwareConcurrency || 4;
-  const mem = nav.deviceMemory || 4;
 
-  if (reduce || saveData) return 'off';
-  if (small || touch || cores <= 4 || mem <= 4) return 'lite';
-  return 'full';
+  if (motionQuery.matches || nav.connection?.saveData) return 'off';
+
+  const wide = matchMedia('(min-width: 1024px)').matches;
+  const precise = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  return wide && precise ? 'full' : 'lite';
 }
 
-/* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
-function watchPerformance(section: HTMLElement) {
-  if (section.dataset.motion !== 'full') return;
+function watchPerformance(
+  section: HTMLElement,
+  onSlow: () => void,
+  onDone: () => void
+) {
+  let rafId = 0;
+  let cancelled = false;
 
-  let frames = 0;
-  let last = 0;
-  let total = 0;
+  const timer = window.setTimeout(() => {
+    if (cancelled || document.visibilityState !== 'visible') return;
 
-  const tick = (now: number) => {
-    if (last) {
-      total += now - last;
-      frames++;
-    }
-    last = now;
+    let frames = 0;
+    let total = 0;
+    let last = 0;
 
-    if (frames < 24) {
-      requestAnimationFrame(tick);
-      return;
-    }
-    if (total / frames > 34) section.dataset.motion = 'lite';
+    const tick = (now: number) => {
+      if (cancelled || !section.isConnected) return;
+
+      if (last) {
+        total += Math.min(now - last, 100);
+        frames++;
+      }
+
+      last = now;
+
+      if (frames < 24) {
+        rafId = requestAnimationFrame(tick);
+        return;
+      }
+
+      if (total / frames > 34) onSlow();
+      onDone();
+    };
+
+    rafId = requestAnimationFrame(tick);
+  }, 2200);
+
+  return () => {
+    cancelled = true;
+    window.clearTimeout(timer);
+    cancelAnimationFrame(rafId);
   };
-
-  requestAnimationFrame(tick);
 }
 
 const initHowSection = () => {
@@ -1222,91 +1409,117 @@ const initHowSection = () => {
 
   sections.forEach((el) => {
     if (el.dataset.initialized === 'true') return;
+
     el.dataset.initialized = 'true';
 
-    const level = detectLevel();
+    let level = detectLevel();
     el.dataset.motion = level;
 
-    const elements = Array.from(el.querySelectorAll<HTMLElement>('[data-reveal]'));
+    const elements = Array.from(
+      el.querySelectorAll<HTMLElement>('[data-reveal]')
+    );
 
-    /* Ancho de la línea, para el destello viajero (solo PC) */
-    const track = el.querySelector<HTMLElement>('.timeline-track');
-    const setTrackWidth = () => {
-      if (track) el.style.setProperty('--track-w', `${track.offsetWidth}px`);
+    let observer: IntersectionObserver | null = null;
+    let liveObserver: IntersectionObserver | null = null;
+    let stopPerformanceCheck: (() => void) | undefined;
+
+    const showAll = () => {
+      el.classList.remove('motion-ready');
+      el.classList.add('is-live');
+
+      elements.forEach((element) => {
+        element.classList.add('is-visible');
+      });
     };
-    setTrackWidth();
-    window.addEventListener('resize', setTrackWidth, { passive: true });
 
-    /* ---------- Sin animaciones ---------- */
+    const disableMotion = () => {
+      level = 'off';
+      el.dataset.motion = 'off';
+
+      observer?.disconnect();
+      liveObserver?.disconnect();
+      stopPerformanceCheck?.();
+
+      showAll();
+    };
 
     if (level === 'off' || !('IntersectionObserver' in window)) {
-      el.classList.add('is-active', 'is-live');
-      elements.forEach((e) => e.classList.add('is-visible'));
-      return;
+      showAll();
+    } else {
+      el.classList.add('motion-ready');
+
+      let perfChecked = false;
+      let perfDone = false;
+
+      // La entrada se repite al bajar y subir (en full y en lite)
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            entry.target.classList.toggle('is-visible', entry.isIntersecting);
+          });
+        },
+        {
+          threshold: 0.08,
+          rootMargin: '0px 0px -35px 0px',
+        }
+      );
+
+      elements.forEach((element) => {
+        observer?.observe(element);
+      });
+
+      liveObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries.some((entry) => entry.isIntersecting);
+
+          el.classList.toggle('is-live', visible);
+
+          if (visible && !perfChecked && level === 'full') {
+            perfChecked = true;
+
+            stopPerformanceCheck = watchPerformance(
+              el,
+              () => {
+                if (el.dataset.motion === 'full') {
+                  el.dataset.motion = 'lite';
+                }
+              },
+              () => {
+                perfDone = true;
+              }
+            );
+          }
+
+          if (!visible && perfChecked && !perfDone) {
+            stopPerformanceCheck?.();
+            perfChecked = false;
+          }
+        },
+        { threshold: 0 }
+      );
+
+      liveObserver.observe(el);
     }
 
-    el.classList.add('motion-ready');
+    const handleMotionChange = (event: MediaQueryListEvent) => {
+      if (event.matches) {
+        disableMotion();
+      }
+    };
 
-    const repeat = level === 'full';
-    let perfChecked = false;
+    motionQuery.addEventListener('change', handleMotionChange);
 
-    /* ---------- Entrada al hacer scroll ---------- */
+    document.addEventListener(
+      'astro:before-swap',
+      () => {
+        observer?.disconnect();
+        liveObserver?.disconnect();
+        stopPerformanceCheck?.();
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          const target = entry.target as HTMLElement;
-
-          if (entry.isIntersecting) {
-            target.classList.add('is-visible');
-
-            if (
-              target.classList.contains('how-header') ||
-              target.classList.contains('process-card')
-            ) {
-              el.classList.add('is-active');
-            }
-
-            if (!repeat) observer.unobserve(target);
-          } else if (repeat) {
-            target.classList.remove('is-visible');
-          }
-        });
+        motionQuery.removeEventListener('change', handleMotionChange);
       },
-      { threshold: 0.08, rootMargin: '0px 0px -35px 0px' }
+      { once: true }
     );
-
-    elements.forEach((e) => observer.observe(e));
-
-    /* ---------- Pausa de animaciones infinitas fuera de pantalla ---------- */
-
-    const liveObserver = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((e) => e.isIntersecting);
-        el.classList.toggle('is-live', visible);
-
-        if (visible && !perfChecked) {
-          perfChecked = true;
-          watchPerformance(el);
-        }
-      },
-      { threshold: 0 }
-    );
-    liveObserver.observe(el);
-
-    /* ---------- Cambio de preferencia de movimiento ---------- */
-
-    matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
-      if (!event.matches) return;
-
-      observer.disconnect();
-      liveObserver.disconnect();
-
-      el.dataset.motion = 'off';
-      el.classList.remove('motion-ready');
-      el.classList.add('is-active');
-      elements.forEach((e) => e.classList.add('is-visible'));
-    });
   });
 };
 
