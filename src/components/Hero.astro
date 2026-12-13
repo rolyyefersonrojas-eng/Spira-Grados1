@@ -37,7 +37,7 @@ const d = {
     <div class="hero-copy relative z-10 mx-auto w-full max-w-[650px] text-center lg:mx-0 lg:text-left">
 
       <div class="mb-5" data-hero-in>
-        <span class="hero-eyebrow inline-flex items-center gap-3 rounded-full border border-sky-400/30 bg-blue-500/15 px-4 py-2.5 shadow-[0_0_30px_rgba(56,189,248,0.08)] backdrop-blur-xl">
+        <span class="hero-eyebrow inline-flex items-center gap-3 rounded-full border border-sky-400/30 bg-blue-500/15 px-4 py-2.5 shadow-[0_0_30px_rgba(56,189,248,0.08)]">
           <span class="relative flex size-3">
             <span class="absolute inset-0 animate-ping rounded-full bg-sky-300 opacity-60 motion-reduce:hidden"></span>
             <Icon name="lucide:graduation-cap" class="relative size-5 text-cyan-300" />
@@ -89,7 +89,7 @@ const d = {
             size="xl"
             variant="outline-light"
             icon="lucide:file-text"
-            class="focus-visible:outline focus-visible:outline-3 focus-visible:outline-sky-300 flex w-full items-center justify-center gap-2 border border-white/30 bg-white/[0.04] px-5 py-3 text-sm font-semibold backdrop-blur-md transition-all duration-300 hover:border-sky-300 hover:bg-white/10 sm:w-auto sm:px-6 sm:py-3.5"
+            class="focus-visible:outline focus-visible:outline-3 focus-visible:outline-sky-300 flex w-full items-center justify-center gap-2 border border-white/30 bg-white/[0.04] px-5 py-3 text-sm font-semibold transition-all duration-300 hover:border-sky-300 hover:bg-white/10 sm:w-auto sm:px-6 sm:py-3.5"
           >
             {hero.ctaSecondary}
           </Button>
@@ -150,12 +150,12 @@ const d = {
             <path d="M100 6 L194 42 L100 78 L6 42 Z" fill="url(#capTop)" stroke="#6d9bd6" stroke-width="1" stroke-linejoin="round" />
             <path d="M100 42 Q140 44 170 54" fill="none" stroke="#e9bd5a" stroke-width="2.5" stroke-linecap="round" />
             <ellipse cx="100" cy="42" rx="7" ry="4" fill="#f4d27a" />
-            <g class="hero-cap-tassel">
-              <path d="M170 54 L170 90" stroke="#e9bd5a" stroke-width="2.5" />
+          </svg>
+          <svg class="hero-cap-tassel" viewBox="0 0 200 130">
+                          <path d="M170 54 L170 90" stroke="#e9bd5a" stroke-width="2.5" />
               <circle cx="170" cy="91" r="4.5" fill="#f4d27a" />
               <path d="M166 93 L174 93 L179 120 L161 120 Z" fill="#d9a43c" />
               <path d="M168 96 L165 120 M170 96 L170 120 M172 96 L175 120" stroke="#fbe3a0" stroke-width="1" />
-            </g>
           </svg>
         </div>
 
@@ -855,18 +855,13 @@ const d = {
 }
 
 .hero-cap-tassel {
-  position: static;
-  width: auto;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
   height: auto;
-  background: none;
-  border-radius: 0;
-  transform: none;
-  transform-box: view-box;
-  transform-origin: 170px 54px;
-}
-
-.hero-cap-tassel::after {
-  content: none;
+  overflow: visible;
+  transform-origin: 85% 41.5%;
 }
 
 .hero-cap-svg {
@@ -949,7 +944,7 @@ const d = {
    ANIMACIONES DE ESCRITORIO
    ========================================================= */
 
-@media (min-width:1024px) and (prefers-reduced-motion:no-preference) {
+@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
 
   @keyframes visual-glow-pulse {
     from { opacity:.45;transform:scale(.85); }
@@ -1153,7 +1148,7 @@ const d = {
   }
 }
 
-@media (min-width:1024px) and (prefers-reduced-motion:no-preference) {
+@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
 
   .halo-rays {
     animation: halo-spin 60s linear infinite;
@@ -1840,10 +1835,10 @@ const d = {
    ANIMACIONES PRINCIPALES PARA TABLETS Y MÓVILES
    ========================================================= */
 
-@media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference), (pointer:coarse) and (prefers-reduced-motion:no-preference) {
 
   .hero-diploma-scene {
-    animation:m-float 6s ease-in-out infinite;
+    animation:m-float 6s 2s ease-in-out infinite;
   }
 
   .hero-cap {
@@ -1851,11 +1846,11 @@ const d = {
   }
 
   .hero-badge-top {
-    animation:m-float 5s ease-in-out infinite;
+    animation:m-float 5s 2.8s ease-in-out infinite;
   }
 
   .hero-badge-bottom {
-    animation:m-float 5s 1.2s ease-in-out infinite;
+    animation:m-float 5s 3.2s ease-in-out infinite;
   }
 
   .hero-cap-tassel {
@@ -1888,12 +1883,32 @@ const d = {
   }
 }
 
-/* Oculta solo hasta que arranca la entrada (si el JS falla, aparece a los 3s) */
+/* Primera entrada del texto: solo CSS, sin esperar al JavaScript.
+   El título y la descripción no se ocultan, para que carguen antes. */
+@media (prefers-reduced-motion:no-preference) {
+  .hero-copy [data-hero-in]:not(h1):not(.hero-description) {
+    animation:hero-aparece .9s var(--hero-ease) both;
+  }
+  .hero-heading > span,
+  .hero-description {
+    animation:hero-desliza 1s var(--hero-ease) backwards;
+  }
+  .hero-heading > span:nth-child(2) { animation-delay:.08s; }
+  .hero-heading > span:nth-child(3) { animation-delay:.16s; }
+  .hero-description { animation-delay:.24s; }
+  .hero-copy [data-hero-in]:nth-child(4) { animation-delay:.32s; }
+  .hero-copy [data-hero-in]:nth-child(5) { animation-delay:.4s; }
+  .hero-copy [data-hero-in]:nth-child(6) { animation-delay:.48s; }
+
+  @keyframes hero-aparece { from { opacity:0;translate:0 20px; } }
+  @keyframes hero-desliza { from { translate:0 24px; } }
+}
+
+/* Oculta el diploma hasta que arranca su entrada (si el JS falla, aparece a los 3s) */
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
-  .hero-section:not(.hero-ready) [data-hero-in],
   .hero-section:not(.hero-ready) .hero-visual {
     opacity:0;
-    animation:hero-failsafe 0s 3s forwards;
+    animation:hero-failsafe .3s 3s forwards;
   }
   @keyframes hero-failsafe { to { opacity:1; } }
 }
@@ -1902,7 +1917,7 @@ const d = {
    OPTIMIZACIÓN DE GAMA MEDIA
    ========================================================= */
 
-@media (max-width:1023px) {
+@media (max-width:1023px), (pointer:coarse) {
 
   .hero-section.hero-performance-medium .hero-orbit {
     display:none !important;
@@ -1946,7 +1961,7 @@ const d = {
    OPTIMIZACIÓN DE GAMA BAJA
    ========================================================= */
 
-@media (max-width:1023px) {
+@media (max-width:1023px), (pointer:coarse) {
 
   .hero-section.hero-performance-low *,
   .hero-section.hero-performance-low *::before,
@@ -2011,7 +2026,7 @@ const d = {
 
 
 /* Gama baja: un solo movimiento suave para que no se vea estático */
-@media (max-width:1023px) and (prefers-reduced-motion:no-preference) {
+@media (max-width:1023px) and (prefers-reduced-motion:no-preference), (pointer:coarse) and (prefers-reduced-motion:no-preference) {
   .hero-section.hero-performance-low .hero-diploma-scene {
     animation:m-float 7s ease-in-out infinite !important;
   }
@@ -2038,6 +2053,10 @@ const d = {
   .hero-section .hero-curve-line {
     stroke-dashoffset:0 !important;
   }
+}
+
+@media (pointer:coarse) {
+  .hero-curve-line { stroke-dashoffset:0; }
 }
 </style>
 
@@ -2090,13 +2109,11 @@ const d = {
     /* ---------- Coreografía de entrada ----------
        [elemento, estado inicial, espera (ms), duración (ms)] */
 
-    const blur: Keyframe = escritorio ? { filter: 'blur(14px)' } : {};
-
     const texto: Paso[] = [
       ['.hero-copy > div:nth-child(1)', { translate: '0 -18px' }, 100],
-      ['#hero-titulo > span:nth-child(1)', { translate: '-32px 0', ...blur }, 220],
-      ['#hero-titulo > span:nth-child(2)', { translate: '32px 0', ...blur }, 360],
-      ['#hero-titulo > span:nth-child(3)', { translate: '0 28px', ...blur }, 500, 1200],
+      ['#hero-titulo > span:nth-child(1)', { translate: '-32px 0' }, 220],
+      ['#hero-titulo > span:nth-child(2)', { translate: '32px 0' }, 360],
+      ['#hero-titulo > span:nth-child(3)', { translate: '0 28px' }, 500, 1200],
       ['.hero-description', { translate: '0 35px' }, 720],
       ['.hero-description + div', { translate: '0 30px' }, 840],
       ['.hero-btn-left', { translate: '0 24px' }, 960],
@@ -2140,13 +2157,20 @@ const d = {
       gamaBaja
         ? []
         : [...hero.querySelectorAll<SVGPathElement>('path[pathLength]')].map((trazo, i) =>
-            trazo.animate(
-              [
-                { strokeDasharray: '1', strokeDashoffset: '1' },
-                { strokeDasharray: '1', strokeDashoffset: '0' },
-              ],
-              { duration: 1200, delay: 1700 + i * 350, easing: 'ease-in-out', fill: 'backwards' }
-            )
+            escritorio
+              ? trazo.animate(
+                  [
+                    { strokeDasharray: '1', strokeDashoffset: '1' },
+                    { strokeDasharray: '1', strokeDashoffset: '0' },
+                  ],
+                  { duration: 1200, delay: 1700 + i * 350, easing: 'ease-in-out', fill: 'backwards' }
+                )
+              : trazo.closest('svg')!.animate([{ offset: 0, opacity: 0, translate: '-8px 0' }], {
+                  duration: 700,
+                  delay: 1500 + i * 250,
+                  easing: 'ease-out',
+                  fill: 'backwards',
+                })
           );
 
     /* ---------- Reproducir y repetir ---------- */
@@ -2175,7 +2199,8 @@ const d = {
       g.animaciones.forEach((a) => a.play());
     };
 
-    grupos.forEach(rebobinar);
+    // El texto ya entró con CSS; solo se prepara el diploma.
+    grupos.filter((g) => g.el.classList.contains('hero-visual')).forEach(rebobinar);
     hero.classList.add('hero-ready');
 
     // Al bajar y volver a subir, la entrada se repite.
