@@ -8,11 +8,11 @@ const emailHref = `mailto:${site.contact.email}`;
 
 <section
   id={site.finalCta.id}
-  class="contact-section relative isolate overflow-hidden bg-[#070B1B] py-20 sm:py-28 lg:py-32"
+  class="contact-section relative isolate scroll-mt-16 overflow-hidden bg-[#070B1B] py-20 sm:py-28 lg:py-32"
   data-contact-section
   aria-labelledby="contact-titulo"
 >
-  <!-- FONDO (degradados radiales: sin blur pesado) -->
+  <!-- FONDO -->
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="contact-orb contact-orb-blue absolute -right-40 -top-40 h-[600px] w-[600px] rounded-full"></div>
     <div class="contact-orb contact-orb-violet absolute -bottom-48 -left-40 h-[600px] w-[600px] rounded-full"></div>
@@ -38,7 +38,7 @@ const emailHref = `mailto:${site.contact.email}`;
         ESTAMOS PARA AYUDARLE
       </div>
 
-      <h2 id="contact-titulo" class="text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
+      <h2 id="contact-titulo" class="contact-title text-3xl font-bold leading-[1.15] tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.5rem]">
         {site.finalCta.title}
       </h2>
 
@@ -66,8 +66,8 @@ const emailHref = `mailto:${site.contact.email}`;
       <div class="relative z-10">
 
         <!-- MENSAJE -->
-        <div class="mb-10 text-center">
-          <div class="contact-main-icon mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-sky-300/25 bg-gradient-to-br from-sky-400/20 to-blue-600/20 text-sky-300" aria-hidden="true">
+        <div class="mb-10 text-center md:mb-12">
+          <div class="contact-main-icon mx-auto mb-5 flex size-16 items-center justify-center rounded-2xl border border-sky-300/30 bg-gradient-to-br from-sky-400/25 to-blue-600/25 text-sky-300" aria-hidden="true">
             <Icon name="lucide:calendar-check" class="size-8" aria-hidden="true" />
           </div>
 
@@ -81,7 +81,7 @@ const emailHref = `mailto:${site.contact.email}`;
         </div>
 
         <!-- TARJETAS DE CONTACTO -->
-        <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <div class="grid grid-cols-1 gap-3.5 md:grid-cols-3 md:gap-5">
 
           <!-- WHATSAPP -->
           <div class="contact-card-wrap" style="--card-delay: 80ms">
@@ -89,24 +89,24 @@ const emailHref = `mailto:${site.contact.email}`;
               href={site.contact.whatsappLink}
               target="_blank"
               rel="noopener noreferrer"
-              class="contact-card contact-card-whatsapp group relative flex h-full min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 text-center"
+              class="contact-card contact-card-whatsapp group relative flex h-full flex-row items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-5 text-left md:min-h-[240px] md:flex-col md:justify-center md:gap-0 md:p-6 md:text-center"
             >
               <div class="contact-card-line pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-[#25D366]/60 to-transparent" aria-hidden="true"></div>
 
-              <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-[#25D366]/25 bg-[#25D366]/10 text-[#25D366]" aria-hidden="true">
+              <div class="contact-icon flex size-14 shrink-0 items-center justify-center rounded-2xl border border-[#25D366]/30 bg-[#25D366]/10 text-[#25D366]" aria-hidden="true">
                 <Icon name="lucide:message-circle" class="size-7" aria-hidden="true" />
               </div>
 
-              <div class="mt-5">
+              <div class="min-w-0 flex-1 md:mt-5 md:w-full md:flex-none">
                 <p class="text-base font-bold text-white">{site.finalCta.whatsappLabel}</p>
-                <p class="mt-2 text-sm text-slate-200">{site.contact.whatsapp}</p>
-              </div>
+                <p class="mt-1.5 text-sm text-slate-200 md:mt-2">{site.contact.whatsapp}</p>
 
-              <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-[#4ADE80]">
-                Escribir por WhatsApp
-                <span class="sr-only">(se abre en una pestaña nueva)</span>
-                <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
-              </span>
+                <span class="contact-action mt-3.5 inline-flex items-center gap-2 rounded-full border border-[#25D366]/30 bg-[#25D366]/10 px-4 py-2 text-[13px] font-bold text-[#4ADE80] md:mt-5">
+                  Escribir por WhatsApp
+                  <span class="sr-only">(se abre en una pestaña nueva)</span>
+                  <Icon name="lucide:arrow-up-right" class="contact-arrow size-4" aria-hidden="true" />
+                </span>
+              </div>
 
               <div class="contact-card-glow contact-card-glow-green pointer-events-none absolute -bottom-16 -right-16 size-40 rounded-full" aria-hidden="true"></div>
             </a>
@@ -116,23 +116,23 @@ const emailHref = `mailto:${site.contact.email}`;
           <div class="contact-card-wrap" style="--card-delay: 190ms">
             <a
               href={emailHref}
-              class="contact-card contact-card-email group relative flex h-full min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 text-center"
+              class="contact-card contact-card-email group relative flex h-full flex-row items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-5 text-left md:min-h-[240px] md:flex-col md:justify-center md:gap-0 md:p-6 md:text-center"
             >
               <div class="contact-card-line pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-indigo-300/60 to-transparent" aria-hidden="true"></div>
 
-              <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-indigo-400/25 bg-indigo-500/10 text-indigo-300" aria-hidden="true">
+              <div class="contact-icon flex size-14 shrink-0 items-center justify-center rounded-2xl border border-indigo-400/30 bg-indigo-500/10 text-indigo-300" aria-hidden="true">
                 <Icon name="lucide:mail" class="size-7" aria-hidden="true" />
               </div>
 
-              <div class="mt-5 min-w-0 max-w-full">
+              <div class="min-w-0 flex-1 md:mt-5 md:w-full md:flex-none">
                 <p class="text-base font-bold text-white">{site.finalCta.emailLabel}</p>
-                <p class="mt-2 break-all text-sm text-slate-200">{site.contact.email}</p>
-              </div>
+                <p class="mt-1.5 break-all text-sm text-slate-200 md:mt-2">{site.contact.email}</p>
 
-              <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-indigo-200">
-                Enviar correo
-                <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
-              </span>
+                <span class="contact-action mt-3.5 inline-flex items-center gap-2 rounded-full border border-indigo-300/30 bg-indigo-400/10 px-4 py-2 text-[13px] font-bold text-indigo-200 md:mt-5">
+                  Enviar correo
+                  <Icon name="lucide:arrow-up-right" class="contact-arrow size-4" aria-hidden="true" />
+                </span>
+              </div>
 
               <div class="contact-card-glow contact-card-glow-indigo pointer-events-none absolute -bottom-16 -right-16 size-40 rounded-full" aria-hidden="true"></div>
             </a>
@@ -142,23 +142,23 @@ const emailHref = `mailto:${site.contact.email}`;
           <div class="contact-card-wrap" style="--card-delay: 300ms">
             <a
               href={phoneHref}
-              class="contact-card contact-card-phone group relative flex h-full min-h-[215px] flex-col items-center justify-center overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-6 text-center"
+              class="contact-card contact-card-phone group relative flex h-full flex-row items-center gap-4 overflow-hidden rounded-2xl border border-white/[0.14] bg-white/[0.05] p-5 text-left md:min-h-[240px] md:flex-col md:justify-center md:gap-0 md:p-6 md:text-center"
             >
               <div class="contact-card-line pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-violet-300/60 to-transparent" aria-hidden="true"></div>
 
-              <div class="contact-icon flex size-14 items-center justify-center rounded-2xl border border-violet-400/25 bg-violet-500/10 text-violet-300" aria-hidden="true">
+              <div class="contact-icon flex size-14 shrink-0 items-center justify-center rounded-2xl border border-violet-400/30 bg-violet-500/10 text-violet-300" aria-hidden="true">
                 <Icon name="lucide:phone" class="size-7" aria-hidden="true" />
               </div>
 
-              <div class="mt-5">
+              <div class="min-w-0 flex-1 md:mt-5 md:w-full md:flex-none">
                 <p class="text-base font-bold text-white">{site.finalCta.phoneLabel}</p>
-                <p class="mt-2 text-sm text-slate-200">{site.contact.phone}</p>
-              </div>
+                <p class="mt-1.5 text-sm text-slate-200 md:mt-2">{site.contact.phone}</p>
 
-              <span class="mt-5 inline-flex items-center gap-2 text-[13px] font-bold text-violet-200">
-                Llamar por teléfono
-                <Icon name="lucide:arrow-up-right" class="size-4" aria-hidden="true" />
-              </span>
+                <span class="contact-action mt-3.5 inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-violet-400/10 px-4 py-2 text-[13px] font-bold text-violet-200 md:mt-5">
+                  Llamar por teléfono
+                  <Icon name="lucide:arrow-up-right" class="contact-arrow size-4" aria-hidden="true" />
+                </span>
+              </div>
 
               <div class="contact-card-glow contact-card-glow-violet pointer-events-none absolute -bottom-16 -right-16 size-40 rounded-full" aria-hidden="true"></div>
             </a>
@@ -167,15 +167,22 @@ const emailHref = `mailto:${site.contact.email}`;
         </div>
 
         <!-- PIE DEL PANEL -->
-        <div class="mt-9 flex flex-col items-center justify-center gap-3 border-t border-white/[0.12] pt-7 text-center sm:flex-row sm:gap-4">
-          <div class="flex size-9 shrink-0 items-center justify-center rounded-full border border-emerald-400/25 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
-            <Icon name="lucide:shield-check" class="size-4" aria-hidden="true" />
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 border-t border-white/[0.12] pt-7 text-center sm:flex-row sm:gap-8 md:mt-10">
+          <div class="flex items-center gap-3">
+            <div class="flex size-9 shrink-0 items-center justify-center rounded-full border border-emerald-400/25 bg-emerald-400/10 text-emerald-300" aria-hidden="true">
+              <Icon name="lucide:shield-check" class="size-4" aria-hidden="true" />
+            </div>
+            <p class="text-sm font-semibold text-white">Sin compromiso</p>
           </div>
 
-          <p class="text-sm leading-6 text-slate-200">
-            <span class="font-semibold text-white">Sin compromiso.</span>
-            Respuesta en menos de 24 horas hábiles.
-          </p>
+          <span class="hidden h-6 w-px bg-white/[0.14] sm:block" aria-hidden="true"></span>
+
+          <div class="flex items-center gap-3">
+            <div class="flex size-9 shrink-0 items-center justify-center rounded-full border border-sky-400/25 bg-sky-400/10 text-sky-300" aria-hidden="true">
+              <Icon name="lucide:clock" class="size-4" aria-hidden="true" />
+            </div>
+            <p class="text-left text-sm leading-6 text-slate-200">Respuesta en menos de 24 horas hábiles</p>
+          </div>
         </div>
 
       </div>
@@ -198,24 +205,60 @@ const emailHref = `mailto:${site.contact.email}`;
      FONDO
   ========================================= */
 
-  /* Luces: degradado radial en lugar de blur gigante */
   .contact-orb {
     pointer-events: none;
   }
-  .contact-orb-blue { background: radial-gradient(circle, rgba(37, 99, 235, 0.3), transparent 68%); }
-  .contact-orb-violet { background: radial-gradient(circle, rgba(109, 40, 217, 0.3), transparent 68%); }
+
+  .contact-orb-blue {
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.3), transparent 68%);
+  }
+
+  .contact-orb-violet {
+    background: radial-gradient(circle, rgba(109, 40, 217, 0.3), transparent 68%);
+  }
+
   .contact-orb-cyan {
     left: calc(50% - 200px);
     top: calc(50% - 200px);
     background: radial-gradient(circle, rgba(6, 182, 212, 0.14), transparent 68%);
   }
 
-  .contact-glow-blue { background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 68%); }
-  .contact-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 68%); }
+  .contact-glow-blue {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.22), transparent 68%);
+  }
 
-  /* Cristal esmerilado: solo PC */
-  .contact-glass { backdrop-filter: none; }
-  .contact-section[data-motion="full"] .contact-glass { backdrop-filter: blur(18px); }
+  .contact-glow-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.2), transparent 68%);
+  }
+
+  /* Cristal esmerilado: solo en modo full */
+  .contact-glass {
+    backdrop-filter: none;
+  }
+
+  .contact-section[data-motion="full"] .contact-glass {
+    backdrop-filter: blur(18px);
+  }
+
+  /* =========================================
+     TÍTULO
+  ========================================= */
+
+  .contact-title {
+    background: linear-gradient(180deg, #ffffff 35%, #bae6fd 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  @media (forced-colors: active) {
+    .contact-title {
+      background: none;
+      -webkit-text-fill-color: currentColor;
+      color: CanvasText;
+    }
+  }
 
   /* =========================================
      PANEL Y TARJETAS
@@ -226,6 +269,12 @@ const emailHref = `mailto:${site.contact.email}`;
       0 30px 100px rgba(0, 0, 0, 0.42),
       inset 0 1px 0 rgba(255, 255, 255, 0.06);
     transition: border-color 0.4s ease;
+  }
+
+  .contact-main-icon {
+    box-shadow:
+      0 0 0 7px rgba(56, 189, 248, 0.06),
+      0 14px 40px rgba(14, 165, 233, 0.2);
   }
 
   .contact-card {
@@ -248,18 +297,39 @@ const emailHref = `mailto:${site.contact.email}`;
     transition: opacity 0.4s ease;
   }
 
-  .contact-card-line { opacity: 0; transition: opacity 0.4s ease; }
+  .contact-card-line {
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
 
   .contact-card-glow {
     transition: transform 0.5s ease;
   }
-  .contact-card-glow-green { background: radial-gradient(circle, rgba(37, 211, 102, 0.16), transparent 68%); }
-  .contact-card-glow-indigo { background: radial-gradient(circle, rgba(99, 102, 241, 0.18), transparent 68%); }
-  .contact-card-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 68%); }
+
+  .contact-card-glow-green {
+    background: radial-gradient(circle, rgba(37, 211, 102, 0.16), transparent 68%);
+  }
+
+  .contact-card-glow-indigo {
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.18), transparent 68%);
+  }
+
+  .contact-card-glow-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.18), transparent 68%);
+  }
 
   .contact-icon {
     position: relative;
     transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .contact-arrow {
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Respuesta al toque (celular y tablet) */
+  .contact-card:active {
+    transform: scale(0.985);
   }
 
   /* Foco visible para teclado */
@@ -269,28 +339,56 @@ const emailHref = `mailto:${site.contact.email}`;
     border-color: rgba(125, 211, 252, 0.6);
   }
 
-  .contact-card:focus-visible .contact-card-line { opacity: 1; }
+  .contact-card:focus-visible .contact-card-line {
+    opacity: 1;
+  }
+
+  .contact-card:focus-visible .contact-arrow {
+    transform: translate(3px, -3px);
+  }
 
   /* Hover: solo con mouse */
   @media (hover: hover) and (pointer: fine) {
-    .contact-main-panel:hover { border-color: rgba(125, 211, 252, 0.25); }
+    .contact-main-panel:hover {
+      border-color: rgba(125, 211, 252, 0.25);
+    }
 
-    .contact-card:hover { transform: translateY(-9px); }
-    .contact-card:hover::before { opacity: 1; }
-    .contact-card:hover .contact-card-line { opacity: 1; }
-    .contact-card:hover .contact-card-glow { transform: scale(1.5); }
-    .contact-card:hover .contact-icon { transform: translateY(-4px) scale(1.09) rotate(-4deg); }
+    .contact-card:hover {
+      transform: translateY(-9px);
+    }
+
+    .contact-card:hover::before {
+      opacity: 1;
+    }
+
+    .contact-card:hover .contact-card-line {
+      opacity: 1;
+    }
+
+    .contact-card:hover .contact-card-glow {
+      transform: scale(1.5);
+    }
+
+    .contact-card:hover .contact-icon {
+      transform: translateY(-4px) scale(1.09) rotate(-4deg);
+    }
+
+    .contact-card:hover .contact-arrow {
+      transform: translate(3px, -3px);
+    }
 
     .contact-card-whatsapp:hover {
       border-color: rgba(37, 211, 102, 0.55);
       background-color: rgba(37, 211, 102, 0.08);
       box-shadow: 0 20px 50px rgba(37, 211, 102, 0.12);
     }
+
     .contact-card-email:hover {
       border-color: rgba(129, 140, 248, 0.55);
       background-color: rgba(99, 102, 241, 0.08);
       box-shadow: 0 20px 50px rgba(99, 102, 241, 0.13);
     }
+
     .contact-card-phone:hover {
       border-color: rgba(167, 139, 250, 0.55);
       background-color: rgba(139, 92, 246, 0.08);
@@ -299,42 +397,75 @@ const emailHref = `mailto:${site.contact.email}`;
   }
 
   /* =========================================
-     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
+     ANIMACIONES CONTINUAS
   ========================================= */
 
-  .contact-ping { display: none; }
+  .contact-ping {
+    display: none;
+  }
+
   .contact-section[data-motion="full"] .contact-ping {
     display: inline-flex;
     animation: contact-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
-  .contact-section[data-motion="full"] .contact-orb-blue { animation: contactFloatBlue 14s ease-in-out infinite alternate; }
-  .contact-section[data-motion="full"] .contact-orb-violet { animation: contactFloatViolet 17s ease-in-out infinite alternate; }
-  .contact-section[data-motion="full"] .contact-orb-cyan { animation: contactFloatCyan 12s ease-in-out infinite alternate; }
-  .contact-section[data-motion="full"] .contact-main-icon { animation: contactIconFloat 4s ease-in-out infinite; }
+  .contact-section[data-motion="full"] .contact-orb-blue {
+    animation: contactFloatBlue 14s ease-in-out infinite alternate;
+  }
+
+  .contact-section[data-motion="full"] .contact-orb-violet {
+    animation: contactFloatViolet 17s ease-in-out infinite alternate;
+  }
+
+  .contact-section[data-motion="full"] .contact-orb-cyan {
+    animation: contactFloatCyan 12s ease-in-out infinite alternate;
+  }
+
+  .contact-section[data-motion="full"] .contact-main-icon {
+    animation: contactIconFloat 4s ease-in-out infinite;
+  }
 
   @keyframes contact-ping {
-    75%, 100% { transform: scale(2); opacity: 0; }
+    75%, 100% {
+      transform: scale(2);
+      opacity: 0;
+    }
   }
 
   @keyframes contactFloatBlue {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(-35px, 28px, 0) scale(1.12); }
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(-35px, 28px, 0) scale(1.12);
+    }
   }
 
   @keyframes contactFloatViolet {
-    from { transform: translate3d(0, 0, 0) scale(1); }
-    to { transform: translate3d(35px, -25px, 0) scale(1.1); }
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(35px, -25px, 0) scale(1.1);
+    }
   }
 
   @keyframes contactFloatCyan {
-    from { transform: scale(0.92); }
-    to { transform: translate3d(20px, -20px, 0) scale(1.12); }
+    from {
+      transform: scale(0.92);
+    }
+    to {
+      transform: translate3d(20px, -20px, 0) scale(1.12);
+    }
   }
 
   @keyframes contactIconFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-6px); }
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
   }
 
   /* Pausa cuando la sección no se ve */
@@ -345,22 +476,20 @@ const emailHref = `mailto:${site.contact.email}`;
   }
 
   /* =========================================
-     ENTRADA AL HACER SCROLL
-     lite = fundido + subida corta, una sola vez
-     full = desenfoque, se repite, tarjetas escalonadas
+     ANIMACIONES DE ENTRADA
   ========================================= */
 
-  /* lite: solo encabezado, panel y firma (las tarjetas viajan dentro del panel) */
   .contact-section[data-motion="lite"].contact-motion-ready .contact-reveal:not(.is-visible) {
     opacity: 0;
     transform: translate3d(0, 18px, 0);
   }
 
   .contact-section[data-motion="lite"].contact-motion-ready .contact-reveal {
-    transition: opacity 0.5s ease, transform 0.55s ease-out;
+    transition:
+      opacity 0.5s ease,
+      transform 0.55s ease-out;
   }
 
-  /* full */
   .contact-section[data-motion="full"].contact-motion-ready .contact-reveal:not(.is-visible),
   .contact-section[data-motion="full"].contact-motion-ready .contact-card-wrap:not(.is-visible) {
     opacity: 0;
@@ -386,12 +515,11 @@ const emailHref = `mailto:${site.contact.email}`;
     opacity: 1;
     transform: none;
     filter: none;
+    will-change: auto;
   }
 
   /* =========================================
-     CELULARES Y EQUIPOS MODESTOS (lite / off)
-     Colores sólidos, sin capas translúcidas ni brillos
-     superpuestos: evita franjas y manchas al hacer scroll.
+     MÓVILES Y EQUIPOS MODESTOS
   ========================================= */
 
   .contact-section:not([data-motion="full"]) .contact-main-panel {
@@ -426,13 +554,29 @@ const emailHref = `mailto:${site.contact.email}`;
     display: none;
   }
 
+  /* En celular la franja de color va a la izquierda (tarjeta en fila) */
+  @media (max-width: 767px) {
+    .contact-section:not([data-motion="full"]) .contact-card-whatsapp {
+      box-shadow: inset 3px 0 0 #25d366;
+    }
+
+    .contact-section:not([data-motion="full"]) .contact-card-email {
+      box-shadow: inset 3px 0 0 #818cf8;
+    }
+
+    .contact-section:not([data-motion="full"]) .contact-card-phone {
+      box-shadow: inset 3px 0 0 #a78bfa;
+    }
+  }
+
   /* =========================================
      MÓVILES
   ========================================= */
 
   @media (max-width: 640px) {
-    .contact-card { min-height: 195px; }
-    .contact-orb { opacity: 0.65; }
+    .contact-orb {
+      opacity: 0.65;
+    }
   }
 
   /* =========================================
@@ -473,132 +617,312 @@ const emailHref = `mailto:${site.contact.email}`;
 <script>
   type Level = 'full' | 'lite' | 'off';
 
-  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+  type ContactCleanup = () => void;
+
+  const contactCleanups = new WeakMap<HTMLElement, ContactCleanup>();
+
+  const reducedMotionQuery = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  );
+
+  /* =========================================
+     DETECCIÓN DEL NIVEL DE MOVIMIENTO
+  ========================================= */
+
   function detectLevel(): Level {
     const fromRoot = document.documentElement.dataset.motion as Level | undefined;
-    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') {
+      return fromRoot;
+    }
 
     const nav = navigator as Navigator & {
       deviceMemory?: number;
       connection?: { saveData?: boolean };
     };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const reduce = reducedMotionQuery.matches;
     const saveData = !!nav.connection?.saveData;
-    const small = matchMedia('(max-width: 1024px)').matches;
-    const touch = matchMedia('(pointer: coarse)').matches;
+    // 1024 px o más cuenta como PC/laptop (igual que Hero y Problem)
+    const small = window.matchMedia('(max-width: 1023px)').matches;
+    const touch = window.matchMedia('(pointer: coarse)').matches;
     const cores = navigator.hardwareConcurrency || 4;
     const mem = nav.deviceMemory || 4;
 
     if (reduce || saveData) return 'off';
     if (small || touch || cores <= 4 || mem <= 4) return 'lite';
+
     return 'full';
   }
 
-  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
-  function watchPerformance(section: HTMLElement) {
+  /* =========================================
+     COMPROBACIÓN DE RENDIMIENTO
+     Se cancela correctamente al limpiar.
+  ========================================= */
+
+  function watchPerformance(
+    section: HTMLElement,
+    onCleanup: (cleanup: () => void) => void
+  ) {
     if (section.dataset.motion !== 'full') return;
 
     let frames = 0;
     let last = 0;
     let total = 0;
+    let rafId = 0;
+    let stopped = false;
+
+    const stop = () => {
+      stopped = true;
+
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    onCleanup(stop);
 
     const tick = (now: number) => {
+      if (stopped) return;
+
       if (last) {
         total += now - last;
         frames++;
       }
+
       last = now;
 
       if (frames < 24) {
-        requestAnimationFrame(tick);
+        rafId = requestAnimationFrame(tick);
         return;
       }
-      if (total / frames > 34) section.dataset.motion = 'lite';
+
+      rafId = 0;
+
+      if (!stopped && total / frames > 34) {
+        section.dataset.motion = 'lite';
+      }
     };
 
-    requestAnimationFrame(tick);
+    rafId = requestAnimationFrame(tick);
   }
 
-  const initContactAnimations = () => {
-    const sections = document.querySelectorAll<HTMLElement>('[data-contact-section]');
+  /* =========================================
+     LIMPIEZA DE UNA SECCIÓN
+  ========================================= */
+
+  function cleanupContactSection(section: HTMLElement) {
+    const cleanup = contactCleanups.get(section);
+
+    if (cleanup) {
+      cleanup();
+      contactCleanups.delete(section);
+    }
+
+    section.removeAttribute('data-contact-initialized');
+    section.removeAttribute('data-motion');
+    section.classList.remove(
+      'contact-motion-ready',
+      'is-live'
+    );
+
+    section.querySelectorAll<HTMLElement>(
+      '.contact-reveal, .contact-card-wrap'
+    ).forEach((element) => {
+      element.classList.remove('is-visible');
+    });
+  }
+
+  /* =========================================
+     INICIALIZACIÓN
+  ========================================= */
+
+  function initContactAnimations() {
+    const sections = document.querySelectorAll<HTMLElement>(
+      '[data-contact-section]'
+    );
 
     sections.forEach((section) => {
-      if (section.dataset.contactInitialized === 'true') return;
+      if (contactCleanups.has(section)) return;
+
       section.dataset.contactInitialized = 'true';
 
       const level = detectLevel();
       section.dataset.motion = level;
 
       const elements = Array.from(
-        section.querySelectorAll<HTMLElement>('.contact-reveal, .contact-card-wrap')
+        section.querySelectorAll<HTMLElement>(
+          '.contact-reveal, .contact-card-wrap'
+        )
       );
 
-      if (level === 'off' || !('IntersectionObserver' in window)) {
-        elements.forEach((e) => e.classList.add('is-visible'));
+      let observer: IntersectionObserver | null = null;
+      let liveObserver: IntersectionObserver | null = null;
+      let performanceCleanup: (() => void) | null = null;
+      let perfChecked = false;
+      let disposed = false;
+
+      const handleReducedMotion = (event: MediaQueryListEvent) => {
+        if (!event.matches || disposed) return;
+
+        observer?.disconnect();
+        liveObserver?.disconnect();
+
+        performanceCleanup?.();
+        performanceCleanup = null;
+
+        section.dataset.motion = 'off';
+        section.classList.remove('contact-motion-ready');
         section.classList.add('is-live');
+
+        elements.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+      };
+
+      const cleanup = () => {
+        if (disposed) return;
+
+        disposed = true;
+
+        observer?.disconnect();
+        liveObserver?.disconnect();
+
+        performanceCleanup?.();
+        performanceCleanup = null;
+
+        reducedMotionQuery.removeEventListener(
+          'change',
+          handleReducedMotion
+        );
+      };
+
+      contactCleanups.set(section, cleanup);
+
+      /* Si el usuario prefiere movimiento reducido */
+      if (level === 'off') {
+        elements.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+
+        section.classList.add('is-live');
+
+        reducedMotionQuery.addEventListener(
+          'change',
+          handleReducedMotion
+        );
+
+        return;
+      }
+
+      /* Sin IntersectionObserver: contenido siempre visible */
+      if (!('IntersectionObserver' in window)) {
+        elements.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+
+        section.classList.add('is-live');
+
+        reducedMotionQuery.addEventListener(
+          'change',
+          handleReducedMotion
+        );
+
         return;
       }
 
       section.classList.add('contact-motion-ready');
 
       const repeat = level === 'full';
-      let perfChecked = false;
 
       /* ---------- Entrada al hacer scroll ---------- */
 
-      const observer = new IntersectionObserver(
+      observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             const element = entry.target as HTMLElement;
 
             if (entry.isIntersecting) {
               element.classList.add('is-visible');
-              if (!repeat) observer.unobserve(element);
+
+              if (!repeat) {
+                observer?.unobserve(element);
+              }
             } else if (repeat) {
               element.classList.remove('is-visible');
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
+        {
+          threshold: 0.12,
+          rootMargin: '0px 0px -45px 0px'
+        }
       );
 
-      elements.forEach((e) => observer.observe(e));
+      elements.forEach((element) => {
+        observer?.observe(element);
+      });
 
-      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
+      /* ---------- Pausa fuera de pantalla ---------- */
 
-      const liveObserver = new IntersectionObserver(
+      liveObserver = new IntersectionObserver(
         (entries) => {
-          const visible = entries.some((e) => e.isIntersecting);
+          const visible = entries.some(
+            (entry) => entry.isIntersecting
+          );
+
           section.classList.toggle('is-live', visible);
 
           if (visible && !perfChecked) {
             perfChecked = true;
-            watchPerformance(section);
+
+            watchPerformance(section, (stop) => {
+              performanceCleanup = stop;
+            });
           }
         },
         { threshold: 0 }
       );
+
       liveObserver.observe(section);
 
-      /* ---------- Cambio de preferencia de movimiento ---------- */
+      /* ---------- Preferencia de movimiento ---------- */
 
-      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
-        if (!event.matches) return;
-
-        observer.disconnect();
-        liveObserver.disconnect();
-
-        section.dataset.motion = 'off';
-        section.classList.remove('contact-motion-ready');
-        elements.forEach((e) => e.classList.add('is-visible'));
-      });
+      reducedMotionQuery.addEventListener(
+        'change',
+        handleReducedMotion
+      );
     });
-  };
+  }
 
-  document.addEventListener('astro:page-load', initContactAnimations);
+  /* =========================================
+     EVENTOS DE ASTRO
+  ========================================= */
 
+  function cleanupAllContactSections() {
+    document.querySelectorAll<HTMLElement>(
+      '[data-contact-section]'
+    ).forEach(cleanupContactSection);
+  }
+
+  document.addEventListener(
+    'astro:page-load',
+    initContactAnimations
+  );
+
+  document.addEventListener(
+    'astro:before-swap',
+    cleanupAllContactSections
+  );
+
+  /* Carga inicial */
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initContactAnimations, { once: true });
+    document.addEventListener(
+      'DOMContentLoaded',
+      initContactAnimations,
+      { once: true }
+    );
   } else {
     initContactAnimations();
   }
