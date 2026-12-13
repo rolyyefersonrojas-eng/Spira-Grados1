@@ -3,7 +3,7 @@ import { Icon } from 'astro-icon/components';
 
 // Ruta base para GitHub Pages (siempre termina en "/")
 const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const img = (file: string) => `${base}images/${file}`;
+const img = (file: string) => `${base}images/${encodeURIComponent(file)}`;
 
 const audiences = {
   eyebrow: "PARA CADA ÁREA",
@@ -41,15 +41,17 @@ const audiences = {
     }
   ]
 };
+
+const titleId = "areas-titulo";
 ---
 
 <section
   id="para-cada-area"
   class="areas-section relative isolate overflow-hidden py-24 sm:py-28 lg:py-32"
   data-areas-section
-  aria-labelledby="areas-titulo"
+  aria-labelledby={titleId}
 >
-  <!-- Fondo decorativo (degradados radiales: sin blur pesado) -->
+  <!-- Fondo decorativo -->
   <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
     <div class="areas-grid absolute inset-0"></div>
     <div class="areas-orb areas-orb-a absolute -left-56 top-20 size-[34rem] rounded-full"></div>
@@ -72,7 +74,7 @@ const audiences = {
         </span>
       </div>
 
-      <h2 id="areas-titulo" class="text-3xl leading-[1.12] font-extrabold tracking-[-0.045em] text-[#102344] sm:text-4xl md:text-5xl lg:text-[3.65rem]">
+      <h2 id={titleId} class="text-3xl leading-[1.12] font-extrabold tracking-[-0.045em] text-[#102344] sm:text-4xl md:text-5xl lg:text-[3.65rem]">
         {audiences.title}
         <span class="area-heading-gradient mt-2 block">
           {audiences.highlight}
@@ -97,7 +99,7 @@ const audiences = {
     >
       <div class="areas-panel relative overflow-hidden rounded-[2rem] p-3 sm:rounded-[2.5rem] sm:p-5 lg:p-6">
 
-        <!-- Luces interiores (degradados, sin blur) -->
+        <!-- Luces interiores -->
         <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div class="areas-panel-grid absolute inset-0"></div>
           <div class="areas-inner-light areas-inner-a absolute -left-40 top-1/4 size-[30rem] rounded-full"></div>
@@ -207,7 +209,7 @@ const audiences = {
                 ]}
               >
 
-                <!-- Imagen -->
+                <!-- Imagen decorativa -->
                 <div class="absolute inset-0 -z-20 overflow-hidden">
                   <img
                     src={item.image}
@@ -215,6 +217,7 @@ const audiences = {
                     width="1600"
                     height="1000"
                     loading={i === 0 ? "eager" : "lazy"}
+                    fetchpriority={i === 0 ? "high" : "auto"}
                     decoding="async"
                     class="area-image h-full w-full object-cover object-center"
                   />
@@ -263,7 +266,7 @@ const audiences = {
 
                 <!-- Número decorativo -->
                 <span class="area-number pointer-events-none absolute bottom-3 right-5 select-none text-8xl leading-none font-black tracking-[-0.08em] text-white/[0.09] sm:bottom-5 sm:right-9 sm:text-[9rem]" aria-hidden="true">
-                  0{i + 1}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
 
                 <!-- Marco interior -->
@@ -334,7 +337,6 @@ const audiences = {
     mask-image: linear-gradient(to bottom, transparent, black 15%, black 80%, transparent);
   }
 
-  /* Luces: degradado radial en lugar de blur gigante */
   .areas-orb-a { background: radial-gradient(circle, rgba(186, 230, 253, 0.6), transparent 68%); }
   .areas-orb-b { background: radial-gradient(circle, rgba(199, 210, 254, 0.6), transparent 68%); }
   .areas-inner-a { background: radial-gradient(circle, rgba(14, 165, 233, 0.2), transparent 68%); }
@@ -407,6 +409,24 @@ const audiences = {
       color 0.3s ease;
   }
 
+  /* Barra de acento de la pestaña activa (solo en PC/tablet; en móvil se usa la línea de abajo) */
+  .area-tab::before {
+    content: "";
+    position: absolute;
+    z-index: 11;
+    left: 0;
+    top: 20%;
+    bottom: 20%;
+    width: 3px;
+    border-radius: 0 3px 3px 0;
+    background: linear-gradient(180deg, #38bdf8, #6366f1);
+    transform: scaleY(0);
+    transition: transform 0.35s ease;
+    pointer-events: none;
+  }
+
+  .area-tab.is-active::before { transform: scaleY(1); }
+
   .area-tab-sub { color: #cbd5e1; }
 
   .area-tab-glow {
@@ -436,6 +456,7 @@ const audiences = {
     border-color: transparent;
     background: linear-gradient(135deg, #0284c7, #4338ca);
     color: white;
+    box-shadow: 0 8px 18px -8px rgba(56, 189, 248, 0.7);
   }
 
   .area-tab-arrow { color: #7dd3fc; transition: transform 0.3s ease; }
@@ -466,16 +487,32 @@ const audiences = {
       background: rgba(255, 255, 255, 0.1);
       color: white;
     }
+
     .area-tab:hover .area-tab-icon { transform: scale(1.06) rotate(-4deg); }
 
-    .areas-section[data-motion="full"] .area-image { transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-    .areas-section[data-motion="full"] .area-panel:hover .area-image { transform: scale(1.045); }
+    .areas-section[data-motion="full"] .area-image {
+      transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+    }
 
-    .areas-section[data-motion="full"] .area-feature-icon { transition: transform 0.4s ease, background-color 0.4s ease; }
-    .areas-section[data-motion="full"] .area-panel:hover .area-feature-icon { transform: translateY(-4px) rotate(4deg); }
+    .areas-section[data-motion="full"] .area-panel:hover .area-image {
+      transform: scale(1.045);
+    }
 
-    .areas-section[data-motion="full"] .area-number { transition: transform 0.6s ease; }
-    .areas-section[data-motion="full"] .area-panel:hover .area-number { transform: translateY(-5px); }
+    .areas-section[data-motion="full"] .area-feature-icon {
+      transition: transform 0.4s ease, background-color 0.4s ease;
+    }
+
+    .areas-section[data-motion="full"] .area-panel:hover .area-feature-icon {
+      transform: translateY(-4px) rotate(4deg);
+    }
+
+    .areas-section[data-motion="full"] .area-number {
+      transition: transform 0.6s ease;
+    }
+
+    .areas-section[data-motion="full"] .area-panel:hover .area-number {
+      transform: translateY(-5px);
+    }
   }
 
   /* =========================================
@@ -484,12 +521,24 @@ const audiences = {
 
   .area-panel[hidden] { display: none !important; }
 
+  /* Mensaje más legible sobre la foto */
+  .area-message { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+
+  /* Número decorativo con degradado suave */
+  .area-panel .area-number {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0.02));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
   /* Indicadores */
   .area-dot {
     width: 7px;
     background: rgba(148, 163, 184, 0.45);
     transition: width 0.3s ease, background-color 0.3s ease;
   }
+
   .area-dot.is-active {
     width: 25px;
     background: linear-gradient(90deg, #38bdf8, #818cf8);
@@ -497,10 +546,12 @@ const audiences = {
 
   /* Punto que pulsa: solo PC y solo si la sección se ve */
   .area-ping { display: none; }
+
   .areas-section[data-motion="full"] .area-ping {
     display: inline-flex;
     animation: area-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
+
   .areas-section:not(.is-live) .area-ping { animation-play-state: paused; }
 
   @keyframes area-ping {
@@ -509,7 +560,6 @@ const audiences = {
 
   /* =========================================
      CAMBIO DE PESTAÑA
-     full = efecto completo | lite = solo fundido corto
   ========================================= */
 
   @keyframes area-fade-in {
@@ -541,9 +591,11 @@ const audiences = {
   .areas-section[data-motion="full"] .area-panel.is-visible .area-image {
     animation: area-image-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
   .areas-section[data-motion="full"] .area-panel.is-visible .area-content {
     animation: area-content-in 0.8s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
   .areas-section[data-motion="full"] .area-panel.is-visible .area-feature-icon {
     animation: area-icon-in 0.65s 0.15s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
@@ -554,22 +606,22 @@ const audiences = {
 
   .area-reveal { opacity: 1; transform: none; filter: none; }
 
-  /* lite: fundido + subida corta, una sola vez, sin blur */
   .areas-section[data-motion="lite"].motion-ready .area-reveal:not(.is-in-view) {
     opacity: 0;
     transform: translate3d(0, 16px, 0);
   }
+
   .areas-section[data-motion="lite"].motion-ready .area-reveal {
     transition: opacity 0.5s ease, transform 0.55s ease-out;
   }
 
-  /* full: entrada con desenfoque, se repite */
   .areas-section[data-motion="full"].motion-ready .area-reveal:not(.is-in-view) {
     opacity: 0;
     transform: translate3d(0, -38px, 0) scale(0.985);
     filter: blur(5px);
     will-change: opacity, transform, filter;
   }
+
   .areas-section[data-motion="full"].motion-ready .area-reveal {
     transition:
       opacity 750ms ease,
@@ -595,14 +647,16 @@ const audiences = {
       scroll-snap-type: x mandatory;
       -webkit-overflow-scrolling: touch;
     }
+
     .area-tab { scroll-snap-align: start; }
+    .area-tab::before { display: none; }
     .area-tab.is-active { transform: translateY(-2px); }
     .area-panel { min-height: 29rem; }
     .area-content { padding-bottom: 2rem; }
   }
 
   /* =========================================
-     SIN MOVIMIENTO (off / reducir movimiento)
+     SIN MOVIMIENTO
   ========================================= */
 
   .areas-section[data-motion="off"] *,
@@ -611,6 +665,7 @@ const audiences = {
     animation: none !important;
     transition: none !important;
   }
+
   .areas-section[data-motion="off"] .area-reveal {
     opacity: 1 !important;
     transform: none !important;
@@ -624,6 +679,7 @@ const audiences = {
       animation: none !important;
       transition: none !important;
     }
+
     .area-reveal {
       opacity: 1 !important;
       transform: none !important;
@@ -635,52 +691,71 @@ const audiences = {
 <script>
   type Level = 'full' | 'lite' | 'off';
 
-  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+  const areaCleanups = new WeakMap<HTMLElement, () => void>();
+
+  /* PC y laptop = full; celular y tablet = lite; sin gama media ni baja */
   function detectLevel(): Level {
     const fromRoot = document.documentElement.dataset.motion as Level | undefined;
-    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') {
+      return fromRoot;
+    }
 
     const nav = navigator as Navigator & {
-      deviceMemory?: number;
       connection?: { saveData?: boolean };
     };
+
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = !!nav.connection?.saveData;
-    const small = matchMedia('(max-width: 1024px)').matches;
-    const touch = matchMedia('(pointer: coarse)').matches;
-    const cores = navigator.hardwareConcurrency || 4;
-    const mem = nav.deviceMemory || 4;
+    const saveData = Boolean(nav.connection?.saveData);
 
     if (reduce || saveData) return 'off';
-    if (small || touch || cores <= 4 || mem <= 4) return 'lite';
-    return 'full';
+
+    const wide = matchMedia('(min-width: 1024px)').matches;
+    const precise = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    return wide && precise ? 'full' : 'lite';
   }
 
-  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
-  function watchPerformance(section: HTMLElement) {
-    if (section.dataset.motion !== 'full') return;
+  /* Si un PC va lento, baja a lite (una sola vez, con la sección ya visible) */
+  function watchPerformance(section: HTMLElement): () => void {
+    if (section.dataset.motion !== 'full') {
+      return () => {};
+    }
 
-    let frames = 0;
-    let last = 0;
-    let total = 0;
+    let frameId = 0;
 
-    const tick = (now: number) => {
-      if (last) {
-        total += now - last;
-        frames++;
-      }
-      last = now;
+    const timer = window.setTimeout(() => {
+      if (document.visibilityState !== 'visible') return;
 
-      if (frames < 24) {
-        requestAnimationFrame(tick);
-        return;
-      }
-      if (total / frames > 34) {
-        section.dataset.motion = 'lite';
-      }
+      let frames = 0;
+      let last = 0;
+      let total = 0;
+
+      const tick = (now: number) => {
+        if (last) {
+          total += Math.min(now - last, 100);
+          frames++;
+        }
+
+        last = now;
+
+        if (frames < 24) {
+          frameId = requestAnimationFrame(tick);
+          return;
+        }
+
+        if (total / frames > 34) {
+          section.dataset.motion = 'lite';
+        }
+      };
+
+      frameId = requestAnimationFrame(tick);
+    }, 2200);
+
+    return () => {
+      window.clearTimeout(timer);
+      cancelAnimationFrame(frameId);
     };
-
-    requestAnimationFrame(tick);
   }
 
   function initAreasSection() {
@@ -688,97 +763,147 @@ const audiences = {
 
     sections.forEach((section) => {
       if (section.dataset.areasInitialized === 'true') return;
+
       section.dataset.areasInitialized = 'true';
 
-      const level = detectLevel();
-      section.dataset.motion = level;
+      const controller = new AbortController();
+      const { signal } = controller;
 
-      /* ---------- Entrada al hacer scroll ---------- */
+      let revealObserver: IntersectionObserver | null = null;
+      let liveObserver: IntersectionObserver | null = null;
+      let stopPerformanceWatch = () => {};
 
       const revealItems = Array.from(
         section.querySelectorAll<HTMLElement>('.area-reveal')
       );
 
       const canObserve = 'IntersectionObserver' in window;
+      const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
+      const desktopQuery = matchMedia('(min-width: 768px)');
+
+      const level = detectLevel();
+      section.dataset.motion = level;
+
+      /* ---------- Entrada al hacer scroll ---------- */
 
       if (level === 'off' || !canObserve) {
+        if (!canObserve && level !== 'off') {
+          section.dataset.motion = 'off';
+        }
+
         revealItems.forEach((el) => el.classList.add('is-in-view'));
         section.classList.add('is-live');
       } else {
         section.classList.add('motion-ready');
-        const repeat = level === 'full';
+
         let perfChecked = false;
 
-        const revealObserver = new IntersectionObserver(
+        // La entrada se repite al bajar y subir (en full y en lite)
+        revealObserver = new IntersectionObserver(
           (entries) => {
             entries.forEach((entry) => {
               const el = entry.target as HTMLElement;
-
-              if (entry.isIntersecting) {
-                el.classList.add('is-in-view');
-                if (!repeat) revealObserver.unobserve(el);
-              } else if (repeat) {
-                el.classList.remove('is-in-view');
-              }
+              el.classList.toggle('is-in-view', entry.isIntersecting);
             });
           },
-          { threshold: 0.08, rootMargin: '0px 0px -35px 0px' }
+          {
+            threshold: 0.08,
+            rootMargin: '0px 0px -35px 0px'
+          }
         );
 
-        revealItems.forEach((el) => revealObserver.observe(el));
+        revealItems.forEach((el) => revealObserver?.observe(el));
 
-        /* Pausa las animaciones infinitas cuando la sección no se ve */
-        const liveObserver = new IntersectionObserver(
+        /* Pausa animaciones infinitas cuando la sección no se ve */
+        liveObserver = new IntersectionObserver(
           (entries) => {
-            const visible = entries.some((e) => e.isIntersecting);
+            const visible = entries.some((entry) => entry.isIntersecting);
+
             section.classList.toggle('is-live', visible);
 
             if (visible && !perfChecked) {
               perfChecked = true;
-              watchPerformance(section);
+              stopPerformanceWatch = watchPerformance(section);
             }
           },
           { threshold: 0 }
         );
-        liveObserver.observe(section);
 
-        /* Si cambia la preferencia de movimiento */
-        matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (e) => {
-          if (e.matches) {
-            section.dataset.motion = 'off';
-            section.classList.remove('motion-ready');
-            revealItems.forEach((el) => el.classList.add('is-in-view'));
-            revealObserver.disconnect();
-            liveObserver.disconnect();
-          }
-        });
+        liveObserver.observe(section);
       }
+
+      /* Respeta cambios en la preferencia de movimiento */
+      const handleMotionChange = (event: MediaQueryListEvent) => {
+        if (!event.matches) return;
+
+        section.dataset.motion = 'off';
+        section.classList.remove('motion-ready');
+        section.classList.add('is-live');
+
+        revealItems.forEach((el) => el.classList.add('is-in-view'));
+
+        revealObserver?.disconnect();
+        liveObserver?.disconnect();
+        stopPerformanceWatch();
+      };
+
+      motionQuery.addEventListener('change', handleMotionChange, { signal });
 
       /* ---------- Pestañas ---------- */
 
-      const root = section.querySelector('[data-areas]');
-      if (!root) return;
+      const root = section.querySelector<HTMLElement>('[data-areas]');
+
+      const cleanup = () => {
+        controller.abort();
+        revealObserver?.disconnect();
+        liveObserver?.disconnect();
+        stopPerformanceWatch();
+        delete section.dataset.areasInitialized;
+      };
+
+      if (!root) {
+        areaCleanups.set(section, cleanup);
+        return;
+      }
 
       const tablist = root.querySelector<HTMLElement>('[role="tablist"]');
-      const tabs = Array.from(root.querySelectorAll<HTMLElement>('[role="tab"]'));
+      const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
       const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-panel]'));
       const dots = Array.from(root.querySelectorAll<HTMLElement>('[data-area-dot]'));
 
-      if (!tabs.length || !panels.length) return;
+      if (!tablist || !tabs.length || tabs.length !== panels.length) {
+        areaCleanups.set(section, cleanup);
+        return;
+      }
 
-      /* Orientación real: horizontal en celular, vertical desde md */
-      const desktop = matchMedia('(min-width: 768px)');
+      /* Comprueba que cada pestaña tenga su panel correspondiente */
+      const validTabs = tabs.every((tab) => {
+        const panelId = tab.getAttribute('aria-controls');
+        return panelId && panels.some((panel) => panel.id === panelId);
+      });
+
+      if (!validTabs) {
+        areaCleanups.set(section, cleanup);
+        return;
+      }
+
+      /* Actualiza la orientación según el tamaño de pantalla */
       const syncOrientation = () => {
-        tablist?.setAttribute('aria-orientation', desktop.matches ? 'vertical' : 'horizontal');
+        tablist.setAttribute(
+          'aria-orientation',
+          desktopQuery.matches ? 'vertical' : 'horizontal'
+        );
       };
+
       syncOrientation();
-      desktop.addEventListener('change', syncOrientation);
+      desktopQuery.addEventListener('change', syncOrientation, { signal });
 
       const select = (index: number, moveFocus = false) => {
         const safe = Math.max(0, Math.min(index, tabs.length - 1));
 
         tabs.forEach((tab, i) => {
           const active = i === safe;
+
           tab.setAttribute('aria-selected', String(active));
           tab.tabIndex = active ? 0 : -1;
           tab.classList.toggle('is-active', active);
@@ -786,50 +911,89 @@ const audiences = {
 
         panels.forEach((panel, i) => {
           const active = i === safe;
+
           panel.hidden = !active;
           panel.classList.toggle('is-visible', active);
         });
 
-        dots.forEach((dot, i) => dot.classList.toggle('is-active', i === safe));
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === safe);
+        });
 
-        if (moveFocus) tabs[safe]?.focus();
+        if (moveFocus) {
+          tabs[safe]?.focus();
+        }
       };
 
       tabs.forEach((tab, i) => {
-        tab.addEventListener('click', () => select(i));
+        tab.addEventListener('click', () => select(i), { signal });
 
-        tab.addEventListener('keydown', (event) => {
-          const last = tabs.length - 1;
-          let next = i;
+        tab.addEventListener(
+          'keydown',
+          (event: KeyboardEvent) => {
+            const last = tabs.length - 1;
+            const horizontal = !desktopQuery.matches;
+            let next = i;
 
-          switch (event.key) {
-            case 'ArrowRight':
-            case 'ArrowDown':
-              next = i === last ? 0 : i + 1;
-              break;
-            case 'ArrowLeft':
-            case 'ArrowUp':
-              next = i === 0 ? last : i - 1;
-              break;
-            case 'Home':
-              next = 0;
-              break;
-            case 'End':
-              next = last;
-              break;
-            default:
-              return;
-          }
+            switch (event.key) {
+              case 'ArrowRight':
+                if (!horizontal) return;
+                next = i === last ? 0 : i + 1;
+                break;
 
-          event.preventDefault();
-          select(next, true);
-        });
+              case 'ArrowLeft':
+                if (!horizontal) return;
+                next = i === 0 ? last : i - 1;
+                break;
+
+              case 'ArrowDown':
+                if (horizontal) return;
+                next = i === last ? 0 : i + 1;
+                break;
+
+              case 'ArrowUp':
+                if (horizontal) return;
+                next = i === 0 ? last : i - 1;
+                break;
+
+              case 'Home':
+                next = 0;
+                break;
+
+              case 'End':
+                next = last;
+                break;
+
+              default:
+                return;
+            }
+
+            event.preventDefault();
+            select(next, true);
+          },
+          { signal }
+        );
       });
 
       select(0);
+
+      /* ---------- Limpieza de recursos ---------- */
+
+      areaCleanups.set(section, cleanup);
     });
   }
 
+  /* Limpia observadores y listeners antes de cambiar de página */
+  function cleanupAreasSections() {
+    const sections = document.querySelectorAll<HTMLElement>('[data-areas-section]');
+
+    sections.forEach((section) => {
+      areaCleanups.get(section)?.();
+      areaCleanups.delete(section);
+    });
+  }
+
+  document.addEventListener('astro:before-swap', cleanupAreasSections);
   document.addEventListener('astro:page-load', initAreasSection);
 
   if (document.readyState === 'loading') {
