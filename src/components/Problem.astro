@@ -5,6 +5,13 @@ import { site } from '../data/site';
 const problem = site.problem;
 const headingId = `${problem.id}-titulo`;
 
+const descriptions = [
+  'La información se encuentra dispersa entre archivos y documentos físicos, lo que dificulta el control y seguimiento de cada expediente.',
+  'La elaboración repetitiva de documentos consume tiempo y aumenta el riesgo de errores en la información académica.',
+  'Preparar y consolidar reportes manualmente genera trabajo adicional y dificulta mantener los datos actualizados.',
+  'La circulación de documentos entre oficinas retrasa las aprobaciones y prolonga los procesos administrativos.'
+];
+
 const cols = 5;
 const rows = 6;
 const cellW = 34;
@@ -33,28 +40,22 @@ const offices = [
 ];
 ---
 
-<!--
-  NIVELES DE MOVIMIENTO (data-motion en la sección):
-  full = PC con buen hardware: todo el espectáculo
-  lite = celulares, tablets y equipos modestos: entradas suaves + pocos detalles vivos
-  off  = "reducir movimiento" o ahorro de datos: contenido estático
-  El HTML arranca en "lite" para que nunca cargue pesado antes de saber el dispositivo.
--->
 <section
   id={problem.id}
   aria-labelledby={headingId}
   data-motion="lite"
-  class="problem-section relative isolate overflow-hidden bg-[#07132B] py-20 text-white sm:py-24 lg:py-28"
+  class="problem-section relative isolate overflow-hidden py-20 text-white sm:py-24 lg:py-28"
 >
-  <!-- FONDO TECNOLÓGICO -->
+  <!-- Fondo visual -->
   <div class="problem-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="problem-grid absolute inset-0"></div>
 
     <div class="problem-light problem-light-one absolute -left-64 -top-48 size-[600px] rounded-full"></div>
-    <div class="problem-light problem-light-two absolute -right-64 top-[25%] size-[600px] rounded-full"></div>
-    <div class="problem-light problem-light-three absolute -bottom-80 left-[35%] size-[550px] rounded-full"></div>
+    <div class="problem-light problem-light-two absolute -right-64 top-[20%] size-[620px] rounded-full"></div>
+    <div class="problem-light problem-light-three absolute -bottom-80 left-[30%] size-[600px] rounded-full"></div>
 
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/20 to-transparent"></div>
+    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent"></div>
+    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent"></div>
 
     <span class="problem-particle absolute left-[12%] top-[18%] size-1.5 rounded-full bg-sky-300"></span>
     <span class="problem-particle problem-particle-two absolute right-[17%] top-[25%] size-2 rounded-full bg-violet-300"></span>
@@ -63,54 +64,56 @@ const offices = [
 
   <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
 
-    <!-- ENCABEZADO -->
-    <div
-      class="problem-reveal mx-auto mb-14 max-w-3xl text-center lg:mb-20"
-      style="--delay: 0ms"
-    >
-      <div class="problem-eyebrow mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-300/20 bg-sky-300/[0.07] px-4 py-2.5">
+    <!-- Encabezado -->
+    <header class="mx-auto mb-14 max-w-3xl text-center lg:mb-20">
+      <div style="--delay: 0ms" class="problem-reveal problem-eyebrow mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-300/25 bg-sky-300/[0.09] px-4 py-2.5 shadow-[0_0_30px_rgba(56,189,248,0.08)]">
         <span class="relative flex size-2" aria-hidden="true">
           <span class="problem-ping absolute inline-flex size-full rounded-full bg-sky-400 opacity-50"></span>
           <span class="relative size-2 rounded-full bg-sky-400"></span>
         </span>
         <span class="text-[10px] font-extrabold tracking-[0.2em] text-sky-200 uppercase">
-          El problema
+          Los retos de la gestión académica
         </span>
       </div>
 
       <h2
         id={headingId}
-        class="problem-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.7rem]"
+        style="--delay: 120ms"
+        class="problem-reveal problem-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.7rem]"
       >
-        {problem.title}
+        Los desafíos de gestionar grados y títulos universitarios
       </h2>
 
-      <div class="mt-8 flex items-center justify-center gap-3" aria-hidden="true">
-        <span class="h-px w-10 bg-gradient-to-r from-transparent to-sky-400/70"></span>
-        <span class="text-[10px] font-bold tracking-[0.2em] text-slate-300 uppercase">
-          Los desafíos de la gestión actual
-        </span>
-        <span class="h-px w-10 bg-gradient-to-l from-transparent to-sky-400/70"></span>
-      </div>
-    </div>
+      <p style="--delay: 240ms" class="problem-reveal mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
+        Los procesos administrativos tradicionales pueden generar retrasos,
+        duplicidad de tareas y dificultades para mantener el control de la
+        información académica.
+      </p>
 
-    <!-- CONTENIDO PRINCIPAL -->
+      <div style="--delay: 360ms" class="problem-reveal mt-8 flex items-center justify-center gap-3" aria-hidden="true">
+        <span class="h-px w-12 bg-gradient-to-r from-transparent to-sky-400"></span>
+        <span class="size-1.5 rotate-45 bg-sky-400"></span>
+        <span class="h-px w-12 bg-gradient-to-l from-transparent to-violet-400"></span>
+      </div>
+    </header>
+
+    <!-- Contenido principal -->
     <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16 xl:gap-24">
 
-      <!-- ILUSTRACIÓN -->
+      <!-- Ilustración -->
       <div
         class="problem-reveal problem-visual relative mx-auto w-full max-w-[560px] lg:max-w-none"
         style="--delay: 100ms"
       >
-        <div class="problem-aura pointer-events-none absolute inset-[6%] rounded-full" aria-hidden="true"></div>
+        <div class="problem-aura pointer-events-none absolute inset-[5%] rounded-full" aria-hidden="true"></div>
 
-        <div class="problem-illustration-frame problem-glass relative rounded-[2rem] border border-sky-300/10 bg-gradient-to-br from-[#142D55]/90 via-[#0C1D3D]/90 to-[#111A43]/90 p-3 shadow-[0_30px_100px_-45px_rgba(0,0,0,.8)] sm:p-5">
+        <div class="problem-illustration-frame problem-glass relative rounded-[2rem] border border-sky-300/20 bg-gradient-to-br from-[#17386B] via-[#102750] to-[#211B55] p-3 shadow-[0_30px_100px_-35px_rgba(14,165,233,0.35)] sm:p-5">
 
-          <div class="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-br from-sky-400/[0.07] via-transparent to-violet-400/[0.08]"></div>
+          <div class="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-br from-sky-400/[0.10] via-transparent to-violet-400/[0.12]"></div>
           <div class="problem-frame-glow pointer-events-none absolute inset-x-10 top-0 h-px"></div>
 
-          <!-- ETIQUETA SUPERIOR -->
-          <div class="problem-float problem-badge absolute left-3 top-3 z-20 flex items-center gap-2 rounded-full border border-white/15 bg-[#10264B] px-3.5 py-2 shadow-xl sm:left-5 sm:top-5">
+          <!-- Etiqueta -->
+          <div class="problem-float problem-badge absolute left-3 top-3 z-20 flex items-center gap-2 rounded-full border border-sky-200/20 bg-[#10264B] px-3.5 py-2 shadow-xl sm:left-5 sm:top-5">
             <span class="relative flex size-2" aria-hidden="true">
               <span class="problem-ping absolute inline-flex size-full rounded-full bg-emerald-400 opacity-70"></span>
               <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
@@ -123,42 +126,39 @@ const offices = [
           <svg
             viewBox="0 0 520 460"
             role="img"
-            aria-label="Ilustración de papeles apilados, una hoja de cálculo con errores, un reloj y documentos que viajan entre oficinas"
+            aria-label={problem.illustrationLabel}
             class="problem-svg relative z-10 h-auto w-full overflow-visible"
           >
             <defs>
-              <linearGradient id="problem-circle" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#173F83" />
-                <stop offset="1" stop-color="#171A54" />
+              <linearGradient id={`problem-circle-${problem.id}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#1E55A5" />
+                <stop offset="1" stop-color="#29216E" />
               </linearGradient>
 
-              <linearGradient id="problem-path" x1="0" y1="0" x2="1" y2="0">
+              <linearGradient id={`problem-path-${problem.id}`} x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0" stop-color="#0EA5E9" />
-                <stop offset="1" stop-color="#8B5CF6" />
+                <stop offset="1" stop-color="#A78BFA" />
               </linearGradient>
-
-              <filter id="problem-shadow" x="-25%" y="-25%" width="150%" height="150%">
-                <feDropShadow dx="0" dy="12" stdDeviation="15" flood-color="#020617" flood-opacity=".4" />
-              </filter>
             </defs>
 
-            <!-- CÍRCULO TECNOLÓGICO -->
-            <circle cx="260" cy="230" r="200" fill="url(#problem-circle)" opacity=".8" />
+            <!-- Círculo tecnológico -->
+            <circle cx="260" cy="230" r="200" fill={`url(#problem-circle-${problem.id})`} opacity=".85" />
             <circle
               cx="260"
               cy="230"
               r="200"
               fill="none"
-              stroke="#60A5FA"
-              stroke-opacity=".45"
+              stroke="#7DD3FC"
+              stroke-opacity=".55"
               stroke-dasharray="4 10"
               class="problem-orbit"
             />
-            <circle cx="260" cy="230" r="177" fill="none" stroke="#60A5FA" stroke-opacity=".10" stroke-dasharray="2 12" />
+            <circle cx="260" cy="230" r="177" fill="none" stroke="#93C5FD" stroke-opacity=".15" stroke-dasharray="2 12" />
 
-            <!-- DOCUMENTOS -->
+            <!-- Documentos -->
             <g class="problem-documents">
-              <g transform="translate(64 96)" filter="url(#problem-shadow)" class="problem-shadowed">
+              <g transform="translate(64 96)">
+                <rect y="12" width="170" height="220" rx="12" fill="#020617" opacity=".28" />
                 <rect width="170" height="220" rx="12" fill="#CBD5E1" opacity=".7" stroke="#93C5FD" transform="rotate(-14 85 110)" />
                 <rect width="170" height="220" rx="12" fill="#E2E8F0" stroke="#BFDBFE" transform="rotate(-6 85 110)" />
 
@@ -177,9 +177,10 @@ const offices = [
               </g>
             </g>
 
-            <!-- PANEL DE EXCEL -->
+            <!-- Hoja de cálculo -->
             <g class="problem-panel">
-              <g transform="translate(250 176)" filter="url(#problem-shadow)" class="problem-shadowed">
+              <g transform="translate(250 176)">
+                <rect y="10" width="206" height="146" rx="14" fill="#020617" opacity=".28" />
                 <rect width="206" height="146" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
                 <rect width="206" height="28" rx="14" fill="#102D64" />
                 <rect y="14" width="206" height="14" fill="#102D64" />
@@ -190,35 +191,24 @@ const offices = [
 
                 <g transform="translate(18 36)">
                   {cells.map((c) => (
-                    c.error ? (
-                      <rect
-                        class="problem-cell-error"
-                        style={`animation-delay: ${c.delay}s`}
-                        x={c.x}
-                        y={c.y}
-                        width={cellW - 4}
-                        height={cellH - 4}
-                        rx="3"
-                        fill="#FFE4E6"
-                        stroke="#F43F5E"
-                        stroke-width="1.5"
-                      />
-                    ) : (
-                      <rect
-                        x={c.x}
-                        y={c.y}
-                        width={cellW - 4}
-                        height={cellH - 4}
-                        rx="3"
-                        fill="#DBEAFE"
-                      />
-                    )
+                    <rect
+                      class={c.error ? 'problem-cell-error' : ''}
+                      style={c.error ? `animation-delay: ${c.delay}s` : undefined}
+                      x={c.x}
+                      y={c.y}
+                      width={cellW - 4}
+                      height={cellH - 4}
+                      rx="3"
+                      fill={c.error ? '#FFE4E6' : '#DBEAFE'}
+                      stroke={c.error ? '#F43F5E' : 'none'}
+                      stroke-width="1.5"
+                    />
                   ))}
                 </g>
               </g>
             </g>
 
-            <!-- ALERTA -->
+            <!-- Alerta -->
             <g transform="translate(452 172)">
               <g class="problem-alert">
                 <circle r="20" fill="#F43F5E" />
@@ -227,8 +217,9 @@ const offices = [
               </g>
             </g>
 
-            <!-- RELOJ -->
-            <g class="problem-clock problem-shadowed" filter="url(#problem-shadow)">
+            <!-- Reloj -->
+            <g class="problem-clock">
+              <circle cx="392" cy="108" r="51" fill="#020617" opacity=".28" />
               <circle cx="392" cy="98" r="50" fill="#FFFFFF" />
               <circle cx="392" cy="98" r="50" fill="none" stroke="#38BDF8" stroke-width="6" />
 
@@ -250,30 +241,30 @@ const offices = [
               <circle cx="392" cy="98" r="4.5" fill="#1E3A8A" />
             </g>
 
-            <!-- CAMINO DE DOCUMENTOS -->
+            <!-- Camino de documentos -->
             <path
               class="problem-dash"
               d="M78 404 C140 340 200 450 262 396 S380 330 444 402"
               fill="none"
-              stroke="url(#problem-path)"
+              stroke={`url(#problem-path-${problem.id})`}
               stroke-width="3"
               stroke-linecap="round"
               stroke-dasharray="2 12"
             />
 
-            <!-- OFICINAS -->
+            <!-- Oficinas -->
             {offices.map((office) => (
               <g transform={`translate(${office.x} ${office.y})`}>
-                <rect width="52" height="52" rx="12" fill={office.fill} stroke="#38BDF8" stroke-opacity=".5" />
+                <rect width="52" height="52" rx="12" fill={office.fill} stroke="#38BDF8" stroke-opacity=".6" />
                 <path d="M14 40 V22 l12 -8 l12 8 V40 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
                 <rect x="22" y="30" width="8" height="10" fill="#FFFFFF" />
               </g>
             ))}
           </svg>
 
-          <!-- INDICADOR INFERIOR -->
-          <div class="problem-float-reverse problem-badge absolute -bottom-3 right-3 z-20 flex items-center gap-3 rounded-2xl border border-white/10 bg-[#10264B] px-3.5 py-3 shadow-2xl sm:bottom-4 sm:right-5 sm:px-4">
-            <span class="flex size-10 items-center justify-center rounded-xl border border-rose-300/10 bg-rose-400/10 text-rose-300">
+          <!-- Indicador inferior -->
+          <div class="problem-float-reverse problem-badge absolute -bottom-3 right-3 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#10264B] px-3.5 py-3 shadow-2xl sm:bottom-4 sm:right-5 sm:px-4">
+            <span class="flex size-10 items-center justify-center rounded-xl border border-rose-300/20 bg-rose-400/15 text-rose-300">
               <Icon name="lucide:clock-3" class="size-5" aria-hidden="true" />
             </span>
             <div>
@@ -283,44 +274,56 @@ const offices = [
           </div>
         </div>
 
-        <!-- TEXTO INFERIOR -->
-        <div class="mt-7 flex items-center justify-center gap-3 text-center">
-          <span class="size-1.5 rounded-full bg-rose-400 shadow-[0_0_10px_rgba(251,113,133,.7)]" aria-hidden="true"></span>
-          <span class="text-[10px] font-bold tracking-[0.16em] text-slate-300 uppercase">
+        <!-- Texto inferior -->
+        <div class="mt-8 flex items-center justify-center gap-3 text-center">
+          <span class="size-2 rounded-full bg-rose-400 shadow-[0_0_12px_rgba(251,113,133,.8)]" aria-hidden="true"></span>
+          <span class="text-[10px] font-bold tracking-[0.16em] text-slate-300 uppercase sm:text-xs">
             Procesos desconectados y poco eficientes
           </span>
         </div>
       </div>
 
-      <!-- TARJETAS -->
+      <!-- Tarjetas de problemas -->
       <div class="relative z-10">
+        <div style="--delay: 100ms" class="problem-reveal mb-6 flex items-center gap-3">
+          <span class="h-px w-8 bg-gradient-to-r from-sky-400 to-violet-400"></span>
+          <p class="text-xs font-extrabold tracking-[0.18em] text-sky-200 uppercase">
+            Los principales obstáculos
+          </p>
+        </div>
+
         <ul class="grid gap-4">
           {problem.items.map((item, i) => (
             <li
-              class="problem-reveal problem-card group relative flex gap-4 overflow-hidden rounded-2xl border border-white/[0.09] bg-gradient-to-br from-white/[0.065] to-white/[0.025] p-5 shadow-[0_12px_35px_-25px_rgba(0,0,0,.7)] sm:gap-5 sm:p-6"
-              style={`--delay: ${180 + i * 130}ms`}
+              class="problem-reveal problem-card group relative flex gap-4 overflow-hidden rounded-2xl border border-sky-200/15 bg-gradient-to-br from-[#193967]/90 via-[#142C53]/90 to-[#201D50]/90 p-5 shadow-[0_16px_45px_-28px_rgba(0,0,0,.9)] sm:gap-5 sm:p-6"
+              style={`--delay: ${180 + i * 120}ms`}
             >
-              <div class="problem-card-glow pointer-events-none absolute inset-0 bg-gradient-to-r from-sky-400/[0.07] via-transparent to-violet-400/[0.07]" aria-hidden="true"></div>
+              <div class="problem-card-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
+              <div class="problem-card-line pointer-events-none absolute bottom-0 left-5 right-5 h-px" aria-hidden="true"></div>
 
-              <span class="problem-card-icon relative flex size-12 shrink-0 items-center justify-center rounded-xl border border-sky-300/15 bg-gradient-to-br from-sky-400/15 to-indigo-500/15 text-sky-300 sm:size-14">
+              <span class="problem-card-icon relative flex size-12 shrink-0 items-center justify-center rounded-xl border border-sky-300/25 bg-gradient-to-br from-sky-400/25 to-indigo-500/25 text-sky-200 shadow-[0_5px_22px_rgba(56,189,248,.12)] sm:size-14">
                 <Icon name={item.icon} class="size-6 sm:size-7" aria-hidden="true" />
               </span>
 
               <div class="relative min-w-0 flex-1">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="problem-card-title text-base font-bold text-white sm:text-lg">
+                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="problem-card-title text-base leading-snug font-bold text-white sm:text-lg">
                     {item.title}
                   </h3>
 
-                  <span class="rounded-md border border-white/[0.07] bg-white/[0.04] px-2 py-1 text-[10px] font-extrabold tracking-widest text-slate-400" aria-hidden="true">
+                  <span class="rounded-md border border-sky-200/15 bg-sky-300/[0.08] px-2 py-1 text-[10px] font-extrabold tracking-widest text-sky-200" aria-hidden="true">
                     0{i + 1}
                   </span>
                 </div>
+
+                <p class="text-sm leading-6 text-slate-300">
+                  {descriptions[i] ?? 'Este proceso puede dificultar la gestión y el seguimiento de la información académica.'}
+                </p>
               </div>
 
               <Icon
                 name="lucide:arrow-up-right"
-                class="problem-card-arrow relative mt-1 hidden size-5 shrink-0 text-slate-500 sm:block"
+                class="problem-card-arrow relative mt-1 hidden size-5 shrink-0 text-sky-300 sm:block"
                 aria-hidden="true"
               />
             </li>
@@ -334,111 +337,161 @@ const offices = [
 <style>
   .problem-section {
     --problem-ease: cubic-bezier(0.16, 1, 0.3, 1);
-
-    /* Variables de entrada (cambian según el nivel) */
     --rv-x: 0px;
-    --rv-y: -38px;
-    --rv-s: 1;
-    --rv-d1: 850ms;
-    --rv-d2: 1000ms;
-    --rv-delay-mul: 1;
+    --rv-y: 36px;
+    --rv-s: .97;
+    --rv-duration: 1100ms;
 
     position: relative;
     isolation: isolate;
-    margin-block-start: 0 !important;
-    border: 0;
     background-color: #07132B;
-    background-image: linear-gradient(180deg, #07132B 0%, #0A1935 48%, #07132B 100%);
+    background-image:
+      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, .15), transparent 48%),
+      linear-gradient(180deg, #08172F 0%, #0D2042 48%, #08152D 100%);
   }
 
-  /* El fondo no repinta el resto de la página */
   .problem-bg {
     contain: paint;
   }
 
-  /* ───────── FONDO (barato en todos los niveles) ───────── */
-
   .problem-grid {
-    opacity: 0.10;
+    opacity: .13;
     background-image:
-      linear-gradient(rgba(96, 165, 250, 0.22) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(96, 165, 250, 0.22) 1px, transparent 1px);
-    background-size: 52px 52px;
-    mask-image: linear-gradient(to bottom, transparent, black 12%, black 80%, transparent);
+      linear-gradient(rgba(96, 165, 250, .20) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, .20) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: linear-gradient(to bottom, transparent, black 12%, black 82%, transparent);
   }
 
-  /* Luces con degradado radial: se ven igual que el blur, pero casi no cuestan */
   .problem-light {
     pointer-events: none;
-    opacity: 0.8;
+    opacity: .9;
   }
-  .problem-light-one   { background: radial-gradient(circle, rgba(37, 99, 235, 0.30) 0%, transparent 68%); }
-  .problem-light-two   { background: radial-gradient(circle, rgba(124, 58, 237, 0.26) 0%, transparent 68%); }
-  .problem-light-three { background: radial-gradient(circle, rgba(14, 165, 233, 0.20) 0%, transparent 68%); }
+
+  .problem-light-one {
+    background: radial-gradient(circle, rgba(37, 99, 235, .38) 0%, transparent 68%);
+  }
+
+  .problem-light-two {
+    background: radial-gradient(circle, rgba(124, 58, 237, .32) 0%, transparent 68%);
+  }
+
+  .problem-light-three {
+    background: radial-gradient(circle, rgba(14, 165, 233, .28) 0%, transparent 68%);
+  }
 
   .problem-aura {
-    background: radial-gradient(circle, rgba(59, 130, 246, 0.26) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(59, 130, 246, .32) 0%, rgba(124, 58, 237, .12) 42%, transparent 72%);
   }
 
   .problem-particle {
-    box-shadow: 0 0 15px 4px rgba(56, 189, 248, 0.4);
-    opacity: 0.8;
+    box-shadow: 0 0 16px 4px rgba(56, 189, 248, .48);
+    opacity: .8;
   }
+
   .problem-particle-two {
-    box-shadow: 0 0 18px 5px rgba(167, 139, 250, 0.35);
+    box-shadow: 0 0 18px 5px rgba(167, 139, 250, .42);
   }
 
   .problem-heading {
     text-wrap: balance;
-    text-shadow: 0 5px 35px rgba(56, 189, 248, 0.10);
+    text-shadow: 0 5px 35px rgba(56, 189, 248, .17);
   }
 
   .problem-frame-glow {
-    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.55), rgba(167, 139, 250, 0.45), transparent);
-    opacity: 0.7;
+    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, .8), rgba(167, 139, 250, .7), transparent);
+    opacity: .9;
   }
 
-  .problem-card-glow,
+  .problem-card-glow {
+    background: linear-gradient(110deg, rgba(56, 189, 248, .11), transparent 48%, rgba(139, 92, 246, .12));
+    opacity: .35;
+    transition: opacity 350ms ease;
+  }
+
+  .problem-card-line {
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, .35), rgba(167, 139, 250, .35), transparent);
+    opacity: .5;
+  }
+
   .problem-card-icon,
   .problem-card-title,
   .problem-card-arrow {
-    transition: opacity 400ms ease, transform 300ms ease, color 300ms ease, border-color 300ms ease;
+    transition: transform 350ms ease, color 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
   }
-  .problem-card-glow { opacity: 0; }
-
-  /* ───────── ENTRADA AL HACER SCROLL ───────── */
 
   .problem-visual {
-    --rv-x: -24px;
-    --rv-y: -30px;
-    --rv-s: 0.96;
+    --rv-x: -40px;
   }
 
-  /* Estado oculto: solo cuando JS ya sabe el nivel */
+  .problem-card {
+    --rv-x: 40px;
+  }
+
+  /* Las entradas solo se activan cuando JavaScript está disponible.
+     Se usa translate/scale para no chocar con el hover (transform). */
   .problem-section.motion-ready .problem-reveal {
     opacity: 0;
-    transform: translate3d(var(--rv-x), var(--rv-y), 0) scale(var(--rv-s));
-    transition:
-      opacity var(--rv-d1) var(--problem-ease),
-      transform var(--rv-d2) var(--problem-ease);
-    transition-delay: calc(var(--delay, 0ms) * var(--rv-delay-mul));
-    will-change: opacity, transform;
+    translate: var(--rv-x) var(--rv-y);
+    scale: var(--rv-s);
+    transition: none;
   }
 
   .problem-section.motion-ready .problem-reveal.is-visible {
     opacity: 1;
-    transform: none;
-    will-change: auto;
+    translate: 0 0;
+    scale: 1;
+    transition:
+      opacity var(--rv-duration) var(--problem-ease) var(--delay, 0ms),
+      translate var(--rv-duration) var(--problem-ease) var(--delay, 0ms),
+      scale var(--rv-duration) var(--problem-ease) var(--delay, 0ms),
+      transform 400ms var(--problem-ease),
+      border-color 350ms ease,
+      box-shadow 400ms ease;
   }
 
-  /* ───────── NIVEL FULL (PC): experiencia completa ───────── */
+  /* Detalles extra solo en PC y laptop */
+  .problem-section.motion-ready[data-motion="full"] .problem-card:not(.is-visible) .problem-card-icon {
+    scale: .6;
+    rotate: -20deg;
+  }
 
+  .problem-section.motion-ready[data-motion="full"] .problem-card.is-visible .problem-card-icon {
+    transition:
+      scale 900ms var(--problem-ease) calc(var(--delay) + 300ms),
+      rotate 900ms var(--problem-ease) calc(var(--delay) + 300ms),
+      transform 350ms ease,
+      border-color 350ms ease,
+      box-shadow 350ms ease;
+  }
+
+  .problem-section.motion-ready[data-motion="full"] .problem-visual:not(.is-visible) :is(.problem-documents, .problem-panel, .problem-clock) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  .problem-section.motion-ready[data-motion="full"] .problem-visual.is-visible :is(.problem-documents, .problem-panel, .problem-clock) {
+    transition:
+      opacity 1000ms ease var(--pieza),
+      translate 1200ms var(--problem-ease) var(--pieza);
+  }
+
+  .problem-documents { --pieza: 500ms; }
+  .problem-panel { --pieza: 800ms; }
+  .problem-clock { --pieza: 1100ms; }
+
+  /* Movimiento completo */
   .problem-section[data-motion="full"] .problem-light {
-    will-change: transform, opacity;
     animation: problem-light-breathe 12s ease-in-out infinite alternate;
   }
-  .problem-section[data-motion="full"] .problem-light-two { animation-delay: -5s; }
-  .problem-section[data-motion="full"] .problem-light-three { animation-delay: -8s; }
+
+  .problem-section[data-motion="full"] .problem-light-two {
+    animation-delay: -5s;
+  }
+
+  .problem-section[data-motion="full"] .problem-light-three {
+    animation-delay: -8s;
+  }
 
   .problem-section[data-motion="full"] .problem-aura {
     animation: problem-aura 8s ease-in-out infinite alternate;
@@ -447,129 +500,154 @@ const offices = [
   .problem-section[data-motion="full"] .problem-particle {
     animation: problem-particle-pulse 3.5s ease-in-out infinite;
   }
-  .problem-section[data-motion="full"] .problem-particle-two { animation-delay: -1.2s; }
-  .problem-section[data-motion="full"] .problem-particle-three { animation-delay: -2.2s; }
+
+  .problem-section[data-motion="full"] .problem-particle-two {
+    animation-delay: -1.2s;
+  }
+
+  .problem-section[data-motion="full"] .problem-particle-three {
+    animation-delay: -2.2s;
+  }
 
   .problem-section[data-motion="full"] .problem-ping {
     animation: problem-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
-  /* Cristal esmerilado solo en PC */
-  .problem-section[data-motion="full"] .problem-glass {
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
-  }
-  .problem-section[data-motion="full"] .problem-badge {
-    -webkit-backdrop-filter: blur(10px);
-    backdrop-filter: blur(10px);
+  .problem-section[data-motion="full"] .problem-float {
+    animation: problem-float 6s ease-in-out infinite;
   }
 
-  .problem-section[data-motion="full"] .problem-float          { animation: problem-float 6s ease-in-out infinite; }
-  .problem-section[data-motion="full"] .problem-float-reverse  { animation: problem-float-reverse 6.5s ease-in-out infinite; }
+  .problem-section[data-motion="full"] .problem-float-reverse {
+    animation: problem-float-reverse 6.5s ease-in-out infinite;
+  }
 
   .problem-section[data-motion="full"] .problem-documents {
     transform-box: fill-box;
     transform-origin: center;
     animation: problem-float 6s ease-in-out infinite;
   }
+
   .problem-section[data-motion="full"] .problem-panel {
     transform-box: fill-box;
     transform-origin: center;
     animation: problem-float-reverse 6.5s ease-in-out infinite;
   }
+
   .problem-section[data-motion="full"] .problem-clock {
     animation: problem-float 5.5s ease-in-out infinite;
   }
+
   .problem-section[data-motion="full"] .problem-alert {
     transform-box: fill-box;
     transform-origin: center;
     animation: problem-blink 2.8s ease-in-out infinite;
   }
+
   .problem-section[data-motion="full"] .problem-orbit {
     transform-origin: 260px 230px;
     animation: problem-spin 90s linear infinite;
   }
+
   .problem-section[data-motion="full"] .problem-hand {
     transform-origin: 392px 98px;
     animation: problem-spin 12s linear infinite;
   }
+
   .problem-section[data-motion="full"] .problem-hand-slow {
     transform-origin: 392px 98px;
     animation: problem-spin 60s linear infinite;
   }
+
   .problem-section[data-motion="full"] .problem-dash {
     animation: problem-dash 16s linear infinite;
   }
+
   .problem-section[data-motion="full"] .problem-cell-error {
     animation: problem-blink 3s ease-in-out infinite;
   }
 
-  /* ───────── NIVEL LITE (celulares, tablets, gama media/baja) ─────────
-     Se conserva: entrada suave, 2 etiquetas flotantes, segundero y alerta.
-     Se quita: blur, sombras SVG, órbita, camino animado, luces y partículas en movimiento. */
-
+  /* Movimiento ligero */
   .problem-section[data-motion="lite"] {
-    --rv-y: -18px;
-    --rv-d1: 550ms;
-    --rv-d2: 650ms;
-    --rv-delay-mul: 0.5;
-  }
-  .problem-section[data-motion="lite"] .problem-visual {
-    --rv-x: 0px;
-    --rv-y: -18px;
+    --rv-duration: 900ms;
     --rv-s: 1;
   }
 
-  .problem-section[data-motion="lite"] .problem-float          { animation: problem-float 7s ease-in-out infinite; }
-  .problem-section[data-motion="lite"] .problem-float-reverse  { animation: problem-float-reverse 7.5s ease-in-out infinite; }
+  .problem-section[data-motion="lite"] .problem-float {
+    animation: problem-float 7s ease-in-out infinite;
+  }
+
+  .problem-section[data-motion="lite"] .problem-float-reverse {
+    animation: problem-float-reverse 7.5s ease-in-out infinite;
+  }
 
   .problem-section[data-motion="lite"] .problem-hand {
     transform-origin: 392px 98px;
     animation: problem-spin 12s linear infinite;
   }
+
   .problem-section[data-motion="lite"] .problem-alert {
     transform-box: fill-box;
     transform-origin: center;
     animation: problem-blink 3s ease-in-out infinite;
   }
+
   .problem-section[data-motion="lite"] .problem-particle {
     animation: problem-particle-fade 4s ease-in-out infinite;
   }
 
-  /* Lo caro desaparece fuera de PC */
-  .problem-section:not([data-motion="full"]) .problem-shadowed { filter: none; }
-  .problem-section:not([data-motion="full"]) .problem-ping { display: none; }
+  /* Efectos reducidos en dispositivos modestos */
+  .problem-section:not([data-motion="full"]) .problem-ping {
+    display: none;
+  }
+
   .problem-section:not([data-motion="full"]) .problem-particle-two,
-  .problem-section:not([data-motion="full"]) .problem-particle-three { display: none; }
-  .problem-section:not([data-motion="full"]) .problem-light { opacity: 0.7; }
+  .problem-section:not([data-motion="full"]) .problem-particle-three {
+    display: none;
+  }
 
-  /* ───────── NIVEL OFF ───────── */
-
+  /* Sin movimiento */
   .problem-section[data-motion="off"] *,
   .problem-section[data-motion="off"] *::before,
   .problem-section[data-motion="off"] *::after {
     animation: none !important;
     transition: none !important;
   }
+
   .problem-section[data-motion="off"] .problem-reveal {
     opacity: 1 !important;
-    transform: none !important;
+    translate: none !important;
+    scale: none !important;
   }
 
-  /* ───────── PAUSA FUERA DE PANTALLA ───────── */
-  .problem-section:not(.is-inview) * {
+  /* Pausar animaciones cuando la sección no está visible */
+  .problem-section:not(.is-inview) .problem-light,
+  .problem-section:not(.is-inview) .problem-aura,
+  .problem-section:not(.is-inview) .problem-particle,
+  .problem-section:not(.is-inview) .problem-ping,
+  .problem-section:not(.is-inview) .problem-float,
+  .problem-section:not(.is-inview) .problem-float-reverse,
+  .problem-section:not(.is-inview) .problem-documents,
+  .problem-section:not(.is-inview) .problem-panel,
+  .problem-section:not(.is-inview) .problem-clock,
+  .problem-section:not(.is-inview) .problem-alert,
+  .problem-section:not(.is-inview) .problem-orbit,
+  .problem-section:not(.is-inview) .problem-hand,
+  .problem-section:not(.is-inview) .problem-hand-slow,
+  .problem-section:not(.is-inview) .problem-dash,
+  .problem-section:not(.is-inview) .problem-cell-error {
     animation-play-state: paused !important;
   }
 
-  /* ───────── HOVER SOLO EN DISPOSITIVOS CON MOUSE ───────── */
+  /* Interacción con mouse */
   @media (hover: hover) and (pointer: fine) {
     .problem-illustration-frame {
-      transition: border-color 500ms ease, box-shadow 500ms ease, transform 600ms var(--problem-ease);
+      transition: border-color 450ms ease, box-shadow 450ms ease, transform 500ms var(--problem-ease);
     }
+
     .problem-illustration-frame:hover {
-      border-color: rgba(125, 211, 252, 0.28);
-      box-shadow: 0 35px 110px -45px rgba(14, 165, 233, 0.32);
-      transform: translateY(-4px);
+      border-color: rgba(125, 211, 252, .5);
+      box-shadow: 0 35px 110px -40px rgba(14, 165, 233, .48);
+      transform: translateY(-5px);
     }
 
     .problem-card {
@@ -579,65 +657,81 @@ const offices = [
         box-shadow 400ms ease,
         transform 400ms var(--problem-ease);
     }
-    .problem-card:hover {
+
+    .problem-section .problem-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, 0.32);
-      background-color: rgba(255, 255, 255, 0.075);
-      box-shadow: 0 20px 50px -25px rgba(56, 189, 248, 0.28);
+      border-color: rgba(125, 211, 252, .45);
+      box-shadow: 0 22px 55px -25px rgba(56, 189, 248, .3);
     }
-    .problem-card:hover .problem-card-glow { opacity: 1; }
+
+    .problem-card:hover .problem-card-glow {
+      opacity: 1;
+    }
+
     .problem-card:hover .problem-card-icon {
-      transform: scale(1.05);
-      border-color: rgba(125, 211, 252, 0.4);
-      box-shadow: 0 0 25px rgba(56, 189, 248, 0.15);
+      transform: scale(1.07);
+      border-color: rgba(125, 211, 252, .55);
+      box-shadow: 0 0 28px rgba(56, 189, 248, .2);
     }
-    .problem-card:hover .problem-card-title { color: #BAE6FD; }
+
+    .problem-card:hover .problem-card-title {
+      color: #BAE6FD;
+    }
+
     .problem-card:hover .problem-card-arrow {
       transform: translate(4px, -4px);
-      color: #7DD3FC;
+      color: #A5B4FC;
     }
   }
 
-  /* ───────── KEYFRAMES (solo transform y opacity) ───────── */
   @keyframes problem-float {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(-8px); }
   }
+
   @keyframes problem-float-reverse {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(7px); }
   }
+
   @keyframes problem-spin {
     to { transform: rotate(360deg); }
   }
+
   @keyframes problem-dash {
     to { stroke-dashoffset: -100; }
   }
+
   @keyframes problem-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
+    50% { opacity: .55; }
   }
+
   @keyframes problem-light-breathe {
-    0% { opacity: 0.55; transform: scale(0.92); }
-    100% { opacity: 0.95; transform: scale(1.12); }
+    0% { opacity: .55; transform: scale(.92); }
+    100% { opacity: 1; transform: scale(1.12); }
   }
+
   @keyframes problem-particle-pulse {
-    0%, 100% { opacity: 0.55; transform: scale(0.85); }
+    0%, 100% { opacity: .55; transform: scale(.85); }
     50% { opacity: 1; transform: scale(1.2); }
   }
+
   @keyframes problem-particle-fade {
-    0%, 100% { opacity: 0.4; }
-    50% { opacity: 0.9; }
+    0%, 100% { opacity: .4; }
+    50% { opacity: .9; }
   }
+
   @keyframes problem-aura {
-    from { opacity: 0.6; transform: scale(0.94); }
+    from { opacity: .6; transform: scale(.94); }
     to { opacity: 1; transform: scale(1.08); }
   }
+
   @keyframes problem-ping {
     75%, 100% { transform: scale(2); opacity: 0; }
   }
 
-  /* ───────── ACCESIBILIDAD ───────── */
+  /* Accesibilidad */
   @media (prefers-reduced-motion: reduce) {
     .problem-section *,
     .problem-section *::before,
@@ -645,9 +739,33 @@ const offices = [
       animation: none !important;
       transition: none !important;
     }
+
     .problem-section .problem-reveal {
       opacity: 1 !important;
-      transform: none !important;
+      translate: none !important;
+    scale: none !important;
+    }
+  }
+
+  /* Ajustes para pantallas pequeñas */
+  @media (max-width: 420px) {
+    .problem-section {
+      padding-top: 4.5rem;
+      padding-bottom: 4.5rem;
+    }
+
+    .problem-card {
+      padding: 1rem;
+      gap: .85rem;
+    }
+
+    .problem-card-icon {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
+
+    .problem-card-title {
+      font-size: .95rem;
     }
   }
 </style>
@@ -655,45 +773,32 @@ const offices = [
 <script>
   type Level = 'full' | 'lite' | 'off';
 
-  /* Decide el nivel de movimiento.
-     Si el <head> ya definió data-motion en <html>, se respeta; si no, se calcula aquí. */
   function resolveLevel(): Level {
     const preset = document.documentElement.dataset.motion;
-    if (preset === 'full' || preset === 'lite' || preset === 'off') return preset;
+
+    if (preset === 'full' || preset === 'lite' || preset === 'off') {
+      return preset;
+    }
 
     const nav = navigator as Navigator & {
       deviceMemory?: number;
       connection?: { saveData?: boolean };
     };
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = nav.connection?.saveData === true;
-    if (reduce || saveData) return 'off';
 
-    const small = window.matchMedia('(max-width: 1024px)').matches;
-    const touch = window.matchMedia('(pointer: coarse)').matches;
-    const cores = nav.hardwareConcurrency ?? 4;
-    const memory = nav.deviceMemory ?? 4;
+    if (reduceMotion) return 'off';
+    if (saveData) return 'lite';
 
-    if (small || touch || cores <= 4 || memory <= 4) return 'lite';
-    return 'full';
-  }
-
-  /* Mide la fluidez real durante ~24 cuadros. Devuelve los ms promedio por cuadro. */
-  function measureFrames(done: (avgMs: number) => void) {
-    let last = performance.now();
-    let count = 0;
-    let sum = 0;
-
-    function tick(now: number) {
-      const delta = now - last;
-      last = now;
-      if (count >= 3) sum += delta; // se ignoran los primeros cuadros
-      count++;
-      if (count < 24) requestAnimationFrame(tick);
-      else done(sum / (count - 3));
+    const smallScreen = window.matchMedia('(max-width: 1023px)').matches;
+    const touchDevice = window.matchMedia('(pointer: coarse)').matches;
+    // PC y laptop: todo. Celular y tablet: ligero.
+    if (smallScreen || touchDevice) {
+      return 'lite';
     }
-    requestAnimationFrame(tick);
+
+    return 'full';
   }
 
   function initProblemAnimations() {
@@ -701,6 +806,7 @@ const offices = [
 
     sections.forEach((section) => {
       if (section.dataset.motionInitialized === 'true') return;
+
       section.dataset.motionInitialized = 'true';
 
       const level = resolveLevel();
@@ -708,50 +814,66 @@ const offices = [
 
       const items = section.querySelectorAll<HTMLElement>('.problem-reveal');
 
-      // Sin movimiento o navegador antiguo: todo visible y estático
       if (level === 'off' || !('IntersectionObserver' in window)) {
-        items.forEach((el) => el.classList.add('is-visible'));
+        items.forEach((item) => item.classList.add('is-visible'));
+        section.classList.add('is-inview');
         return;
       }
 
       section.classList.add('motion-ready');
 
-      // Las animaciones infinitas solo corren mientras la sección es visible
       const presence = new IntersectionObserver(
-        ([entry]) => section.classList.toggle('is-inview', entry.isIntersecting),
+        ([entry]) => {
+          section.classList.toggle('is-inview', entry.isIntersecting);
+        },
         { rootMargin: '200px 0px' }
       );
+
       presence.observe(section);
 
-      // En PC la entrada se repite al volver a pasar; en lite ocurre una sola vez
+      // Aparece al verse un poco; se reinicia solo cuando sale por completo.
       const reveal = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
-            const el = entry.target as HTMLElement;
-            const replay = section.dataset.motion === 'full';
+            const element = entry.target as HTMLElement;
 
-            if (entry.isIntersecting) {
-              el.classList.add('is-visible');
-              if (!replay) reveal.unobserve(el);
-            } else if (replay) {
-              el.classList.remove('is-visible');
+            if (!entry.isIntersecting) {
+              // Si salió por arriba, regresa bajando; si salió por abajo, subiendo.
+              const arriba = entry.boundingClientRect.top < 0;
+              element.style.setProperty('--rv-y', arriba ? '-36px' : '36px');
+              element.classList.remove('is-visible');
+            } else if (entry.intersectionRatio >= 0.12) {
+              element.classList.add('is-visible');
             }
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        { threshold: [0, 0.12] }
       );
-      items.forEach((el) => reveal.observe(el));
 
-      // Red de seguridad: si un "PC" va lento, baja a lite automáticamente
-      if (level === 'full') {
-        const probe = () =>
-          measureFrames((avg) => {
-            if (avg > 30) section.dataset.motion = 'lite';
-          });
+      items.forEach((item) => reveal.observe(item));
 
-        if (document.readyState === 'complete') probe();
-        else window.addEventListener('load', probe, { once: true });
-      }
+      // Al volver a la pestaña, se repite.
+      const alCambiarPestana = () => {
+        items.forEach((item) => {
+          if (document.hidden) {
+            item.classList.remove('is-visible');
+            reveal.unobserve(item);
+          } else {
+            reveal.observe(item);
+          }
+        });
+      };
+      document.addEventListener('visibilitychange', alCambiarPestana);
+
+      document.addEventListener(
+        'astro:before-swap',
+        () => {
+          presence.disconnect();
+          reveal.disconnect();
+          document.removeEventListener('visibilitychange', alCambiarPestana);
+        },
+        { once: true }
+      );
     });
   }
 
