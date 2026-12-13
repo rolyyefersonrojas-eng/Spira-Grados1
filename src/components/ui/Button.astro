@@ -1,11 +1,72 @@
+
 ---
 import { Icon } from 'astro-icon/components';
-const { href, size = 'md', variant = 'primary', icon, conversion, class: className = '' } = Astro.props;
-const baseClass = "inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-all duration-300";
-const sizeClass = size === 'xl' ? "px-8 py-4 text-lg" : "px-5 py-2.5 text-sm";
-const variantClass = variant === 'outline-light' ? "border border-white/20 text-white hover:bg-white/10 backdrop-blur-sm" : "bg-brand text-white hover:bg-blue-600 shadow-[0_0_20px_rgba(11,110,218,0.4)] hover:shadow-[0_0_30px_rgba(11,110,218,0.6)]";
+
+interface Props {
+  href: string;
+  size?: 'sm' | 'md' | 'xl';
+  variant?: 'primary' | 'outline-light';
+  icon?: string;
+  class?: string;
+  target?: '_self' | '_blank';
+  rel?: string;
+  ariaLabel?: string;
+}
+
+const {
+  href,
+  size = 'md',
+  variant = 'primary',
+  icon,
+  class: className = '',
+  target,
+  rel,
+  ariaLabel,
+} = Astro.props;
+
+const baseClass = `
+  inline-flex items-center justify-center gap-2 rounded-lg
+  font-semibold transition-all duration-300
+  focus-visible:outline-none focus-visible:ring-2
+  focus-visible:ring-blue-400 focus-visible:ring-offset-2
+  focus-visible:ring-offset-slate-950
+`;
+
+const sizeClasses = {
+  sm: 'px-4 py-2 text-xs',
+  md: 'px-5 py-2.5 text-sm',
+  xl: 'px-8 py-4 text-lg',
+};
+
+const variantClasses = {
+  primary:
+    'bg-brand text-white hover:bg-blue-600 shadow-[0_0_20px_rgba(11,110,218,0.4)] hover:shadow-[0_0_30px_rgba(11,110,218,0.6)]',
+  'outline-light':
+    'border border-white/20 text-white hover:bg-white/10 backdrop-blur-sm',
+};
+
+const sizeClass = sizeClasses[size] ?? sizeClasses.md;
+const variantClass = variantClasses[variant] ?? variantClasses.primary;
+
+const safeRel =
+  target === '_blank'
+    ? [...new Set(['noopener', 'noreferrer', ...(rel ?? '').split(/\s+/).filter(Boolean)])].join(' ')
+    : rel;
 ---
-<a href={href} class={`${baseClass} ${sizeClass} ${variantClass} ${className}`}>
-  {icon && <Icon name={icon} class="w-5 h-5" />}
+
+<a
+  href={href}
+  class={`${baseClass} ${sizeClass} ${variantClass} ${className}`}
+  target={target}
+  rel={safeRel}
+  aria-label={ariaLabel || undefined}
+>
+  {icon && (
+    <Icon
+      name={icon}
+      class="w-5 h-5 shrink-0"
+      aria-hidden="true"
+    />
+  )}
   <slot />
 </a>
