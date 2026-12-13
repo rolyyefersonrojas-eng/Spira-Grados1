@@ -3,6 +3,9 @@ import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
 
 const suite = site.academicSuite;
+
+const gradosChipIcons = ['lucide:folder-check', 'lucide:file-check', 'lucide:bar-chart-3'];
+const certiChipIcons = ['lucide:file-text', 'lucide:shield-check', 'lucide:qr-code'];
 ---
 
 <section
@@ -11,16 +14,12 @@ const suite = site.academicSuite;
   data-eco-section
   aria-labelledby="eco-titulo"
 >
-  <!-- FONDO (degradados radiales: sin blur pesado) -->
   <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
     <div class="eco-orb eco-orb-blue absolute -top-48 left-1/2 h-[600px] w-[900px] -translate-x-1/2 rounded-full"></div>
     <div class="eco-orb eco-orb-violet absolute -bottom-52 -left-40 size-[600px] rounded-full"></div>
     <div class="eco-orb eco-orb-sky absolute right-[-180px] top-[35%] size-[500px] rounded-full"></div>
 
-    <div
-      class="absolute inset-0 opacity-[0.055]"
-      style="background-image: linear-gradient(rgba(255,255,255,.35) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.35) 1px, transparent 1px); background-size: 52px 52px;"
-    ></div>
+    <div class="eco-grid-bg absolute inset-0"></div>
 
     <div class="absolute inset-0 bg-gradient-to-b from-[#070B18]/10 via-transparent to-[#070B18]"></div>
     <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-blue-400/40 to-transparent"></div>
@@ -29,11 +28,10 @@ const suite = site.academicSuite;
 
   <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
-    <!-- ENCABEZADO -->
     <header class="eco-reveal eco-header mx-auto mb-16 max-w-3xl text-center lg:mb-24">
-      <div class="eco-glass mb-7 inline-flex items-center gap-3 rounded-full border border-blue-300/30 bg-[#10224a]/90 px-5 py-2.5">
+      <div class="mb-7 inline-flex items-center gap-3 rounded-full border border-blue-300/30 bg-[#10224a]/90 px-5 py-2.5">
         <span class="relative flex size-2.5" aria-hidden="true">
-          <span class="eco-ping absolute inline-flex size-full rounded-full bg-sky-400 opacity-60"></span>
+          <span class="eco-ping absolute size-full rounded-full bg-sky-400 opacity-60"></span>
           <span class="relative size-2.5 rounded-full bg-sky-400"></span>
         </span>
         <span class="text-[11px] font-extrabold tracking-[0.24em] text-blue-100 sm:text-xs">
@@ -61,12 +59,10 @@ const suite = site.academicSuite;
       </div>
     </header>
 
-    <!-- PLATAFORMAS -->
     <div class="relative mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-6 lg:grid-cols-[1fr_120px_1fr] lg:gap-0">
 
-      <!-- SPIRAGRADOS -->
       <article class="eco-reveal eco-reveal-left" aria-labelledby="eco-name-spiragrados">
-        <div class="eco-card eco-card-blue group relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-blue-300/25 bg-[#101C35] p-7 sm:rounded-[34px] sm:p-10">
+        <div class="eco-card eco-card-blue relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-blue-300/25 bg-[#101C35] p-7 sm:rounded-[34px] sm:p-10">
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-blue-500/[0.13] via-transparent to-transparent opacity-80" aria-hidden="true"></div>
           <div class="eco-card-glow eco-glow-blue pointer-events-none absolute -right-28 -top-28 size-80 rounded-full" aria-hidden="true"></div>
           <div class="eco-glow-sky pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full" aria-hidden="true"></div>
@@ -106,7 +102,7 @@ const suite = site.academicSuite;
           <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-8">
             {suite.spiraGrados.chips.map((chip, i) => (
               <span class="eco-chip border-blue-300/20 bg-blue-300/[0.09] text-slate-100">
-                <Icon name={i === 0 ? "lucide:folder-check" : i === 1 ? "lucide:file-check" : "lucide:bar-chart-3"} class="size-3.5 text-blue-300" aria-hidden="true" />
+                <Icon name={gradosChipIcons[i] ?? 'lucide:check'} class="size-3.5 text-blue-300" aria-hidden="true" />
                 {chip}
               </span>
             ))}
@@ -116,9 +112,10 @@ const suite = site.academicSuite;
         </div>
       </article>
 
-      <!-- CONECTOR CENTRAL -->
       <div class="eco-reveal eco-connector relative flex min-h-[110px] items-center justify-center lg:min-h-0">
         <div class="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-blue-400/60 to-violet-400/60 lg:left-0 lg:top-1/2 lg:h-px lg:w-full lg:-translate-y-1/2 lg:translate-x-0 lg:bg-gradient-to-r" aria-hidden="true"></div>
+
+        <div class="eco-flow" aria-hidden="true"></div>
 
         <div class="eco-connector-core relative z-10 flex size-[82px] items-center justify-center rounded-full border border-blue-300/35 bg-[#10182D]" aria-hidden="true">
           <div class="eco-ring-spin absolute inset-1.5 rounded-full border border-dashed border-blue-300/40"></div>
@@ -132,9 +129,8 @@ const suite = site.academicSuite;
         </span>
       </div>
 
-      <!-- CERTISPIRA -->
       <article class="eco-reveal eco-reveal-right" aria-labelledby="eco-name-certispira">
-        <div class="eco-card eco-card-violet group relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-violet-300/25 bg-[#19152F] p-7 sm:rounded-[34px] sm:p-10">
+        <div class="eco-card eco-card-violet relative flex h-full min-h-[440px] flex-col overflow-hidden rounded-[30px] border border-violet-300/25 bg-[#19152F] p-7 sm:rounded-[34px] sm:p-10">
           <div class="pointer-events-none absolute inset-0 bg-gradient-to-br from-violet-500/[0.15] via-transparent to-transparent opacity-80" aria-hidden="true"></div>
           <div class="eco-card-glow eco-glow-violet pointer-events-none absolute -right-28 -top-28 size-80 rounded-full" aria-hidden="true"></div>
           <div class="eco-glow-fuchsia pointer-events-none absolute -bottom-32 -left-20 size-64 rounded-full" aria-hidden="true"></div>
@@ -174,7 +170,7 @@ const suite = site.academicSuite;
           <div class="relative z-10 mt-auto flex flex-wrap gap-2 pt-8">
             {suite.certiSpira.chips.map((chip, i) => (
               <span class="eco-chip border-violet-300/20 bg-violet-300/[0.09] text-slate-100">
-                <Icon name={i === 0 ? "lucide:file-text" : i === 1 ? "lucide:shield-check" : "lucide:qr-code"} class="size-3.5 text-violet-300" aria-hidden="true" />
+                <Icon name={certiChipIcons[i] ?? 'lucide:check'} class="size-3.5 text-violet-300" aria-hidden="true" />
                 {chip}
               </span>
             ))}
@@ -185,8 +181,7 @@ const suite = site.academicSuite;
       </article>
     </div>
 
-    <!-- BENEFICIO CENTRAL -->
-    <div class="eco-reveal eco-benefit eco-glass relative mx-auto mt-16 max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.14] bg-[#111A2D]/95 p-6 sm:mt-20 sm:p-8">
+    <div class="eco-reveal eco-benefit relative mx-auto mt-16 max-w-6xl overflow-hidden rounded-[28px] border border-white/[0.14] bg-[#111A2D]/95 p-6 sm:mt-20 sm:p-8">
       <div class="eco-glow-blue pointer-events-none absolute -right-28 -top-40 size-80 rounded-full" aria-hidden="true"></div>
       <div class="eco-glow-violet pointer-events-none absolute -bottom-40 left-1/3 size-72 rounded-full" aria-hidden="true"></div>
       <div class="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-blue-300/40 to-transparent" aria-hidden="true"></div>
@@ -211,7 +206,7 @@ const suite = site.academicSuite;
           href={suite.ctaHref}
           target="_blank"
           rel="noopener noreferrer"
-          class="eco-cta group inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(79,70,229,0.25)] sm:w-auto"
+          class="eco-cta inline-flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 px-7 py-4 text-sm font-extrabold text-white shadow-[0_12px_35px_rgba(79,70,229,0.25)] sm:w-auto"
         >
           {suite.cta}
           <span class="sr-only">(se abre en una pestaña nueva)</span>
@@ -220,7 +215,6 @@ const suite = site.academicSuite;
       </div>
     </div>
 
-    <!-- CIERRE -->
     <p class="eco-reveal eco-closing mt-12 text-center text-[11px] font-semibold tracking-[0.24em] text-slate-400 sm:mt-14 sm:text-xs">
       {suite.closing}
     </p>
@@ -228,25 +222,42 @@ const suite = site.academicSuite;
 </section>
 
 <style>
-  /* =========================================
-     FONDO Y ESTILOS BASE
-  ========================================= */
+  .eco-grid-bg {
+    opacity: 0.055;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+    background-size: 52px 52px;
+  }
 
-  /* Luces: degradado radial en lugar de blur gigante */
-  .eco-orb-blue { background: radial-gradient(ellipse, rgba(37, 99, 235, 0.3), transparent 68%); }
-  .eco-orb-violet { background: radial-gradient(circle, rgba(124, 58, 237, 0.3), transparent 68%); }
-  .eco-orb-sky { background: radial-gradient(circle, rgba(14, 165, 233, 0.18), transparent 68%); }
+  .eco-orb-blue {
+    background: radial-gradient(ellipse, rgba(37, 99, 235, 0.3), transparent 68%);
+  }
 
-  .eco-glow-blue { background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 68%); }
-  .eco-glow-violet { background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 68%); }
-  .eco-glow-sky { background: radial-gradient(circle, rgba(14, 165, 233, 0.14), transparent 68%); }
-  .eco-glow-fuchsia { background: radial-gradient(circle, rgba(217, 70, 239, 0.12), transparent 68%); }
+  .eco-orb-violet {
+    background: radial-gradient(circle, rgba(124, 58, 237, 0.3), transparent 68%);
+  }
 
-  /* Cristal esmerilado: solo PC */
-  .eco-glass { backdrop-filter: none; }
-  .ecosystem-section[data-motion="full"] .eco-glass { backdrop-filter: blur(16px); }
+  .eco-orb-sky {
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.18), transparent 68%);
+  }
 
-  /* Chips (etiquetas de cada plataforma) */
+  .eco-glow-blue {
+    background: radial-gradient(circle, rgba(59, 130, 246, 0.3), transparent 68%);
+  }
+
+  .eco-glow-violet {
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.3), transparent 68%);
+  }
+
+  .eco-glow-sky {
+    background: radial-gradient(circle, rgba(14, 165, 233, 0.14), transparent 68%);
+  }
+
+  .eco-glow-fuchsia {
+    background: radial-gradient(circle, rgba(217, 70, 239, 0.12), transparent 68%);
+  }
+
   .eco-chip {
     display: inline-flex;
     align-items: center;
@@ -260,60 +271,114 @@ const suite = site.academicSuite;
     line-height: 1.2;
   }
 
-  /* =========================================
-     TARJETAS
-  ========================================= */
-
-  .eco-card-blue { box-shadow: 0 25px 80px -35px rgba(37, 99, 235, 0.35); }
-  .eco-card-violet { box-shadow: 0 25px 80px -35px rgba(124, 58, 237, 0.35); }
-
-  .eco-card {
-    transition: transform 0.45s ease, border-color 0.3s ease, box-shadow 0.45s ease;
+  .eco-card-blue {
+    box-shadow: 0 25px 80px -35px rgba(37, 99, 235, 0.35);
   }
 
-  .eco-card-glow { transition: opacity 0.5s ease, transform 0.7s ease; }
-  .eco-big-icon { transition: transform 0.45s ease; }
-  .eco-top-icon { transition: transform 0.45s ease; }
+  .eco-card-violet {
+    box-shadow: 0 25px 80px -35px rgba(124, 58, 237, 0.35);
+  }
 
-  .eco-cta { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-  .eco-cta-icon { transition: transform 0.3s ease; }
+  .eco-card {
+    transition:
+      transform 0.45s ease,
+      border-color 0.3s ease,
+      box-shadow 0.45s ease;
+  }
+
+  .eco-card-glow {
+    transition:
+      opacity 0.5s ease,
+      transform 0.7s ease;
+  }
+
+  .eco-big-icon,
+  .eco-top-icon {
+    transition: transform 0.45s ease;
+  }
+
+  .eco-cta {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .eco-cta-icon {
+    transition: transform 0.3s ease;
+  }
 
   .eco-cta:focus-visible {
     outline: 3px solid #7dd3fc;
     outline-offset: 4px;
   }
 
-  /* Hover: solo con mouse */
   @media (hover: hover) and (pointer: fine) {
-    .eco-card:hover { transform: translateY(-8px); }
+    .eco-card:hover {
+      transform: translateY(-8px);
+    }
+
     .eco-card-blue:hover {
       border-color: rgba(147, 197, 253, 0.55);
       box-shadow: 0 30px 90px -25px rgba(37, 99, 235, 0.4);
     }
+
     .eco-card-violet:hover {
       border-color: rgba(196, 181, 253, 0.55);
       box-shadow: 0 30px 90px -25px rgba(124, 58, 237, 0.4);
     }
-    .eco-card:hover .eco-card-glow { opacity: 1; transform: scale(1.15); }
-    .eco-card:hover .eco-big-icon { transform: scale(1.1) rotate(3deg); }
-    .eco-card-left:hover .eco-top-icon-left,
-    .eco-card:hover .eco-top-icon-left { transform: rotate(-8deg) scale(1.1); }
-    .eco-card:hover .eco-top-icon-right { transform: rotate(6deg) scale(1.1); }
+
+    .eco-card:hover .eco-card-glow {
+      transform: scale(1.15);
+    }
+
+    .eco-card:hover .eco-big-icon {
+      transform: scale(1.1) rotate(3deg);
+    }
+
+    .eco-card:hover .eco-top-icon-left {
+      transform: rotate(-8deg) scale(1.1);
+    }
+
+    .eco-card:hover .eco-top-icon-right {
+      transform: rotate(6deg) scale(1.1);
+    }
 
     .eco-cta:hover {
       transform: translateY(-4px);
       box-shadow: 0 18px 45px rgba(79, 70, 229, 0.4);
     }
-    .eco-cta:hover .eco-cta-icon { transform: translate(4px, -4px); }
+
+    .eco-cta:hover .eco-cta-icon {
+      transform: translate(4px, -4px);
+    }
   }
 
-  /* =========================================
-     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
-  ========================================= */
+  @keyframes eco-ping {
+    75%,
+    100% {
+      transform: scale(2);
+      opacity: 0;
+    }
+  }
 
-  .eco-ping { display: none; }
+  @keyframes eco-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes eco-pulse {
+    0%,
+    100% {
+      opacity: 0.4;
+    }
+
+    50% {
+      opacity: 1;
+    }
+  }
+
   .ecosystem-section[data-motion="full"] .eco-ping {
-    display: inline-flex;
     animation: eco-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
   }
 
@@ -325,49 +390,137 @@ const suite = site.academicSuite;
     animation: eco-pulse 2.4s ease-in-out infinite;
   }
 
-  @keyframes eco-ping {
-    75%, 100% { transform: scale(2); opacity: 0; }
+  .eco-flow {
+    --from-x: 0;
+    --from-y: -100%;
+    position: absolute;
+    top: 0;
+    left: calc(50% - 2px);
+    width: 4px;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
   }
 
-  @keyframes eco-spin {
-    to { transform: rotate(360deg); }
+  .eco-flow::before,
+  .eco-flow::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 999px;
+    opacity: 0;
   }
 
-  @keyframes eco-pulse {
-    0%, 100% { opacity: 0.4; }
-    50% { opacity: 1; }
+  .eco-flow::before {
+    background: linear-gradient(to bottom, transparent 45%, #7dd3fc);
   }
 
-  /* Pausa cuando la sección no se ve */
-  .ecosystem-section:not(.is-live) *,
-  .ecosystem-section:not(.is-live) *::before {
+  .eco-flow::after {
+    --from-y: 100%;
+    background: linear-gradient(to top, transparent 45%, #c4b5fd);
+  }
+
+  @media (min-width: 1024px) {
+    .eco-flow {
+      --from-x: -100%;
+      --from-y: 0;
+      top: calc(50% - 2px);
+      left: 0;
+      width: 100%;
+      height: 4px;
+    }
+
+    .eco-flow::before {
+      background: linear-gradient(to right, transparent 45%, #7dd3fc);
+    }
+
+    .eco-flow::after {
+      --from-x: 100%;
+      --from-y: 0;
+      background: linear-gradient(to left, transparent 45%, #c4b5fd);
+    }
+  }
+
+  .eco-connector-core::before {
+    content: "";
+    position: absolute;
+    inset: -28px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.38), transparent 65%);
+    opacity: 0;
+  }
+
+  @keyframes eco-flow {
+    0% {
+      transform: translate(var(--from-x), var(--from-y));
+      opacity: 0;
+    }
+
+    12% {
+      opacity: 1;
+    }
+
+    48% {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+
+    58%,
+    100% {
+      transform: translate(0, 0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes eco-halo {
+    0%,
+    100% {
+      transform: scale(0.9);
+      opacity: 0.25;
+    }
+
+    50% {
+      transform: scale(1.12);
+      opacity: 0.9;
+    }
+  }
+
+  .ecosystem-section[data-motion="lite"] .eco-flow::before,
+  .ecosystem-section[data-motion="full"] .eco-flow::before {
+    animation: eco-flow 3.8s ease-in-out infinite;
+  }
+
+  .ecosystem-section[data-motion="full"] .eco-flow::after {
+    animation: eco-flow 3.8s ease-in-out -1.9s infinite;
+  }
+
+  .ecosystem-section[data-motion="full"] .eco-connector-core::before {
+    animation: eco-halo 3.8s ease-in-out infinite;
+  }
+
+  .ecosystem-section:not(.is-live) :is(.eco-ping, .eco-ring-spin, .eco-ring-pulse) {
     animation-play-state: paused !important;
   }
 
-  /* =========================================
-     ENTRADA AL HACER SCROLL
-     lite = fundido + subida corta, una sola vez
-     full = desenfoque de arriba, con giro, se repite
-  ========================================= */
-
-  /* lite */
-  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal:not(.is-visible) {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
+  .ecosystem-section:not(.is-live) .eco-flow::before,
+  .ecosystem-section:not(.is-live) .eco-flow::after,
+  .ecosystem-section:not(.is-live) .eco-connector-core::before {
+    animation-play-state: paused !important;
   }
 
   .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal {
-    transition: opacity 0.5s ease, transform 0.55s ease-out;
+    transition:
+      opacity 0.5s ease,
+      transform 0.55s ease-out;
   }
 
-  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal-right { transition-delay: 90ms; }
+  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal-right {
+    transition-delay: 90ms;
+  }
 
-  /* full */
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal:not(.is-visible) {
+  .ecosystem-section[data-motion="lite"].eco-motion-ready .eco-reveal:not(.is-visible) {
     opacity: 0;
-    transform: translate3d(0, -42px, 0) scale(0.985);
-    filter: blur(8px);
-    will-change: opacity, transform, filter;
+    transform: translate3d(0, 18px, 0);
   }
 
   .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal {
@@ -377,18 +530,42 @@ const suite = site.academicSuite;
       filter 850ms ease;
   }
 
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal:not(.is-visible) {
+    opacity: 0;
+    transform: translate3d(0, -42px, 0) scale(0.985);
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready :is(.eco-header, .eco-closing):not(.is-visible) {
+    filter: blur(8px);
+  }
+
   .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-left:not(.is-visible) {
     transform: translate3d(-45px, -25px, 0) scale(0.975);
   }
+
   .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-right:not(.is-visible) {
     transform: translate3d(45px, -25px, 0) scale(0.975);
   }
 
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-left { transition-delay: 100ms; }
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-right { transition-delay: 250ms; }
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector { transition-delay: 180ms; }
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit { transition-delay: 150ms; }
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-closing { transition-delay: 120ms; }
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-left {
+    transition-delay: 100ms;
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-reveal-right {
+    transition-delay: 250ms;
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector {
+    transition-delay: 180ms;
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit {
+    transition-delay: 150ms;
+  }
+
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-closing {
+    transition-delay: 120ms;
+  }
 
   .ecosystem-section.eco-motion-ready .eco-reveal.is-visible {
     opacity: 1;
@@ -396,23 +573,14 @@ const suite = site.academicSuite;
     filter: none;
   }
 
-  /* Giros de entrada: solo PC */
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector-core,
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit-icon {
+  .ecosystem-section[data-motion="full"].eco-motion-ready :is(.eco-connector-core, .eco-benefit-icon) {
     transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector.is-visible .eco-connector-core {
-    transform: rotate(180deg);
-  }
-
+  .ecosystem-section[data-motion="full"].eco-motion-ready .eco-connector.is-visible .eco-connector-core,
   .ecosystem-section[data-motion="full"].eco-motion-ready .eco-benefit.is-visible .eco-benefit-icon {
     transform: rotate(360deg);
   }
-
-  /* =========================================
-     SIN MOVIMIENTO
-  ========================================= */
 
   .ecosystem-section[data-motion="off"] *,
   .ecosystem-section[data-motion="off"] *::before,
@@ -435,7 +603,7 @@ const suite = site.academicSuite;
       transition: none !important;
     }
 
-    .eco-reveal {
+    .ecosystem-section .eco-reveal {
       opacity: 1 !important;
       transform: none !important;
       filter: none !important;
@@ -446,131 +614,199 @@ const suite = site.academicSuite;
 <script>
   type Level = 'full' | 'lite' | 'off';
 
-  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
+  const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const cleanups = new Map<HTMLElement, () => void>();
+
   function detectLevel(): Level {
     const fromRoot = document.documentElement.dataset.motion as Level | undefined;
-    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+
+    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') {
+      return fromRoot;
+    }
 
     const nav = navigator as Navigator & {
       deviceMemory?: number;
       connection?: { saveData?: boolean };
     };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = !!nav.connection?.saveData;
-    const small = matchMedia('(max-width: 1024px)').matches;
-    const touch = matchMedia('(pointer: coarse)').matches;
-    const cores = navigator.hardwareConcurrency || 4;
-    const mem = nav.deviceMemory || 4;
 
-    if (reduce || saveData) return 'off';
-    if (small || touch || cores <= 4 || mem <= 4) return 'lite';
-    return 'full';
+    if (motionQuery.matches || nav.connection?.saveData) return 'off';
+
+    const wide = matchMedia('(min-width: 1024px)').matches;
+    const precise = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    if (!wide || !precise) return 'lite';
+
+    const cores = navigator.hardwareConcurrency ?? 8;
+    const memory = nav.deviceMemory ?? 8;
+
+    return cores <= 4 || memory <= 4 ? 'lite' : 'full';
   }
 
-  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
-  function watchPerformance(section: HTMLElement) {
-    if (section.dataset.motion !== 'full') return;
+  function watchPerformance(
+    section: HTMLElement,
+    onSlow: () => void,
+    onDone: () => void
+  ) {
+    let rafId = 0;
+    let cancelled = false;
 
-    let frames = 0;
-    let last = 0;
-    let total = 0;
+    const timer = window.setTimeout(() => {
+      if (cancelled || document.visibilityState !== 'visible') return;
 
-    const tick = (now: number) => {
-      if (last) {
-        total += now - last;
-        frames++;
-      }
-      last = now;
+      let frames = 0;
+      let total = 0;
+      let last = 0;
 
-      if (frames < 24) {
-        requestAnimationFrame(tick);
-        return;
-      }
-      if (total / frames > 34) section.dataset.motion = 'lite';
+      const tick = (now: number) => {
+        if (cancelled || !section.isConnected) return;
+
+        if (last) {
+          total += Math.min(now - last, 100);
+          frames++;
+        }
+
+        last = now;
+
+        if (frames < 24) {
+          rafId = requestAnimationFrame(tick);
+          return;
+        }
+
+        if (total / frames > 34) onSlow();
+        onDone();
+      };
+
+      rafId = requestAnimationFrame(tick);
+    }, 2200);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+      cancelAnimationFrame(rafId);
     };
-
-    requestAnimationFrame(tick);
   }
 
-  function initEcosystemAnimations() {
+  function initEcosystem() {
     const sections = document.querySelectorAll<HTMLElement>('[data-eco-section]');
 
     sections.forEach((section) => {
       if (section.dataset.ecoInitialized === 'true') return;
+
       section.dataset.ecoInitialized = 'true';
 
       const level = detectLevel();
       section.dataset.motion = level;
 
-      const elements = Array.from(section.querySelectorAll<HTMLElement>('.eco-reveal'));
+      const elements = Array.from(
+        section.querySelectorAll<HTMLElement>('.eco-reveal')
+      );
 
-      if (level === 'off' || !('IntersectionObserver' in window)) {
-        elements.forEach((e) => e.classList.add('is-visible'));
+      let revealObserver: IntersectionObserver | null = null;
+      let liveObserver: IntersectionObserver | null = null;
+      let stopPerformanceCheck: (() => void) | undefined;
+
+      const showAll = () => {
+        section.classList.remove('eco-motion-ready');
         section.classList.add('is-live');
-        return;
-      }
 
-      section.classList.add('eco-motion-ready');
+        elements.forEach((element) => {
+          element.classList.add('is-visible');
+        });
+      };
 
-      const repeat = level === 'full';
-      let perfChecked = false;
+      const stopObservers = () => {
+        revealObserver?.disconnect();
+        liveObserver?.disconnect();
+        stopPerformanceCheck?.();
+      };
 
-      /* ---------- Entrada al hacer scroll ---------- */
-
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const element = entry.target as HTMLElement;
-
-            if (entry.isIntersecting) {
-              element.classList.add('is-visible');
-              if (!repeat) observer.unobserve(element);
-            } else if (repeat) {
-              element.classList.remove('is-visible');
-            }
-          });
-        },
-        { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
-      );
-
-      elements.forEach((e) => observer.observe(e));
-
-      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
-
-      const liveObserver = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.some((e) => e.isIntersecting);
-          section.classList.toggle('is-live', visible);
-
-          if (visible && !perfChecked) {
-            perfChecked = true;
-            watchPerformance(section);
-          }
-        },
-        { threshold: 0 }
-      );
-      liveObserver.observe(section);
-
-      /* ---------- Cambio de preferencia de movimiento ---------- */
-
-      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
+      const handleMotionChange = (event: MediaQueryListEvent) => {
         if (!event.matches) return;
 
-        observer.disconnect();
-        liveObserver.disconnect();
-
         section.dataset.motion = 'off';
-        section.classList.remove('eco-motion-ready');
-        elements.forEach((e) => e.classList.add('is-visible'));
+
+        stopObservers();
+        showAll();
+      };
+
+      if (level === 'off' || !('IntersectionObserver' in window)) {
+        showAll();
+      } else {
+        section.classList.add('eco-motion-ready');
+
+        let perfChecked = false;
+        let perfDone = false;
+
+        revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              entry.target.classList.toggle('is-visible', entry.isIntersecting);
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: '0px 0px -45px 0px',
+          }
+        );
+
+        elements.forEach((element) => {
+          revealObserver?.observe(element);
+        });
+
+        liveObserver = new IntersectionObserver(
+          (entries) => {
+            const visible = entries.some((entry) => entry.isIntersecting);
+
+            section.classList.toggle('is-live', visible);
+
+            if (visible && !perfChecked && level === 'full') {
+              perfChecked = true;
+
+              stopPerformanceCheck = watchPerformance(
+                section,
+                () => {
+                  if (section.dataset.motion === 'full') {
+                    section.dataset.motion = 'lite';
+                  }
+                },
+                () => {
+                  perfDone = true;
+                }
+              );
+            }
+
+            if (!visible && perfChecked && !perfDone) {
+              stopPerformanceCheck?.();
+              perfChecked = false;
+            }
+          },
+          { threshold: 0 }
+        );
+
+        liveObserver.observe(section);
+      }
+
+      motionQuery.addEventListener('change', handleMotionChange);
+
+      cleanups.set(section, () => {
+        stopObservers();
+        motionQuery.removeEventListener('change', handleMotionChange);
+        delete section.dataset.ecoInitialized;
       });
     });
   }
 
-  document.addEventListener('astro:page-load', initEcosystemAnimations);
+  function cleanupEcosystem() {
+    cleanups.forEach((cleanup) => cleanup());
+    cleanups.clear();
+  }
+
+  document.addEventListener('astro:page-load', initEcosystem);
+  document.addEventListener('astro:before-swap', cleanupEcosystem);
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initEcosystemAnimations, { once: true });
+    document.addEventListener('DOMContentLoaded', initEcosystem, { once: true });
   } else {
-    initEcosystemAnimations();
+    initEcosystem();
   }
 </script>
