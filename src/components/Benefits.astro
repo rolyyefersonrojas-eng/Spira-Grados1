@@ -3,1117 +3,374 @@ import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
 
 const benefits = site.benefits;
+const logo = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}SpiraGrados.webp`;
+const icons = ['layout-dashboard', 'file-check', 'clipboard-check', 'shield-check', 'signature', 'chart-no-axes-combined'];
+const items = benefits.items.map((item, i) => ({ ...item, icon: `lucide:${icons[i]}` }));
 
-// Identificador dinámico para relacionar la sección con su encabezado.
-const titleId = `${benefits.id}-title`;
+// Piezas de las ilustraciones
+const N = '#0e1e3d', B = '#0b6fdc', G = '#5b6b85', L = '#d6e8fb', W = '#ffffff', OK = '#0f766e', OKB = '#d9fbf6';
+const R = (x: number, y: number, w: number, h: number, fill: string, rx = 8, extra = '') =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${rx}" fill="${fill}" ${extra}/>`;
+const T = (x: number, y: number, text: string, size = 9, fill = N, weight = 600, anchor = 'start') =>
+  `<text x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}">${text}</text>`;
+const P = (d: string, stroke = L, width = 1, extra = '') =>
+  `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${width}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
+const C = (x: number, y: number, r: number, fill: string) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`;
+const card = (x: number, y: number, w: number, h: number) => R(x, y, w, h, W, 8, `stroke="${L}"`);
+const tag = (x: number, y: number, text: string, fill = OKB, color = OK) =>
+  R(x, y, 62, 15, fill, 7) + T(x + 31, y + 10.5, text, 8, color, 700, 'middle');
+const button = (x: number, y: number, w: number, text: string) =>
+  `<g class="art-pulse">${R(x, y, w, 24, B, 7)}${T(x + w / 2, y + 15.5, text, 9.5, W, 700, 'middle')}</g>`;
+const each = <V,>(list: V[], draw: (value: V, i: number) => string) => list.map(draw).join('');
 
-// Ruta base del sitio, compatible con GitHub Pages.
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const menu = ['Panel', 'Expedientes', 'Documentos', 'Verificación', 'Firmas', 'Reportes'];
+const frame = (active: number, title: string, body: string) =>
+  R(1, 1, 478, 298, '#f6f9fe', 14, 'stroke="#bfdbfe"') + R(1, 1, 103, 298, N, 14) + R(90, 1, 14, 298, N, 0) +
+  R(11, 12, 22, 22, W, 6) + `<image href="${logo}" x="13" y="14" width="18" height="18"/>` +
+  T(37, 27, 'SpiraGrados', 10, W, 800) +
+  each(menu, (name, i) => {
+    const on = i === active, y = 63 + i * 27;
+    return (on ? R(8, y - 11, 88, 22, B, 7) : '') + C(19, y, 3, on ? '#2de0cf' : '#5b7bb0') +
+      T(29, y + 3.5, name, 9.5, on ? W : '#b9c9e6', on ? 700 : 500);
+  }) +
+  T(14, 286, 'Datos de ejemplo', 8, '#8fa6cc', 500) + R(104, 1, 362, 42, W, 0) + P('M104 43H479') +
+  T(118, 27, title, 13, N, 800) + R(346, 13, 86, 19, '#f1f7ff', 9) + T(358, 26, 'Buscar…', 8.5, G, 500) +
+  C(456, 22, 11, '#2de0cf') + T(456, 25.5, 'SG', 8.5, N, 800, 'middle') + body;
 
-const visualIcons = [
-  "lucide:layout-dashboard",
-  "lucide:file-check",
-  "lucide:clipboard-check",
-  "lucide:shield-check",
-  "lucide:signature",
-  "lucide:chart-no-axes-combined"
+const students = ['Ana Quispe R.', 'Luis Huamán C.', 'María Torres V.', 'José Ramos P.', 'Rosa Flores M.', 'Carlos Vega S.'];
+const check = (x: number, y: number) => P(`M${x - 4} ${y}l3 3l5-6`, W, 2);
+
+// Código QR
+const finder = (x: number, y: number) =>
+  R(x, y, 30, 30, N, 4) + R(x + 6, y + 6, 18, 18, W, 2) + R(x + 11, y + 11, 8, 8, N, 1);
+const dots = Array.from({ length: 143 }, (_, i) => {
+  const c = i % 11, r = Math.floor(i / 11);
+  const corner = (c < 4 && (r < 4 || r > 8)) || (c > 6 && r < 4);
+  return !corner && (c * 7 + r * 5 + c * r) % 3 === 0 ? R(141 + c * 9.5, 123 + r * 8, 7.5, 7, N, 1) : '';
+}).join('');
+
+const screens = [
+  frame(0, 'Panel de control',
+    each([['Expedientes', '128', B], ['Por revisar', '14', '#b45309'], ['Por firmar', '9', OK]], ([name, n, color], i) =>
+      card(118 + i * 117, 54, 108, 54) + T(128 + i * 117, 71, name, 9, G) + T(128 + i * 117, 97, n, 21, color, 800)) +
+    card(118, 118, 210, 168) + T(130, 137, 'Expedientes por mes', 10, N, 700) +
+    each([48, 66, 58, 88, 76, 110], (h, i) =>
+      R(136 + i * 31, 268 - h, 17, h, i % 2 ? B : '#8fc2f2', 4, 'class="art-bar"') +
+      T(144.5 + i * 31, 280, ['Jul', 'Ago', 'Set', 'Oct', 'Nov', 'Dic'][i], 8, G, 500, 'middle')) +
+    card(336, 118, 132, 168) + T(346, 137, 'Actividad', 10, N, 700) +
+    each([['Expediente', 'aprobado'], ['Diploma', 'generado'], ['Resolución', 'firmada'], ['Reporte', 'exportado']], ([a, b], i) =>
+      C(352, 160 + i * 33, 7, OK) + check(352, 160 + i * 33) + T(364, 159 + i * 33, a, 9, N, 700) + T(364, 170 + i * 33, b, 8.5, G, 500))),
+
+  frame(2, 'Diplomas y resoluciones',
+    card(118, 54, 146, 232) + T(128, 73, 'Egresados del lote', 10, N, 700) +
+    each(students.slice(0, 5), (name, i) =>
+      R(128, 84 + i * 30, 13, 13, B, 3) + check(134, 91 + i * 30) + T(148, 94.5 + i * 30, name, 9.5) + P(`M128 ${105 + i * 30}H254`)) +
+    button(128, 252, 126, 'Generar 5 diplomas') +
+    card(272, 54, 196, 232) + T(282, 73, 'Vista previa', 10, N, 700) +
+    R(284, 84, 172, 126, '#fffdf7', 5, `stroke="${B}" stroke-width="1.5"`) +
+    R(290, 90, 160, 114, 'none', 3, 'stroke="#bfdbfe"') +
+    T(370, 108, 'UNIVERSIDAD DE EJEMPLO', 8, N, 800, 'middle') + T(370, 128, 'DIPLOMA', 17, N, 800, 'middle') +
+    T(370, 146, 'Grado de Bachiller a', 8, G, 500, 'middle') + T(370, 163, students[0], 12, B, 800, 'middle') +
+    P('M306 186H352M388 186H434', '#94a3b8') + C(370, 186, 11, OK) + check(370, 186) +
+    T(282, 232, 'Resolución incluida') + tag(394, 221, 'Lista') +
+    T(282, 258, 'Código QR de verificación') + tag(394, 247, 'Incluido')),
+
+  frame(1, 'Expedientes',
+    card(118, 54, 350, 232) + R(128, 64, 56, 19, B, 9) + T(156, 77, 'Todos', 9, W, 700, 'middle') +
+    T(212, 77, 'En revisión', 9, G) + T(286, 77, 'Aprobados', 9, G) + R(128, 92, 330, 20, '#f1f7ff', 5) +
+    each(['CÓDIGO', 'ESTUDIANTE', 'TRÁMITE', 'ESTADO'], (name, i) => T([136, 196, 298, 392][i], 105, name, 8, G, 800)) +
+    each(students, (name, i) => {
+      const y = 133 + i * 28;
+      const [state, bg, color] = i === 1 || i === 4 ? ['En revisión', '#e5f0fb', '#0b5cb8']
+        : i === 2 ? ['Por firmar', '#fef3c7', '#92400e'] : ['Aprobado', OKB, OK];
+      return T(136, y, `EX-014${i + 1}`, 9, B, 700) + T(196, y, name, 9.5) +
+        T(298, y, ['Bachiller', 'Título', 'Bachiller', 'Maestría', 'Título', 'Bachiller'][i], 9, '#475569', 500) +
+        tag(392, y - 11, state, bg, color) + P(`M128 ${y + 11}H458`);
+    })),
+
+  frame(3, 'Verificación en línea',
+    card(118, 54, 350, 232) + R(130, 66, 326, 34, OKB) + C(150, 83, 10, OK) + check(150, 83) +
+    T(168, 80, 'Diploma verificado', 11.5, OK, 800) + T(168, 93, 'El documento figura en el registro', 8.5, OK, 500) +
+    card(130, 112, 126, 160) + finder(141, 123) + finder(215, 123) + finder(141, 196) + dots +
+    P('M136 175H250', '#2de0cf', 3, 'class="art-scan"') + T(193, 247, 'Escanee para validar', 8.5, G, 600, 'middle') +
+    each([['TITULAR', students[0]], ['GRADO', 'Bachiller'], ['CÓDIGO', 'DIP-2026-0141'], ['EMITIDO POR', 'Universidad de Ejemplo']], ([a, b], i) =>
+      T(272, 124 + i * 40, a, 8, G, 800) + T(272, 139 + i * 40, b, 11, N, 700) + P(`M272 ${148 + i * 40}H454`))),
+
+  frame(4, 'Firmas y aprobaciones',
+    card(118, 54, 188, 232) + T(128, 73, 'Resolución de grado', 10, N, 700) + R(130, 84, 164, 190, '#fbfdff', 5, `stroke="${L}"`) +
+    T(212, 103, 'RESOLUCIÓN', 10, N, 800, 'middle') +
+    each([140, 128, 140, 104, 140, 116, 132, 90], (w, i) => R(142, 116 + i * 12, w, 4, L, 2)) +
+    P('M152 242c8-16 14-22 18-18s-8 26 2 22s14-22 21-18s-3 19 7 16s14-14 20-10s4 12 14 7s14-8 22-5', B, 2.2, 'class="art-sign" pathLength="1"') +
+    P('M148 253H276', '#94a3b8') + T(212, 265, 'Firma del Rector', 8, G, 500, 'middle') +
+    card(314, 54, 154, 232) + T(324, 73, 'Flujo de aprobación', 10, N, 700) + P('M334 108V136M334 158V186', L, 2) +
+    each(['Secretaría General', 'Decanato', 'Rectorado'], (name, i) => {
+      const y = 97 + i * 50, done = i < 2;
+      return C(334, y, 10, done ? OK : '#f59e0b') + (done ? check(334, y) : T(334, y + 4, '3', 10, W, 800, 'middle')) +
+        T(350, y - 2, name, 9, N, 700) + (done ? tag(350, y + 4, 'Firmado') : tag(350, y + 4, 'Pendiente', '#fef3c7', '#92400e'));
+    }) +
+    button(324, 252, 134, 'Firmar documento')),
+
+  frame(5, 'Reportes',
+    card(118, 54, 350, 232) + T(130, 74, 'Reporte para SUNEDU', 11, N, 800) +
+    T(130, 88, 'Periodo 2026 · generado desde los expedientes', 8.5, G, 500) + button(362, 64, 96, 'Exportar Excel') +
+    each([['Bachiller', '76'], ['Título', '41'], ['Maestría', '11']], ([name, n], i) =>
+      R(130 + i * 111, 100, 104, 44, '#f1f7ff') + T(140 + i * 111, 116, name, 9, G) + T(140 + i * 111, 136, n, 17, B, 800)) +
+    R(130, 154, 328, 20, N, 5) + T(140, 167, 'PROGRAMA', 8, W, 800) + T(300, 167, 'REGISTROS', 8, W, 800) + T(390, 167, 'VALIDACIÓN', 8, W, 800) +
+    each([['Ingeniería de Sistemas', '38'], ['Derecho', '34'], ['Enfermería', '31'], ['Contabilidad', '25']], ([name, n], i) =>
+      T(140, 193 + i * 25, name, 9.5) + T(300, 193 + i * 25, n, 9.5, N, 700) + tag(390, 182 + i * 25, 'Completo') + P(`M130 ${203 + i * 25}H458`))),
 ];
-
-// Orden visual de las tarjetas.
-const visualImages = [
-  "benefit-1.jpg",
-  "benefit-2.jpg",
-  "benefit-3.jpg",
-  "benefit-4.jpg",
-  "benefit-5.jpg",
-  "benefit-6.jpg"
-];
-
-const items = benefits.items.map((item, index) => {
-  const imageName = visualImages[index];
-
-  return {
-    ...item,
-    icon: visualIcons[index] ?? "lucide:sparkles",
-    image: imageName
-      ? `${base}images/${encodeURIComponent(imageName)}`
-      : undefined,
-    hasImage: Boolean(imageName)
-  };
-});
 ---
 
-<!--
-  NIVELES DE MOVIMIENTO:
-  full = PC y laptop (1024 px o más, con mouse o trackpad).
-  lite = celulares y tablets.
-  off  = movimiento reducido o ahorro de datos (queda quieto).
--->
-<section
-  id={benefits.id}
-  class="benefits-section is-inview"
-  aria-labelledby={titleId}
-  data-benefits
-  data-motion="lite"
->
-  <!-- FONDO TECNOLÓGICO -->
-  <div class="benefits-background" aria-hidden="true">
-    <div class="benefits-grid"></div>
-    <div class="benefits-glow benefits-glow-one"></div>
-    <div class="benefits-glow benefits-glow-two"></div>
-    <div class="benefits-glow benefits-glow-three"></div>
-  </div>
-
-  <div class="benefits-container">
-
-    <!-- ENCABEZADO -->
-    <header class="benefits-header benefits-reveal">
-      <span class="benefits-eyebrow">
-        <span class="eyebrow-dot" aria-hidden="true"></span>
-        BENEFICIOS
-      </span>
-
-      <h2 id={titleId} class="benefits-title">
-        Todo lo que su universidad
-        <span class="benefits-title-highlight">
-          logra
-          <svg
-            class="title-underline"
-            viewBox="0 0 240 12"
-            fill="none"
-            aria-hidden="true"
-          >
-            <path
-              d="M3 8.5C62 2 171 -1 237 6"
-              stroke="currentColor"
-              stroke-width="4"
-              stroke-linecap="round"
-            />
-          </svg>
-        </span>
-      </h2>
-
-      <div class="benefits-divider" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
-      </div>
+<section id={benefits.id} class="benefits-section" data-tour data-logo={logo}>
+  <div class="tour-container">
+    <header class="tour-header">
+      <span class="tour-eyebrow">Beneficios</span>
+      <h2>Todo lo que su universidad <span>logra</span></h2>
     </header>
 
-    <!-- TARJETAS DE BENEFICIOS -->
-    <div class="benefits-grid-cards">
-      {items.map((item, index) => (
-        <article
-          class={`benefit-card benefits-reveal benefits-card-${index + 1}`}
-          style={`--card-delay: ${(index % 3) * 150}ms;`}
-        >
-          <div class="benefit-image-wrapper">
-            {item.hasImage && item.image && (
-              <img
-                src={item.image}
-                alt=""
-                width="800"
-                height="600"
-                class="benefit-image"
-                loading="lazy"
-                decoding="async"
-              />
-            )}
-            <div class="benefit-image-overlay"></div>
-          </div>
-
-          <div class="benefit-shine" aria-hidden="true"></div>
-
-          <div class="benefit-card-content">
-            <div class="benefit-card-top">
-              <span class="benefit-number" aria-hidden="true">
-                {String(index + 1).padStart(2, '0')}
-              </span>
-
-              <span class="benefit-icon" aria-hidden="true">
-                <Icon name={item.icon} aria-hidden="true" />
-              </span>
-            </div>
-
-            <div class="benefit-card-bottom">
-              <h3 class="benefit-card-title">
-                {item.title}
-              </h3>
-
-              <p class="benefit-card-text">
-                {item.text}
-              </p>
-
-              <div class="benefit-card-footer" aria-hidden="true">
-                <span class="benefit-arrow">
-                  <Icon name="lucide:arrow-up-right" aria-hidden="true" />
-                </span>
-              </div>
-            </div>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <!-- CIERRE -->
-    <div class="benefits-closing benefits-reveal">
-      <div class="closing-decoration" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+    <div class="tour-layout">
+      <div class="tour-tabs" role="tablist" aria-label="Beneficios">
+        {items.map((item, i) => (
+          <button type="button" role="tab" id={`tour-tab-${i}`} aria-controls="tour-panel" aria-selected={i === 0 ? 'true' : 'false'} class="tour-tab" data-tab>
+            <span class="tour-icon"><Icon name={item.icon} aria-hidden="true" /></span>
+            <span>{item.title}</span>
+          </button>
+        ))}
       </div>
 
-      <p>SPIRA TECH · INNOVACIÓN PARA LA GESTIÓN ACADÉMICA</p>
-
-      <span class="closing-check" aria-hidden="true">
-        <Icon name="lucide:check-circle-2" aria-hidden="true" />
-      </span>
+      <div class="tour-panel" id="tour-panel" role="tabpanel" aria-labelledby="tour-tab-0">
+        {screens.map((art, i) => (
+          <div class:list={['tour-screen', { 'is-active': i === 0 }]} data-screen>
+            <svg viewBox="0 0 480 300" aria-hidden="true" focusable="false" font-family="Inter, Segoe UI, Arial, sans-serif" set:html={art} />
+          </div>
+        ))}
+        {items.map((item, i) => (
+          <p class:list={['tour-text', { 'is-active': i === 0 }]} data-text>{item.text}</p>
+        ))}
+      </div>
     </div>
-
   </div>
 </section>
 
-<style>
-/* =========================================
-   1. SECCIÓN GENERAL
-========================================= */
-
-.benefits-section {
-  --rv-y: -38px;
-  --rv-scale: .985;
-  --rv-filter: blur(5px);
-  --rv-d1: 750ms;
-  --rv-d2: 900ms;
-  --rv-mul: 1;
-
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 112px 24px 104px;
-  background: #f7f9fe;
-}
-
-.benefits-container {
-  position: relative;
-  z-index: 2;
-  width: min(100%, 1200px);
-  margin-inline: auto;
-}
-
-/* =========================================
-   2. FONDO TECNOLÓGICO
-========================================= */
-
-.benefits-background {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  contain: paint;
-}
-
-.benefits-grid {
-  position: absolute;
-  inset: 0;
-  opacity: .25;
-  background-image:
-    linear-gradient(rgba(80,105,160,.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(80,105,160,.07) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent,
-    black 18%,
-    black 82%,
-    transparent
-  );
-}
-
-.benefits-glow {
-  position: absolute;
-  width: 520px;
-  height: 520px;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.benefits-glow-one {
-  top: 0;
-  left: -270px;
-  background: radial-gradient(circle, rgba(103,139,255,.28) 0%, transparent 68%);
-}
-
-.benefits-glow-two {
-  right: -280px;
-  bottom: 0;
-  background: radial-gradient(circle, rgba(71,159,255,.22) 0%, transparent 68%);
-}
-
-.benefits-glow-three {
-  top: 42%;
-  left: 45%;
-  width: 360px;
-  height: 360px;
-  background: radial-gradient(circle, rgba(102,126,234,.12) 0%, transparent 68%);
-}
-
-@keyframes glowFloat {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to   { transform: translate3d(35px, -25px, 0) scale(1.12); }
-}
-
-/* =========================================
-   3. ENCABEZADO
-========================================= */
-
-.benefits-header {
-  max-width: 760px;
-  margin: 0 auto 62px;
-  text-align: center;
-}
-
-.benefits-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 9px;
-  padding: 9px 16px;
-  border: 1px solid rgba(79,105,190,.24);
-  border-radius: 100px;
-  background: rgba(255,255,255,.92);
-  color: #3F5496;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .15em;
-  box-shadow: 0 5px 20px rgba(40,65,120,.05);
-}
-
-.eyebrow-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #5278ee;
-  box-shadow: 0 0 0 4px rgba(82,120,238,.14);
-}
-
-.eyebrow-dot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  background: rgba(82,120,238,.45);
-  opacity: 0;
-}
-
-@keyframes dotPulse {
-  0%   { opacity: .6; transform: scale(1); }
-  70%, 100% { opacity: 0; transform: scale(2.8); }
-}
-
-.benefits-title {
-  margin: 25px 0 18px;
-  color: #101d3a;
-  font-size: clamp(36px,5vw,58px);
-  font-weight: 850;
-  line-height: 1.12;
-  letter-spacing: -.055em;
-  text-wrap: balance;
-}
-
-.benefits-title-highlight {
-  position: relative;
-  display: inline-block;
-  color: #4468DE;
-}
-
-.title-underline {
-  position: absolute;
-  left: 0;
-  bottom: -9px;
-  width: 100%;
-  height: 11px;
-  color: #8da8ff;
-  opacity: .9;
-}
-
-.benefits-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 30px;
-}
-
-.benefits-divider span {
-  display: block;
-  width: 6px;
-  height: 6px;
-  border-radius: 10px;
-  background: #9aaff3;
-}
-
-.benefits-divider span:nth-child(2) {
-  width: 34px;
-  background: #5579e8;
-}
-
-/* =========================================
-   4. GRID DE TARJETAS
-========================================= */
-
-.benefits-grid-cards {
-  display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 22px;
-}
-
-/* =========================================
-   5. TARJETAS
-========================================= */
-
-.benefit-card {
-  position: relative;
-  min-height: 390px;
-  overflow: hidden;
-  border: 1px solid rgba(255,255,255,.15);
-  border-radius: 23px;
-  background: #0b1934;
-  box-shadow:
-    0 12px 35px rgba(17,35,74,.09),
-    0 2px 5px rgba(17,35,74,.04);
-  isolation: isolate;
-  transition:
-    transform 550ms cubic-bezier(.2,.8,.2,1),
-    box-shadow 550ms ease,
-    border-color 400ms ease;
-}
-
-.benefit-image-wrapper,
-.benefit-image,
-.benefit-image-overlay {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.benefit-image {
-  object-fit: cover;
-  object-position: center;
-  opacity: .8;
-  transform: scale(1.025);
-  transition:
-    transform 1200ms cubic-bezier(.2,.8,.2,1),
-    opacity 700ms ease;
-}
-
-.benefit-image-overlay {
-  z-index: 1;
-  background: linear-gradient(
-    180deg,
-    rgba(7,18,40,.42) 0%,
-    rgba(7,18,40,.18) 34%,
-    rgba(6,17,38,.62) 58%,
-    rgba(5,16,36,.96) 100%
-  );
-}
-
-.benefit-shine {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    transparent 25%,
-    rgba(255,255,255,.12) 45%,
-    transparent 65%
-  );
-  transform: translateX(-130%);
-  transition: transform 1000ms cubic-bezier(.2,.8,.2,1);
-}
-
-.benefit-card-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  min-height: 390px;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 25px;
-}
-
-.benefit-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.benefit-number {
-  color: rgba(255,255,255,.92);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .14em;
-  text-shadow: 0 1px 8px rgba(0,0,0,.45);
-  transition: color 350ms ease;
-}
-
-.benefit-icon {
-  display: grid;
-  width: 48px;
-  height: 48px;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.32);
-  border-radius: 15px;
-  background: linear-gradient(145deg, rgba(255,255,255,.28), rgba(255,255,255,.10));
-  color: white;
-  transition:
-    background 350ms ease,
-    transform 450ms cubic-bezier(.2,.8,.2,1),
-    border-color 350ms ease;
-}
-
-.benefit-icon :global(svg) {
-  width: 21px;
-  height: 21px;
-  stroke-width: 1.8;
-}
-
-.benefit-card-bottom {
-  max-width: 100%;
-}
-
-.benefit-card-title {
-  margin: 0 0 12px;
-  color: #fff;
-  font-size: clamp(20px,2vw,24px);
-  font-weight: 800;
-  line-height: 1.28;
-  letter-spacing: -.035em;
-  text-shadow: 0 2px 14px rgba(0,0,0,.4);
-  transition: transform 400ms ease;
-}
-
-.benefit-card-text {
-  max-width: 340px;
-  margin: 0;
-  color: rgba(241,246,255,.94);
-  font-size: 14px;
-  line-height: 1.7;
-  text-shadow: 0 1px 10px rgba(0,0,0,.4);
-}
-
-.benefit-card-footer {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 23px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255,255,255,.2);
-  color: rgba(255,255,255,.85);
-  font-size: 11px;
-  font-weight: 650;
-}
-
-.benefit-arrow {
-  display: grid;
-  width: 31px;
-  height: 31px;
-  place-items: center;
-  border: 1px solid rgba(255,255,255,.28);
-  border-radius: 50%;
-  color: white;
-  transition:
-    transform 350ms ease,
-    background 350ms ease,
-    color 350ms ease;
-}
-
-.benefit-arrow :global(svg) {
-  width: 16px;
-  height: 16px;
-}
-
-/* Detalles de acabado */
-
-.benefit-card::before {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, #5b7df0, #8fb0ff 60%, transparent);
-  transform: scaleX(.3);
-  transform-origin: left center;
-  opacity: .85;
-  pointer-events: none;
-  transition: transform 600ms cubic-bezier(.2,.8,.2,1);
-}
-
-.benefit-card::after {
-  content: "";
-  position: absolute;
-  z-index: 4;
-  inset: 0;
-  border-radius: inherit;
-  box-shadow: inset 0 1px 0 rgba(255,255,255,.14);
-  pointer-events: none;
-}
-
-.benefit-number {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.benefit-number::after {
-  content: "";
-  width: 34px;
-  height: 1px;
-  background: rgba(255,255,255,.55);
-  transform: scaleX(.6);
-  transform-origin: left center;
-  transition: transform 500ms cubic-bezier(.2,.8,.2,1);
-}
-
-/* =========================================
-   6. HOVER
-========================================= */
-
-@media (hover:hover) and (pointer:fine) {
-  .benefit-card:hover {
-    transform: translateY(-10px);
-    border-color: rgba(130,160,255,.7);
-    box-shadow:
-      0 28px 65px rgba(17,35,74,.2),
-      0 0 0 1px rgba(110,145,255,.12),
-      0 0 30px rgba(80,125,255,.12);
-  }
-
-  .benefit-card:hover .benefit-image {
-    transform: scale(1.12);
-    opacity: .92;
-  }
-
-  .benefit-card:hover .benefit-shine {
-    transform: translateX(130%);
-  }
-
-  .benefit-card:hover .benefit-icon {
-    transform: translateY(-4px) rotate(-6deg) scale(1.06);
-    border-color: rgba(255,255,255,.55);
-    background: rgba(91,126,239,.55);
-  }
-
-  .benefit-card:hover .benefit-number {
-    color: #c2d4ff;
-  }
-
-  .benefit-card:hover .benefit-card-title {
-    transform: translateX(3px);
-  }
-
-  .benefit-card:hover::before {
-    transform: scaleX(1);
-  }
-
-  .benefit-card:hover .benefit-number::after {
-    transform: scaleX(1);
-  }
-
-  .benefit-card:hover .benefit-arrow {
-    transform: translate(3px,-3px);
-    background: white;
-    color: #172c59;
-  }
-}
-
-/* =========================================
-   7. CIERRE
-========================================= */
-
-.benefits-closing {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 18px;
-  max-width: 850px;
-  margin: 58px auto 0;
-  padding: 21px 28px;
-  overflow: hidden;
-  border: 1px solid rgba(87,117,208,.26);
-  border-radius: 16px;
-  background: rgba(255,255,255,.92);
-  box-shadow: 0 10px 30px rgba(35,60,120,.06);
-  text-align: center;
-  transition:
-    transform 400ms ease,
-    box-shadow 400ms ease,
-    border-color 400ms ease;
-}
-
-.benefits-closing::after {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: 0;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(104,143,255,.17),
-    transparent 70%
-  );
-}
-
-@keyframes closingGlow {
-  0%   { opacity: 0; transform: scale(.85); }
-  45%  { opacity: 1; }
-  100% { opacity: .35; transform: scale(1.08); }
-}
-
-.benefits-closing p {
-  position: relative;
-  z-index: 1;
-  margin: 0;
-  color: #2B3A5E;
-  font-size: 14px;
-  font-weight: 650;
-  line-height: 1.6;
-}
-
-.closing-decoration {
-  display: flex;
-  gap: 4px;
-  align-items: center;
-}
-
-.closing-decoration span {
-  width: 4px;
-  height: 17px;
-  border-radius: 10px;
-  background: #7895ed;
-}
-
-.closing-decoration span:nth-child(2) {
-  height: 25px;
-  background: #4f75e8;
-}
-
-.closing-check {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 32px;
-  height: 32px;
-  flex-shrink: 0;
-  place-items: center;
-  border-radius: 50%;
-  background: #e2eaff;
-  color: #4468DE;
-  transition: transform 400ms ease;
-}
-
-.closing-check :global(svg) {
-  width: 17px;
-  height: 17px;
-}
-
-@media (hover:hover) and (pointer:fine) {
-  .benefits-closing:hover {
-    transform: translateY(-3px);
-    border-color: rgba(87,117,208,.4);
-    box-shadow: 0 16px 40px rgba(35,60,120,.1);
-  }
-
-  .benefits-closing:hover .closing-check {
-    transform: rotate(360deg);
-  }
-}
-
-/* =========================================
-   8. ENTRADA AL HACER SCROLL
-========================================= */
-
-.benefits-reveal {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-.benefits-section.benefits-motion-ready
-.benefits-reveal:not(.is-visible) {
-  opacity: 0;
-  transform: translate3d(0, var(--rv-y), 0) scale(var(--rv-scale));
-  filter: var(--rv-filter);
-  will-change: opacity, transform;
-}
-
-.benefits-section.benefits-motion-ready
-.benefits-reveal.is-visible {
-  opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  filter: none;
-}
-
-.benefits-section.benefits-motion-ready .benefits-reveal {
-  transition:
-    opacity var(--rv-d1) ease calc(var(--card-delay, 0ms) * var(--rv-mul)),
-    transform var(--rv-d2) cubic-bezier(.16,1,.3,1) calc(var(--card-delay, 0ms) * var(--rv-mul)),
-    filter var(--rv-d1) ease calc(var(--card-delay, 0ms) * var(--rv-mul));
-}
-
-.benefits-section.benefits-motion-ready .benefit-card.is-settled {
-  transition:
-    transform 550ms cubic-bezier(.2,.8,.2,1),
-    box-shadow 550ms ease,
-    border-color 400ms ease;
-}
-
-.benefits-section.benefits-motion-ready .benefits-closing.is-settled {
-  transition:
-    transform 400ms ease,
-    box-shadow 400ms ease,
-    border-color 400ms ease;
-}
-
-.benefits-header { --card-delay: 0ms; }
-
-.benefit-card-1 { --card-delay: 0ms; }
-.benefit-card-2 { --card-delay: 120ms; }
-.benefit-card-3 { --card-delay: 240ms; }
-.benefit-card-4 { --card-delay: 0ms; }
-.benefit-card-5 { --card-delay: 120ms; }
-.benefit-card-6 { --card-delay: 240ms; }
-
-.benefits-closing { --card-delay: 100ms; }
-
-/* Subrayado del título: se dibuja al entrar y se repite con el resto */
-.benefits-section.benefits-motion-ready .title-underline {
-  transform-origin: left center;
-  transition: transform 800ms cubic-bezier(.16,1,.3,1) 350ms;
-}
-
-.benefits-section.benefits-motion-ready
-.benefits-header:not(.is-visible) .title-underline {
-  transform: scaleX(0);
-}
-
-/* FULL */
-
-.benefits-section[data-motion="full"] .benefits-glow {
-  will-change: transform;
-  animation: glowFloat 13s ease-in-out infinite alternate;
+<style is:global>
+.benefits-section { --navy:#0f1e3d; --blue:#0f6ad8; --indigo:#4f46e5; --grad:linear-gradient(115deg,var(--blue),var(--indigo)); padding:56px 24px; color:var(--navy); background:radial-gradient(ellipse at 90% 15%,rgba(99,102,241,.18),transparent 50%),linear-gradient(#f7f9ff,#eaf0ff 60%,#f7f9ff); }
+.benefits-section .tour-container { width:min(100%,1180px); margin-inline:auto; }
+.benefits-section .tour-header { margin-bottom:28px; text-align:center; }
+.benefits-section .tour-eyebrow { display:inline-block; padding:7px 16px; border:1px solid #c7d2fe; border-radius:40px; background:#fff; color:#3730a3; font-size:12px; font-weight:800; box-shadow:0 6px 18px rgba(79,70,229,.12); }
+.benefits-section .tour-eyebrow::before { content:""; display:inline-block; width:7px; height:7px; margin-right:9px; border-radius:50%; background:var(--indigo); box-shadow:0 0 0 4px rgba(79,70,229,.16); vertical-align:1px; }
+.benefits-section .tour-header::after { content:""; display:block; width:96px; height:5px; margin:12px auto 0; border-radius:9px; background:var(--grad); }
+.benefits-section h2 { margin:12px 0 0; font-size:clamp(28px,3.6vw,44px); font-weight:850; line-height:1.15; letter-spacing:-.035em; text-wrap:balance; }
+.benefits-section h2 span { color:var(--indigo); }
+.benefits-section .tour-layout { display:grid; grid-template-columns:minmax(0,330px) minmax(0,1fr); gap:28px; align-items:center; }
+.benefits-section .tour-tabs { display:grid; gap:9px; }
+.benefits-section .tour-tab { position:relative; display:flex; align-items:center; gap:12px; overflow:hidden; min-height:56px; padding:9px 12px; border:1px solid #dbe2ff; border-radius:16px; background:#fff; color:var(--navy); font:inherit; font-size:14px; font-weight:750; line-height:1.3; text-align:left; cursor:pointer; transition:transform .25s; }
+.benefits-section .tour-tab:hover { transform:translateX(4px); box-shadow:0 12px 24px -14px rgba(79,70,229,.7); }
+.benefits-section .tour-tab[aria-selected="true"] { border-color:transparent; background:var(--grad); color:#fff; box-shadow:0 16px 30px -14px rgba(79,70,229,.8); }
+.benefits-section button:focus-visible { outline:3px solid #22b8f0; outline-offset:2px; }
+.benefits-section .tour-icon { display:grid; flex:0 0 38px; height:38px; place-items:center; border-radius:11px; background:#eef2ff; color:var(--indigo); }
+.benefits-section .tour-icon svg { width:19px; height:19px; }
+.benefits-section .tour-tab[aria-selected="true"] .tour-icon { background:#fff; }
+.benefits-section.is-playing .tour-tab[aria-selected="true"]::after { content:""; position:absolute; left:0; bottom:0; width:100%; height:4px; background:#2de0cf; transform-origin:left; animation:tourProgress 5s linear forwards; }
+
+.benefits-section .tour-panel { min-width:0; touch-action:pan-y; }
+.benefits-section .tour-screen, .benefits-section .tour-text { display:none; }
+.benefits-section .tour-screen.is-active { display:block; animation:tourIn .45s ease; cursor:zoom-in; }
+.benefits-section .tour-screen svg { display:block; width:100%; height:auto; margin-inline:auto; border-radius:3% / 4.8%; box-shadow:0 24px 44px -20px rgba(79,70,229,.55); }
+.benefits-section .tour-text.is-active { display:block; max-width:620px; margin:14px auto 0; color:#475569; font-size:15px; line-height:1.65; text-align:center; }
+
+/* Nuevos colores en las ilustraciones */
+.benefits-section svg [fill="#0b6fdc"] { fill:var(--indigo); }
+.benefits-section svg [stroke="#0b6fdc"] { stroke:var(--indigo); }
+.benefits-section svg [fill="#0e1e3d"] { fill:var(--navy); }
+.benefits-section svg [fill="#8fc2f2"] { fill:#7ba7f7; }
+
+/* Controles */
+.benefits-section .tour-controls { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:10px; margin-top:16px; }
+.benefits-section .tour-controls button, .benefits-section .tour-close { min-height:44px; padding:0 18px; border:1.5px solid #c7d2fe; border-radius:12px; background:#fff; color:#3730a3; font:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.benefits-section .tour-controls .tour-zoom { border-color:transparent; background:var(--grad); color:#fff; }
+.benefits-section .tour-brand { display:flex; align-items:center; gap:8px; font-size:13px; font-weight:800; }
+.benefits-section .tour-brand img { width:30px; height:30px; object-fit:contain; }
+.benefits-section .tour-note { margin:8px 0 0; color:#64748b; font-size:12px; text-align:center; }
+
+/* Vista ampliada */
+.benefits-section dialog { width:min(1100px,96vw); max-height:92vh; padding:14px; border:0; border-radius:18px; box-sizing:border-box; }
+.benefits-section dialog::backdrop { background:rgba(15,30,61,.85); }
+.benefits-section .tour-big { overflow:auto; margin-top:10px; }
+.benefits-section .tour-big svg { display:block; width:100%; min-width:640px; height:auto; }
+
+.benefits-section .art-sign { stroke-dasharray:1; animation:artSign 4s ease forwards; }
+.benefits-section .art-bar { transform-box:fill-box; transform-origin:bottom; animation:artBar .8s ease both; }
+.benefits-section .art-scan { animation:artScan 3s ease-in-out infinite; }
+.benefits-section .art-pulse { animation:artFade 2.4s ease-in-out infinite; }
+@keyframes tourIn { from { opacity:0; transform:translateY(14px) scale(.98); } }
+@keyframes tourProgress { from { transform:scaleX(0); } }
+@keyframes artSign { from { stroke-dashoffset:1; } }
+@keyframes artBar { from { transform:scaleY(0); } }
+@keyframes artScan { 0%,100% { transform:translateY(-40px); } 50% { transform:translateY(46px); } }
+@keyframes artFade { 50% { opacity:.6; } }
+
+/* Entrada: se repite cada vez que se vuelve a la sección */
+.benefits-section.is-ready :is(.tour-tab,.tour-panel) { opacity:0; translate:0 18px; transition:opacity .4s, translate .5s ease-out, transform .25s; }
+.benefits-section.is-ready.is-in :is(.tour-tab,.tour-panel) { opacity:1; translate:0 0; }
+
+/* PC y laptop: todos los efectos (sin subir/bajar toda la ilustración) */
+@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .benefits-section.is-ready .tour-tab { translate:-50px 0; transition:opacity .5s, translate .7s cubic-bezier(.16,1,.3,1), transform .25s; }
+  .benefits-section.is-ready .tour-panel { translate:60px 0; transition:opacity .6s .15s, translate .8s .15s cubic-bezier(.16,1,.3,1); }
+  .benefits-section.is-ready.is-in :is(.tour-tab,.tour-panel) { translate:0 0; }
+  .benefits-section.is-in .tour-tab:nth-child(2) { transition-delay:.07s; }
+  .benefits-section.is-in .tour-tab:nth-child(3) { transition-delay:.14s; }
+  .benefits-section.is-in .tour-tab:nth-child(4) { transition-delay:.21s; }
+  .benefits-section.is-in .tour-tab:nth-child(5) { transition-delay:.28s; }
+  .benefits-section.is-in .tour-tab:nth-child(6) { transition-delay:.35s; }
+  .benefits-section.is-in .tour-tab[aria-selected="true"] .tour-icon { animation:artPop 2s ease-in-out infinite; }
+  .benefits-section.is-in .tour-screen .art-sign { animation:artSignLoop 4s ease-in-out infinite; }
+  .benefits-section.is-in .tour-screen .art-bar:nth-of-type(even) { animation-delay:.15s; }
+}
+@keyframes artPop { 50% { scale:1.12; } }
+@keyframes artSignLoop { 0% { stroke-dashoffset:1; } 55%,100% { stroke-dashoffset:0; } }
+
+/* Fuera de pantalla no se anima nada */
+.benefits-section.is-off *, .benefits-section.is-off *::after { animation-play-state:paused !important; }
+:root[data-motion="off"] .benefits-section *, :root[data-motion="off"] .benefits-section *::after { animation:none !important; transition:none !important; }
+
+/* Celular y tablet: ilustración primero y los 6 botones visibles */
+@media (max-width:860px) {
+  .benefits-section { padding:44px 14px; }
+  .benefits-section .tour-layout { grid-template-columns:minmax(0,1fr); gap:20px; }
+  .benefits-section .tour-panel { order:-1; }
+  .benefits-section .tour-tabs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .benefits-section .tour-tab { gap:8px; padding:8px; font-size:12.5px; }
+  .benefits-section .tour-tab:hover { transform:none; }
+  .benefits-section .tour-icon { flex-basis:32px; height:32px; }
+}
+/* Laptop de pantalla baja */
+@media (min-width:861px) and (max-height:750px) {
+  .benefits-section { padding-block:20px; }
+  .benefits-section .tour-header { margin-bottom:14px; }
+  .benefits-section h2 { font-size:28px; }
+  .benefits-section .tour-tabs { gap:6px; }
+  .benefits-section .tour-tab { min-height:46px; padding-block:4px; }
+  .benefits-section .tour-screen svg { max-width:max(380px,calc((100vh - 290px) * 1.6)); }
+  .benefits-section .tour-text.is-active { margin-top:6px; font-size:13.5px; }
+  .benefits-section .tour-controls { margin-top:8px; }
+  .benefits-section .tour-note { display:none; }
 }
-
-.benefits-section[data-motion="full"] .benefits-glow-two {
-  animation-delay: -5s;
-}
-
-.benefits-section[data-motion="full"] .benefits-glow-three {
-  animation-delay: -8s;
-}
-
-.benefits-section[data-motion="full"] .eyebrow-dot::after {
-  animation: dotPulse 2.5s ease-out infinite;
-}
-
-.benefits-section[data-motion="full"] .benefit-icon {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.benefits-section[data-motion="full"] .benefits-closing {
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-}
-
-.benefits-section[data-motion="full"] .benefits-closing.is-visible::after {
-  animation: closingGlow 1.8s ease-out 300ms both;
-}
-
-/* LITE */
-
-.benefits-section[data-motion="lite"] {
-  --rv-y: -18px;
-  --rv-scale: 1;
-  --rv-filter: none;
-  --rv-d1: 550ms;
-  --rv-d2: 650ms;
-  --rv-mul: 0.5;
-}
-
-/* OFF */
-
-.benefits-section[data-motion="off"] *,
-.benefits-section[data-motion="off"] *::before,
-.benefits-section[data-motion="off"] *::after {
-  animation: none !important;
-  transition: none !important;
-}
-
-.benefits-section[data-motion="off"] .benefits-reveal {
-  opacity: 1 !important;
-  transform: none !important;
-  filter: none !important;
-}
-
-.benefits-section[data-motion="off"] .benefit-shine {
-  display: none;
-}
-
-.benefits-section:not(.is-inview) * {
-  animation-play-state: paused !important;
-}
-
-/* =========================================
-   9. RESPONSIVE
-========================================= */
-
-@media (max-width:1024px) {
-  .benefits-section {
-    padding: 90px 22px;
-  }
-
-  .benefits-grid-cards {
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 18px;
-  }
-
-  .benefit-card,
-  .benefit-card-content {
-    min-height: 370px;
-  }
-}
-
-@media (max-width:640px) {
-  .benefits-section {
-    padding: 76px 17px 72px;
-  }
-
-  .benefits-header {
-    margin-bottom: 42px;
-  }
-
-  .benefits-title {
-    margin-top: 22px;
-    font-size: clamp(34px,9vw,43px);
-  }
-
-  .benefits-grid-cards {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .benefit-card,
-  .benefit-card-content {
-    min-height: 355px;
-  }
-
-  .benefit-card-content {
-    padding: 23px;
-  }
-
-  .benefit-card-title {
-    font-size: 23px;
-  }
-
-  .benefit-card-text {
-    font-size: 14px;
-  }
-
-  .benefits-closing {
-    gap: 12px;
-    margin-top: 38px;
-    padding: 18px 15px;
-  }
-
-  .benefits-closing p {
-    font-size: 13px;
-  }
-
-  .closing-decoration {
-    display: none;
-  }
-
-  .benefits-glow {
-    opacity: .7;
-  }
-}
-
-@media (max-width:380px) {
-  .benefits-section {
-    padding-inline: 13px;
-  }
-
-  .benefit-card,
-  .benefit-card-content {
-    min-height: 340px;
-  }
-
-  .benefit-card-text {
-    font-size: 13.5px;
-  }
-}
-
-/* =========================================
-   10. ACCESIBILIDAD
-========================================= */
-
 @media (prefers-reduced-motion:reduce) {
-  .benefits-section *,
-  .benefits-section *::before,
-  .benefits-section *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
-  }
-
-  .benefits-section.benefits-motion-ready .benefits-reveal,
-  .benefits-section.benefits-motion-ready
-  .benefits-reveal:not(.is-visible) {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
-
-  .benefit-shine {
-    display: none;
-  }
-
-  .benefits-section .title-underline {
-    transform: none !important;
-  }
+  .benefits-section * { animation:none !important; transition:none !important; }
 }
 </style>
 
 <script>
-  type Level = 'full' | 'lite' | 'off';
+  let cleanups: Array<() => void> = [];
 
-  // PC y laptop = full; celular y tablet = lite; sin gama media ni baja.
-  function resolveLevel(): Level {
-    const preset = document.documentElement.dataset.motion;
-    if (preset === 'full' || preset === 'lite' || preset === 'off') return preset;
+  function initTour() {
+    document.querySelectorAll<HTMLElement>('[data-tour]').forEach((section) => {
+      if (section.dataset.ready === 'true') return;
+      section.dataset.ready = 'true';
 
-    const nav = navigator as Navigator & {
-      connection?: { saveData?: boolean };
-    };
+      const tabs = section.querySelectorAll<HTMLButtonElement>('[data-tab]');
+      const screens = section.querySelectorAll<HTMLElement>('[data-screen]');
+      const texts = section.querySelectorAll<HTMLElement>('[data-text]');
+      const panel = section.querySelector<HTMLElement>('[role="tabpanel"]')!;
+      const logo = section.dataset.logo!;
+      const phone = matchMedia('(max-width: 600px)');
+      let current = 0;
+      let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches
+        || document.documentElement.dataset.motion === 'off';
 
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = nav.connection?.saveData === true;
+      // En celular se oculta el menú lateral del dibujo: todo se ve más grande
+      const crop = () => screens.forEach((s) =>
+        s.querySelector('svg')?.setAttribute('viewBox', phone.matches ? '104 0 376 300' : '0 0 480 300'));
+      crop();
+      phone.addEventListener('change', crop);
 
-    if (reduce || saveData) return 'off';
+      panel.insertAdjacentHTML('beforeend', `
+        <div class="tour-controls">
+          <button type="button" data-prev>‹ Anterior</button>
+          <span class="tour-brand"><img src="${logo}" alt="SpiraGrados" /><span data-count></span></span>
+          <button type="button" data-next>Siguiente ›</button>
+          <button type="button" class="tour-zoom" data-zoom>Ampliar imagen</button>
+        </div>
+        <p class="tour-note">Datos de ejemplo</p>`);
+      section.insertAdjacentHTML('beforeend', `
+        <dialog aria-label="Ilustración ampliada">
+          <button type="button" class="tour-close">Cerrar</button>
+          <div class="tour-big"></div>
+        </dialog>`);
+      const dialog = section.querySelector('dialog')!;
+      const count = section.querySelector('[data-count]')!;
 
-    const wide = window.matchMedia('(min-width: 1024px)').matches;
-    const precise = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      const show = (index: number) => {
+        current = (index + tabs.length) % tabs.length;
+        tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === current)));
+        screens.forEach((el, i) => el.classList.toggle('is-active', i === current));
+        texts.forEach((el, i) => el.classList.toggle('is-active', i === current));
+        panel.setAttribute('aria-labelledby', `tour-tab-${current}`);
+        count.textContent = `${current + 1} de ${tabs.length}`;
+      };
+      const stop = () => { stopped = true; section.classList.remove('is-playing'); };
+      const choose = (index: number) => { stop(); show(index); };
+      const zoom = () => {
+        stop();
+        const svg = screens[current].querySelector('svg')!.cloneNode(true) as SVGElement;
+        svg.setAttribute('viewBox', '0 0 480 300');
+        section.querySelector('.tour-big')!.replaceChildren(svg);
+        dialog.showModal();
+      };
 
-    return wide && precise ? 'full' : 'lite';
-  }
+      show(0);
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => choose(i)));
+      section.querySelector('[data-prev]')!.addEventListener('click', () => choose(current - 1));
+      section.querySelector('[data-next]')!.addEventListener('click', () => choose(current + 1));
+      section.querySelector('[data-zoom]')!.addEventListener('click', zoom);
+      screens.forEach((s) => s.addEventListener('click', zoom));
+      section.querySelector('.tour-close')!.addEventListener('click', () => dialog.close());
 
-  function measureFrames(done: (avgMs: number) => void) {
-    let last = performance.now();
-    let count = 0;
-    let sum = 0;
+      // Deslizar con el dedo para cambiar de pantalla
+      let startX = 0;
+      let startY = 0;
+      panel.addEventListener('touchstart', (e) => {
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+      }, { passive: true });
+      panel.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) choose(current + (dx < 0 ? 1 : -1));
+      }, { passive: true });
 
-    function tick(now: number) {
-      const delta = now - last;
-      last = now;
-
-      if (count >= 3) sum += Math.min(delta, 100);
-      count++;
-
-      if (count < 24) {
-        requestAnimationFrame(tick);
-      } else {
-        done(sum / (count - 3));
-      }
-    }
-
-    requestAnimationFrame(tick);
-  }
-
-  function initBenefitsReveal() {
-    const sections = document.querySelectorAll<HTMLElement>('[data-benefits]');
-
-    sections.forEach((section) => {
-      if (section.dataset.revealInitialized === 'true') return;
-
-      section.dataset.revealInitialized = 'true';
-
-      const level = resolveLevel();
-      section.dataset.motion = level;
-
-      const items = section.querySelectorAll<HTMLElement>('.benefits-reveal');
-
-      // Sin movimiento o sin soporte de IntersectionObserver.
-      if (level === 'off' || !('IntersectionObserver' in window)) {
-        section.dataset.motion = 'off';
-        items.forEach((el) => el.classList.add('is-visible'));
-        return;
-      }
-
-      section.classList.add('benefits-motion-ready');
-
-      // Controla la visibilidad de la sección.
-      const presence = new IntersectionObserver(
+      section.addEventListener('animationend', (e) => {
+        if (e.animationName.includes('tourProgress')) show(current + 1);
+      });
+      const animate = !stopped;
+      if (animate) section.classList.add('is-ready');
+      const observer = new IntersectionObserver(
         ([entry]) => {
-          section.classList.toggle('is-inview', entry.isIntersecting);
-
-          // Si un PC va lento, baja a lite (una sola vez, con la sección ya visible).
-          if (
-            entry.isIntersecting &&
-            section.dataset.motion === 'full' &&
-            section.dataset.probed !== 'true'
-          ) {
-            section.dataset.probed = 'true';
-            window.setTimeout(() => {
-              if (document.visibilityState !== 'visible') return;
-              measureFrames((avg) => {
-                if (avg > 34) section.dataset.motion = 'lite';
-              });
-            }, 2200);
-          }
+          const { intersectionRatio: ratio, isIntersecting } = entry;
+          if (ratio >= 0.12) section.classList.add('is-in');
+          else if (!isIntersecting) section.classList.remove('is-in');
+          section.classList.toggle('is-off', !isIntersecting);
+          section.classList.toggle('is-playing', !stopped && ratio >= 0.25);
         },
-        { rootMargin: '200px 0px' }
+        { threshold: [0, 0.12, 0.25] }
       );
+      observer.observe(section);
 
-      presence.observe(section);
-
-      // La entrada se repite al bajar y subir (en full y en lite).
-      const timers = new WeakMap<HTMLElement, number>();
-
-      const reveal = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const el = entry.target as HTMLElement;
-
-            window.clearTimeout(timers.get(el));
-
-            if (entry.isIntersecting) {
-              el.classList.add('is-visible');
-
-              timers.set(
-                el,
-                window.setTimeout(() => {
-                  el.classList.add('is-settled');
-                }, 1700)
-              );
-            } else {
-              el.classList.remove('is-visible', 'is-settled');
-            }
-          });
-        },
-        { threshold: 0.08, rootMargin: '0px 0px -35px 0px' }
-      );
-
-      items.forEach((el) => reveal.observe(el));
+      cleanups.push(() => {
+        observer.disconnect();
+        phone.removeEventListener('change', crop);
+        panel.querySelectorAll('.tour-controls, .tour-note').forEach((el) => el.remove());
+        dialog.remove();
+        delete section.dataset.ready;
+      });
     });
   }
 
-  initBenefitsReveal();
-  document.addEventListener('astro:page-load', initBenefitsReveal);
+  initTour();
+  document.addEventListener('astro:page-load', initTour);
+  document.addEventListener('astro:before-swap', () => {
+    cleanups.forEach((clean) => clean());
+    cleanups = [];
+  });
 </script>
