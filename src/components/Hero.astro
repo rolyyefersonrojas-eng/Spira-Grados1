@@ -6,2257 +6,470 @@ import { site } from '../data/site';
 const hero = site.hero;
 const { contact } = site;
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const heroLogo = `${base}SpiraGrados.webp`;
+
 const d = {
   ...hero.diploma,
   university: 'SU UNIVERSIDAD',
   universitySubtitle: 'GRADOS Y TÍTULOS UNIVERSITARIOS',
 };
+
+const signatures = [
+  { role: d.signature1Role, sub: d.signature1Sub, path: 'M7 52C14 43 17 12 25 15S20 55 32 49S42 19 49 20S44 56 57 46S73 12 81 18S68 53 84 48S99 29 105 27S108 47 119 44S130 23 139 26S135 49 149 43S164 24 173 27S183 39 193 32' },
+  { role: d.signature2Role, sub: d.signature2Sub, path: 'M6 47C14 32 22 17 28 24S20 49 32 48S43 13 52 16S45 51 61 46S73 24 82 25S83 48 96 44S112 16 120 22S111 49 128 45S141 26 150 29S152 47 166 43S182 25 193 28' },
+];
+
+const badges = [
+  { pos: 'top', icon: 'lucide:shield-check', ...d.badgeTop },
+  { pos: 'bottom', icon: 'lucide:scan-qr-code', ...d.badgeBottom },
+];
 ---
 
-<section
-  id="inicio"
-  aria-labelledby="hero-titulo"
-  class="hero-section relative isolate flex w-full flex-col justify-center overflow-hidden bg-[#061735] text-white"
->
-  <div class="hero-background pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-    <div class="hero-gradient-bg absolute inset-0"></div>
+<section id="inicio" class="hero-section" aria-labelledby="hero-titulo">
+  <div class="hero-bg" aria-hidden="true">
     <div class="hero-grid"></div>
-
-    <div class="hero-building">
-      <div class="building-roof"></div>
-      <div class="building-columns">
-        <span></span><span></span><span></span><span></span>
-      </div>
-    </div>
-
-
+    <div class="hero-blob blob-one"></div>
+    <div class="hero-blob blob-two"></div>
   </div>
 
-  <div class="hero-container relative mx-auto grid w-full max-w-[1440px] items-center px-6 sm:px-8 lg:grid-cols-[1.02fr_.98fr] lg:gap-5 xl:px-12">
-
-    <div class="hero-copy relative z-10 mx-auto w-full max-w-[650px] text-center lg:mx-0 lg:text-left">
-
-      <div class="mb-5" data-hero-in>
-        <span class="hero-eyebrow inline-flex items-center gap-3 rounded-full border border-sky-400/30 bg-blue-500/15 px-4 py-2.5 shadow-[0_0_30px_rgba(56,189,248,0.08)]">
-          <span class="relative flex size-3">
-            <span class="absolute inset-0 animate-ping rounded-full bg-sky-300 opacity-60 motion-reduce:hidden"></span>
-            <Icon name="lucide:graduation-cap" class="relative size-5 text-cyan-300" />
-          </span>
-          <span class="text-[10px] font-bold uppercase tracking-[0.13em] text-sky-100 sm:text-xs">
-            {hero.eyebrow}
-          </span>
-        </span>
+  <div class="hero-container">
+    <div class="hero-copy">
+      <div data-reveal>
+        <span class="hero-eyebrow">{hero.eyebrow}</span>
       </div>
 
-      <h1 id="hero-titulo" class="hero-heading font-extrabold tracking-[-0.055em]" data-hero-in>
-        <span class="block text-white">{hero.titleStart}</span>
-        <span class="block text-white">{hero.titleHighlight}</span>
-        <span class="hero-title-gradient mt-1 block">{hero.titleEnd}</span>
+      <h1 id="hero-titulo" class="hero-heading" data-reveal>
+        <span>{hero.titleStart}</span>
+        <span>{hero.titleHighlight}</span>
+        <span class="hero-title-gradient">{hero.titleEnd}</span>
       </h1>
 
-      <p class="hero-description mx-auto mt-5 max-w-[590px] text-[15px] leading-[1.75] text-slate-300 lg:mx-0" data-hero-in>
-        {hero.lead}
-      </p>
+      <p class="hero-description" data-reveal>{hero.lead}</p>
 
-      <div class="mt-5 flex flex-wrap justify-center gap-x-5 gap-y-3 text-xs font-medium text-slate-300 sm:text-sm lg:justify-start" data-hero-in>
+      <div class="hero-chips" data-reveal>
         {hero.chips.map((chip) => (
-          <span class="inline-flex items-center gap-2">
-            <Icon name={chip.icon} class="size-4 text-cyan-300" />
-            {chip.text}
-          </span>
+          <span><Icon name={chip.icon} />{chip.text}</span>
         ))}
       </div>
 
-      <div class="hero-buttons-container mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center lg:justify-start" data-hero-in>
-        <div class="hero-btn-left w-full sm:w-auto">
-          <Button
-            href={contact.demoHref}
-            size="xl"
-            icon="lucide:calendar-check"
-            class="focus-visible:outline focus-visible:outline-3 focus-visible:outline-sky-300 group relative flex w-full items-center justify-center gap-2 overflow-hidden px-5 py-3 text-sm font-semibold shadow-[0_12px_35px_rgba(0,105,255,0.32)] sm:w-auto sm:px-6 sm:py-3.5"
-          >
-            <span class="hero-button-shine pointer-events-none absolute inset-0"></span>
-            <span class="relative z-10 inline-flex items-center gap-2">
-              {hero.ctaPrimary}
-              <Icon name="lucide:arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
-            </span>
+      <div class="hero-buttons-container" data-reveal>
+        <div class="hero-btn-left">
+          <Button href={contact.demoHref} size="xl" icon="lucide:calendar-check" class="hero-primary">
+            {hero.ctaPrimary}
+            <Icon name="lucide:arrow-right" class="size-4" />
           </Button>
         </div>
-
-        <div class="hero-btn-right w-full sm:w-auto">
-          <Button
-            href={contact.datasheetHref}
-            size="xl"
-            variant="outline-light"
-            icon="lucide:file-text"
-            class="focus-visible:outline focus-visible:outline-3 focus-visible:outline-sky-300 flex w-full items-center justify-center gap-2 border border-white/30 bg-white/[0.04] px-5 py-3 text-sm font-semibold transition-all duration-300 hover:border-sky-300 hover:bg-white/10 sm:w-auto sm:px-6 sm:py-3.5"
-          >
-            {hero.ctaSecondary}
-          </Button>
-        </div>
+        <a href={contact.datasheetHref} class="hero-secondary">
+          <Icon name="lucide:file-text" />
+          {hero.ctaSecondary}
+        </a>
       </div>
 
-      <div class="mt-10 flex items-center justify-center gap-3 lg:justify-start" data-hero-in>
-        <div class="flex -space-x-2">
-          <span class="flex size-8 items-center justify-center rounded-full border-2 border-[#10264b] bg-blue-600 sm:size-9">
-            <Icon name="lucide:graduation-cap" class="size-3.5 text-white sm:size-4" />
-          </span>
-          <span class="flex size-8 items-center justify-center rounded-full border-2 border-[#10264b] bg-sky-500 sm:size-9">
-            <Icon name="lucide:landmark" class="size-3.5 text-white sm:size-4" />
-          </span>
-          <span class="flex size-8 items-center justify-center rounded-full border-2 border-[#10264b] bg-indigo-500 sm:size-9">
-            <Icon name="lucide:building-2" class="size-3.5 text-white sm:size-4" />
-          </span>
+      <div class="hero-identity" data-reveal>
+        <div class="hero-avatars" aria-hidden="true">
+          <span><Icon name="lucide:graduation-cap" /></span>
+          <span><Icon name="lucide:landmark" /></span>
+          <span><Icon name="lucide:building-2" /></span>
         </div>
-        <p class="text-[11px] font-medium tracking-wide text-slate-400 sm:text-xs">
-          {hero.identity}
-        </p>
+        <p>{hero.identity}</p>
       </div>
     </div>
 
-    <div class="hero-visual relative mx-auto flex w-full max-w-[650px] items-center justify-center">
-      <div class="hero-visual-glow"></div>
+    <div class="hero-visual" data-reveal>
+      <div class="hero-halo" aria-hidden="true"><i></i><i></i><i></i></div>
 
-      <div class="hero-halo" aria-hidden="true">
-        <div class="halo-rays"></div>
-        <i class="halo-ring"></i><i class="halo-ring"></i><i class="halo-ring"></i>
-        <b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b>
-      </div>
-
-      <div class="hero-orbit hero-orbit-one"></div>
-      <div class="hero-orbit hero-orbit-two"></div>
-      <div class="hero-orbit hero-orbit-three"></div>
-
-
-      <div class="hero-diploma-scene relative z-10 w-full" aria-hidden="true">
-
-        <div class="hero-cap" aria-hidden="true">
-          <svg class="hero-cap-svg" viewBox="0 0 200 130">
-            <defs>
-              <linearGradient id="capTop" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#3d6aa8" />
-                <stop offset=".5" stop-color="#14315c" />
-                <stop offset="1" stop-color="#0a1c3b" />
-              </linearGradient>
-              <linearGradient id="capBase" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#07152f" />
-                <stop offset=".5" stop-color="#1b3d6b" />
-                <stop offset="1" stop-color="#050f24" />
-              </linearGradient>
-            </defs>
-            <path d="M52 55 L52 88 C65 108 135 108 148 88 L148 55 L100 74 Z" fill="url(#capBase)" />
-            <path d="M52 84 C66 103 134 103 148 84" fill="none" stroke="#4f7fbd" stroke-width="1.5" opacity=".6" />
-            <path d="M6 42 L100 78 L194 42 L194 48 L100 85 L6 48 Z" fill="#040c1d" />
-            <path d="M100 6 L194 42 L100 78 L6 42 Z" fill="url(#capTop)" stroke="#6d9bd6" stroke-width="1" stroke-linejoin="round" />
-            <path d="M100 42 Q140 44 170 54" fill="none" stroke="#e9bd5a" stroke-width="2.5" stroke-linecap="round" />
-            <ellipse cx="100" cy="42" rx="7" ry="4" fill="#f4d27a" />
-          </svg>
-          <svg class="hero-cap-tassel" viewBox="0 0 200 130">
-                          <path d="M170 54 L170 90" stroke="#e9bd5a" stroke-width="2.5" />
-              <circle cx="170" cy="91" r="4.5" fill="#f4d27a" />
-              <path d="M166 93 L174 93 L179 120 L161 120 Z" fill="#d9a43c" />
-              <path d="M168 96 L165 120 M170 96 L170 120 M172 96 L175 120" stroke="#fbe3a0" stroke-width="1" />
+      <div class="hero-diploma-scene" aria-hidden="true">
+        <div class="hero-cap">
+          <svg viewBox="0 0 200 130">
+            <path d="M52 55V88C65 108 135 108 148 88V55L100 74Z" fill="#3730a3" />
+            <path d="M6 42L100 78L194 42V48L100 85L6 48Z" fill="#0e1e3d" />
+            <path d="M100 6L194 42L100 78L6 42Z" fill="#0b6eda" stroke="#a5b4fc" />
+            <path d="M100 42Q140 44 170 54" fill="none" stroke="#a5b4fc" stroke-width="2.5" />
+            <ellipse cx="100" cy="42" rx="7" ry="4" fill="#c7d2fe" />
+            <g class="hero-tassel">
+              <path d="M170 54V90" stroke="#818cf8" stroke-width="2.5" />
+              <circle cx="170" cy="91" r="4.5" fill="#a5b4fc" />
+              <path d="M166 93H174L179 120H161Z" fill="#818cf8" />
+            </g>
           </svg>
         </div>
 
-        <div class="hero-diploma-shadow"></div>
-
         <div class="hero-diploma">
-          <div class="hero-diploma-paper">
-            <div class="hero-diploma-frame">
-
-              <span class="diploma-corner corner-tl"></span>
-              <span class="diploma-corner corner-tr"></span>
-              <span class="diploma-corner corner-bl"></span>
-              <span class="diploma-corner corner-br"></span>
-
-              <div class="hero-watermark">
-                <Icon name="lucide:graduation-cap" />
-              </div>
-
-              <div class="hero-document-header">
-                <div class="hero-university-emblem">
-                  <Icon name="lucide:landmark" class="size-6" />
-                </div>
-                <span class="hero-university-name">{d.university}</span>
-                <span class="hero-university-subtitle">{d.universitySubtitle}</span>
-                <div class="hero-document-divider">
-                  <span></span>
-                  <Icon name="lucide:star" />
-                  <span></span>
-                </div>
-              </div>
-
-              <div class="hero-document-title">
-                <span>{d.titleTop}</span>
-                <h2>{d.titleMain}</h2>
-                <span>{d.titleBottom}</span>
-              </div>
-
-              <div class="hero-document-body">
-                <p>{d.bodyIntro}</p>
-                <h3>{d.recipient}</h3>
-                <div class="hero-name-underline"></div>
-                <p>{d.bodyText}</p>
-                <strong>{d.degree}</strong>
-                <span class="hero-document-location">{d.location}</span>
-              </div>
-
-              <div class="hero-signatures">
-                <div class="hero-signature">
-                  <svg viewBox="0 0 200 75" class="hero-signature-drawing" aria-hidden="true">
-                    <path pathLength="1" d="M7 52 C14 43 17 12 25 15 C32 17 20 55 32 49 C42 44 42 19 49 20 C58 21 44 56 57 46 C67 38 73 12 81 18 C91 25 68 53 84 48 C94 45 99 29 105 27 C113 23 108 47 119 44 C128 41 130 23 139 26 C148 29 135 49 149 43 C159 39 164 24 173 27 C181 30 183 39 193 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M17 59 Q72 52 105 57 T184 55" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
-                  </svg>
-                  <span class="hero-signature-line"></span>
-                  <strong>{d.signature1Role}</strong>
-                  <small>{d.signature1Sub}</small>
-                </div>
-
-                <div class="hero-signature">
-                  <svg viewBox="0 0 200 75" class="hero-signature-drawing" aria-hidden="true">
-                    <path pathLength="1" d="M6 47 C14 32 22 17 28 24 C33 31 20 49 32 48 C43 47 43 13 52 16 C61 20 45 51 61 46 C72 42 73 24 82 25 C92 26 83 48 96 44 C108 40 112 16 120 22 C127 28 111 49 128 45 C140 42 141 26 150 29 C160 33 152 47 166 43 C176 40 182 25 193 28" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M12 58 Q60 54 103 58 T187 56" fill="none" stroke="currentColor" stroke-width="1.1" opacity=".65"/>
-                  </svg>
-                  <span class="hero-signature-line"></span>
-                  <strong>{d.signature2Role}</strong>
-                  <small>{d.signature2Sub}</small>
-                </div>
-              </div>
-
-              <div class="hero-diploma-qr">
-                <Icon name="lucide:qr-code" class="size-11 text-[#10294c]" />
-                <span class="hero-qr-scan"></span>
-              </div>
-
-              <div class="hero-gold-seal">
-                <div class="hero-seal-outer">
-                  <div class="hero-seal-inner">
-                    <div class="hero-seal-center">
-                      <Icon name="lucide:check" class="size-8" />
-                    </div>
-                  </div>
-                </div>
-                <span class="hero-seal-ribbon ribbon-left"></span>
-                <span class="hero-seal-ribbon ribbon-right"></span>
-              </div>
-
-              <div class="hero-paper-shine"></div>
+          <div class="hero-frame">
+            <div class="doc-emblem">
+              <img src={heroLogo} alt="" width="120" height="120" decoding="async" />
             </div>
+            <span class="doc-university">{d.university}</span>
+            <span class="doc-sub">{d.universitySubtitle}</span>
+
+            <div class="doc-title">
+              <span>{d.titleTop}</span>
+              <h2>{d.titleMain}</h2>
+              <span>{d.titleBottom}</span>
+            </div>
+
+            <p>{d.bodyIntro}</p>
+            <h3>{d.recipient}</h3>
+            <p class="doc-text">{d.bodyText}</p>
+            <strong>{d.degree}</strong>
+            <span class="doc-place">{d.location}</span>
+
+            <div class="doc-signatures">
+              {signatures.map((s) => (
+                <div>
+                  <svg viewBox="0 0 200 75">
+                    <path d={s.path} pathLength="1" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" />
+                  </svg>
+                  <b>{s.role}</b>
+                  <small>{s.sub}</small>
+                </div>
+              ))}
+            </div>
+
+            <div class="doc-qr"><Icon name="lucide:qr-code" /><span></span></div>
+            <div class="doc-seal">
+              <svg viewBox="0 0 120 150">
+                <path d="M34 88L18 140L34 134L45 147L60 98Z" fill="#1e2a5a" />
+                <path d="M86 88L102 140L86 134L75 147L60 98Z" fill="#3730a3" />
+                <path d="M60.0 6.0A10 10 0 0 1 77.1 9.0A10 10 0 0 1 92.1 17.7A10 10 0 0 1 103.3 31.0A10 10 0 0 1 109.2 47.3A10 10 0 0 1 109.2 64.7A10 10 0 0 1 103.3 81.0A10 10 0 0 1 92.1 94.3A10 10 0 0 1 77.1 103.0A10 10 0 0 1 60.0 106.0A10 10 0 0 1 42.9 103.0A10 10 0 0 1 27.9 94.3A10 10 0 0 1 16.7 81.0A10 10 0 0 1 10.8 64.7A10 10 0 0 1 10.8 47.3A10 10 0 0 1 16.7 31.0A10 10 0 0 1 27.9 17.7A10 10 0 0 1 42.9 9.0A10 10 0 0 1 60.0 6.0Z" fill="#c9a24b" />
+                <circle cx="60" cy="56" r="43" fill="#fbf1d3" />
+                <circle cx="60" cy="56" r="38" fill="none" stroke="#a67c2e" stroke-width="1.5" stroke-dasharray="2 4" />
+                <circle cx="60" cy="56" r="31" fill="#0e1e3d" />
+                <path d="M45 57L55 67L76 45" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div class="doc-shine"></div>
           </div>
         </div>
       </div>
 
-      <div class="hero-floating-badge hero-badge-top">
-        <div class="hero-badge-icon">
-          <Icon name="lucide:shield-check" class="size-6 text-cyan-300" />
+      {badges.map((b) => (
+        <div class={`hero-badge hero-badge-${b.pos}`}>
+          <span class="hero-badge-icon" aria-hidden="true"><Icon name={b.icon} /></span>
+          <div><strong>{b.title}</strong><small>{b.subtitle}</small></div>
         </div>
-        <div>
-          <p class="text-sm font-bold text-white">{d.badgeTop.title}</p>
-          <p class="mt-1 text-[10px] text-slate-300">{d.badgeTop.subtitle}</p>
-        </div>
-      </div>
-
-      <div class="hero-floating-badge hero-badge-bottom">
-        <div class="hero-badge-icon">
-          <Icon name="lucide:scan-qr-code" class="size-6 text-cyan-300" />
-        </div>
-        <div>
-          <p class="text-sm font-bold text-white">{d.badgeBottom.title}</p>
-          <p class="mt-1 text-[10px] text-slate-300">{d.badgeBottom.subtitle}</p>
-        </div>
-      </div>
-
+      ))}
     </div>
   </div>
 
   <div class="hero-scroll-indicator" aria-hidden="true">
-    <span>DESCUBRE MÁS</span>
-    <div class="hero-scroll-mouse">
-      <i></i>
-    </div>
+    <span>DESCUBRA MÁS</span>
+    <i></i>
   </div>
 
-  <div class="pointer-events-none absolute inset-x-0 bottom-0 z-20 translate-y-[1px]" aria-hidden="true">
-    <svg viewBox="0 0 1440 100" class="block h-auto w-full" preserveAspectRatio="none">
-      <path d="M0 20 C280 90 550 95 820 70 C1080 48 1270 20 1440 0 V100 H0 Z" fill="#07132B" />
-      <path class="hero-curve-line" d="M0 20 C280 90 550 95 820 70 C1080 48 1270 20 1440 0" fill="none" stroke="rgba(96,165,250,0.35)" stroke-width="1.5" />
-    </svg>
-  </div>
+  <svg class="hero-curve" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 20C280 90 550 95 820 70S1270 20 1440 0V100H0Z" />
+  </svg>
 </section>
 
 <style>
-.hero-section {
-  --hero-ease: cubic-bezier(.16,1,.3,1);
-  position: relative;
-  isolation: isolate;
-  min-height: 760px;
-  min-height: max(760px, 100svh);
-  padding-top: 76px;
-  background: #061735;
-}
-
-.hero-container {
-  min-height: 680px;
-  padding-top: 48px;
-  padding-bottom: 110px;
-}
-
-.hero-gradient-bg {
-  background:
-    radial-gradient(ellipse at 76% 40%,rgba(22,91,180,.42),transparent 48%),
-    radial-gradient(ellipse at 15% 85%,rgba(15,75,160,.24),transparent 42%),
-    linear-gradient(115deg,#06142e 0%,#09234c 48%,#071735 100%);
-}
-
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  opacity: .17;
-  background-image:
-    linear-gradient(rgba(125,211,252,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(125,211,252,.07) 1px,transparent 1px);
-  background-size: 58px 58px;
-  mask-image: linear-gradient(to bottom,black,transparent 95%);
-}
-
-.hero-building {
-  position: absolute;
-  top: 5%;
-  right: -3%;
-  width: 57%;
-  height: 75%;
-  opacity: .13;
-  transform: perspective(800px) rotateY(-13deg);
-  background: linear-gradient(180deg,rgba(78,142,220,.2),transparent);
-  border-top: 5px solid rgba(125,180,255,.35);
-}
-
-.building-roof {
-  position: absolute;
-  top: 0;
-  left: -5%;
-  width: 110%;
-  height: 25%;
-  border-top: 5px solid rgba(125,180,255,.3);
-  border-bottom: 2px solid rgba(125,180,255,.2);
-  transform: skewY(-5deg);
-}
-
-.building-columns {
-  position: absolute;
-  inset: 25% 5% 0;
-  display: flex;
-  justify-content: space-around;
-}
-
-.building-columns span {
-  width: 9%;
-  height: 100%;
-  background: linear-gradient(90deg,transparent,rgba(125,180,255,.18),transparent);
-  border-inline: 2px solid rgba(125,180,255,.15);
-}
-
-.hero-visual {
-  min-height: 0;
-  aspect-ratio: 1 / 1;
-  max-height: 610px;
-  perspective: 1200px;
-}
-
-.hero-heading {
-  font-size: clamp(2.5rem,4.1vw,4.2rem);
-  line-height: .99;
-  text-wrap: balance;
-}
-
-.hero-title-gradient {
-  background: linear-gradient(100deg,#7dd3fc 0%,#38bdf8 35%,#3b82f6 65%,#a78bfa 100%);
-  background-size: 200% auto;
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 20px rgba(59,130,246,.15));
-}
-
-.hero-buttons-container {
-  position: relative;
-  align-items: center;
-}
-
-.hero-btn-left,
-.hero-btn-right {
-  transition: transform .35s ease;
-}
-
-.hero-btn-left:hover,
-.hero-btn-right:hover {
-  transform: translateY(-5px);
-}
-
-.hero-btn-left a,
-.hero-btn-left button,
-.hero-btn-right a,
-.hero-btn-right button {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  transition:
-    transform .3s ease,
-    box-shadow .3s ease,
-    border-color .3s ease,
-    background .3s ease;
-}
-
-.hero-btn-left a:hover,
-.hero-btn-left button:hover {
-  transform: scale(1.035);
-  box-shadow: 0 16px 38px rgba(0,105,255,.4),0 0 22px rgba(56,189,248,.2);
-}
-
-.hero-btn-right a:hover,
-.hero-btn-right button:hover {
-  transform: scale(1.035);
-  border-color: rgba(125,211,252,.8);
-  background-color: rgba(56,189,248,.12);
-}
-
-.hero-btn-left a:active,
-.hero-btn-right a:active,
-.hero-btn-left button:active,
-.hero-btn-right button:active {
-  transform: scale(.96);
-}
-
-.hero-button-shine {
-  z-index: 0;
-  background: linear-gradient(110deg,transparent 20%,rgba(255,255,255,.06) 35%,rgba(255,255,255,.36) 50%,rgba(255,255,255,.06) 65%,transparent 80%);
-  transform: translateX(-130%) skewX(-15deg);
-  transition: transform .8s ease;
-}
-
-.hero-btn-left a:hover .hero-button-shine,
-.hero-btn-left button:hover .hero-button-shine {
-  transform: translateX(130%) skewX(-15deg);
-}
-
-.hero-visual-glow {
-  position: absolute;
-  width: 75%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle,rgba(59,130,246,.3),rgba(14,165,233,.15) 40%,transparent 72%);
-}
-
-.hero-orbit {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 110%;
-  height: 45%;
-  border: 1px solid rgba(56,189,248,.25);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.hero-diploma-scene {
-  position: relative;
-  width: 100%;
-  transform-style: preserve-3d;
-}
-
-.hero-diploma-shadow {
-  position: absolute;
-  width: 75%;
-  height: 25px;
-  bottom: -15px;
-  left: 12%;
-  border-radius: 50%;
-  background: rgba(0,0,0,.5);
-  filter: blur(20px);
-}
-
-.hero-diploma {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1.43 / 1;
-  padding: 12px;
-  border: 1px solid rgba(255,255,255,.8);
-  border-radius: 7px;
-  background: linear-gradient(135deg,#dbeafe,#fff 30%,#e7efff 100%);
-  box-shadow:
-    0 35px 70px rgba(0,0,0,.35),
-    0 0 40px rgba(59,130,246,.2),
-    inset 0 0 30px rgba(59,130,246,.12);
-  transform: rotate(-5deg);
-  transition: box-shadow .5s ease,filter .5s ease;
-}
-
-.hero-diploma-scene:hover .hero-diploma {
-  box-shadow:
-    0 45px 85px rgba(0,0,0,.4),
-    0 0 55px rgba(59,130,246,.3),
-    inset 0 0 30px rgba(59,130,246,.12);
-  filter: brightness(1.035);
-}
-
-.hero-diploma-paper {
-  width: 100%;
-  height: 100%;
-  padding: 5px;
-  background: linear-gradient(145deg,#f9fcff,#e6effc);
-  box-shadow: inset 0 0 20px rgba(30,64,175,.08);
-}
-
-.hero-diploma-frame {
-  position: relative;
-  display: flex;
-  height: 100%;
-  flex-direction: column;
-  align-items: center;
-  overflow: hidden;
-  border: 2px solid rgba(58,106,170,.4);
-  background: linear-gradient(135deg,#fff,#f5f8ff 75%,#eaf1fc);
-  padding: 13px 25px 14px;
-  color: #183d70;
-}
-
-.diploma-corner {
-  position: absolute;
-  z-index: 4;
-  width: 25px;
-  height: 25px;
-  border-color: #8daed6;
-  border-style: solid;
-  opacity: .8;
-}
-
-.corner-tl { top:7px;left:7px;border-width:2px 0 0 2px; }
-.corner-tr { top:7px;right:7px;border-width:2px 2px 0 0; }
-.corner-bl { bottom:7px;left:7px;border-width:0 0 2px 2px; }
-.corner-br { bottom:7px;right:7px;border-width:0 2px 2px 0; }
-
-.hero-watermark {
-  position: absolute;
-  top: 30%;
-  left: 50%;
-  transform: translate(-50%,-50%) rotate(-15deg);
-  color: rgba(47,92,150,.045);
-}
-
-.hero-watermark svg {
-  width: 210px;
-  height: 210px;
-}
-
-.hero-document-header {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.hero-university-emblem {
-  display: grid;
-  width: 39px;
-  height: 39px;
-  place-items: center;
-  border: 1px solid #c1d2e9;
-  border-radius: 50%;
-  background: linear-gradient(145deg,#fff,#eaf1fc);
-  color: #214c7c;
-  box-shadow: 0 3px 10px rgba(30,64,175,.1);
-}
-
-.hero-university-name {
-  margin-top: 5px;
-  font-family: Georgia,serif;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: .22em;
-  color: #183d70;
-}
-
-.hero-university-subtitle {
-  margin-top: 2px;
-  font-size: 6px;
-  font-weight: 700;
-  letter-spacing: .18em;
-  color: #7990ad;
-}
-
-.hero-document-divider {
-  display: flex;
-  width: 125px;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 7px;
-  color: #b38a39;
-}
-
-.hero-document-divider span {
-  width: 43px;
-  height: 1px;
-  background: #c5a765;
-}
-
-.hero-document-divider svg {
-  width: 10px;
-  height: 10px;
-}
-
-.hero-document-title {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 7px;
-  text-align: center;
-}
-
-.hero-document-title > span:first-child {
-  font-family: Georgia,serif;
-  font-size: 7px;
-  letter-spacing: .2em;
-  color: #8296af;
-}
-
-.hero-document-title h2 {
-  margin: 1px 0;
-  font-family: Georgia,serif;
-  font-size: clamp(22px,3vw,31px);
-  font-weight: 700;
-  letter-spacing: .13em;
-  line-height: 1.1;
-  color: #183d70;
-}
-
-.hero-document-title > span:last-child {
-  font-size: 6px;
-  font-weight: 700;
-  letter-spacing: .12em;
-  color: #8195ad;
-}
-
-.hero-document-body {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  width: 100%;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 11px;
-  text-align: center;
-}
-
-.hero-document-body p {
-  max-width: 310px;
-  font-family: Georgia,serif;
-  font-size: 8px;
-  line-height: 1.6;
-  color: #71839b;
-}
-
-.hero-document-body h3 {
-  margin-top: 6px;
-  font-family: Georgia,serif;
-  font-size: clamp(12px,1.8vw,17px);
-  font-weight: 700;
-  letter-spacing: .08em;
-  color: #1b467b;
-}
-
-.hero-name-underline {
-  width: 55%;
-  height: 1px;
-  margin: 3px auto 7px;
-  background: linear-gradient(90deg,transparent,#8ba9ce,transparent);
-}
-
-.hero-document-body strong {
-  margin-top: 6px;
-  font-family: Georgia,serif;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .08em;
-  color: #244d7b;
-}
-
-.hero-document-location {
-  margin-top: 5px;
-  font-size: 6px;
-  font-style: italic;
-  color: #8595aa;
-}
-
-.hero-signatures {
-  position: absolute;
-  z-index: 3;
-  right: 7%;
-  bottom: 9%;
-  left: 7%;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: end;
-  gap: 17%;
-}
-
-.hero-signature {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  align-items: center;
-  color: #244a79;
-}
-
-.hero-signature-drawing {
-  width: 100%;
-  max-width: 135px;
-  height: 36px;
-  overflow: visible;
-  filter: drop-shadow(0 1px 1px rgba(24,61,112,.13));
-}
-
-.hero-signature-line {
-  width: 100%;
-  height: 1px;
-  background: linear-gradient(90deg,transparent,#7892b2,transparent);
-}
-
-.hero-signature strong {
-  margin-top: 4px;
-  font-family: Arial,sans-serif;
-  font-size: 6px;
-  font-weight: 800;
-  letter-spacing: .12em;
-  color: #294d77;
-  text-align: center;
-}
-
-.hero-signature small {
-  margin-top: 2px;
-  font-family: Arial,sans-serif;
-  font-size: 5px;
-  color: #91a0b5;
-  text-align: center;
-}
-
-.hero-gold-seal {
-  position: absolute;
-  z-index: 8;
-  right: 0;
-  left: 0;
-  bottom: 9%;
-  display: grid;
-  width: 76px;
-  height: 76px;
-  margin-inline: auto;
-  place-items: center;
-  border-radius: 50%;
-  background: repeating-conic-gradient(#e9c36b 0deg 7deg,#bb852c 8deg 14deg);
-  box-shadow:
-    0 8px 20px rgba(128,81,15,.35),
-    0 0 22px rgba(245,190,75,.15),
-    inset 0 2px 5px rgba(255,255,255,.65);
-}
-
-.hero-seal-outer {
-  display: grid;
-  width: 88%;
-  height: 88%;
-  place-items: center;
-  border: 2px solid #f5d88b;
-  border-radius: 50%;
-  background: linear-gradient(145deg,#e6b64f,#b98224);
-  box-shadow: inset 0 2px 5px rgba(255,255,255,.45);
-}
-
-.hero-seal-inner {
-  display: grid;
-  width: 83%;
-  height: 83%;
-  place-items: center;
-  border: 2px double #fff0b8;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 25%,#fff1b9,#d9a13d 75%);
-}
-
-.hero-seal-center {
-  display: grid;
-  width: 70%;
-  height: 70%;
-  place-items: center;
-  border: 1px solid rgba(139,89,18,.35);
-  border-radius: 50%;
-  color: #986319;
-  box-shadow: inset 0 2px 5px rgba(255,255,255,.4);
-}
-
-.hero-seal-ribbon {
-  position: absolute;
-  top: 70%;
-  z-index: -1;
-  width: 22px;
-  height: 66px;
-  background: linear-gradient(90deg,#0b2b53,#3673b7,#0b2b53);
-  clip-path: polygon(0 0,100% 0,100% 100%,50% 80%,0 100%);
-}
-
-.ribbon-left { left:12px;transform:rotate(15deg); }
-.ribbon-right { right:12px;transform:rotate(-15deg); }
-
-.hero-diploma-qr {
-  position: absolute;
-  z-index: 5;
-  right: 5%;
-  bottom: 10%;
-  display: grid;
-  width: 47px;
-  height: 47px;
-  place-items: center;
-  overflow: hidden;
-  border: 3px solid white;
-  border-radius: 3px;
-  background: white;
-  box-shadow: 0 3px 12px rgba(0,0,0,.13);
-}
-
-.hero-qr-scan {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(#0ea5e9 0 2px,rgba(56,189,248,.35) 2px,transparent 9px);
-  opacity: 0;
-}
-
-.hero-paper-shine {
-  position: absolute;
-  inset: 0;
-  z-index: 9;
-  pointer-events: none;
-  background: linear-gradient(115deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 65%);
-  transform: translateX(-130%);
-}
-
-.hero-cap {
-  position: absolute;
-  z-index: 20;
-  top: -6%;
-  left: 50%;
-  width: 180px;
-  height: 105px;
-  transform: translateX(-50%);
-}
-
-.hero-cap-tassel {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  transform-origin: 85% 41.5%;
-}
-
-.hero-cap-svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 12px 12px rgba(0,0,0,.45));
-}
-
-.hero-floating-badge {
-  position: absolute;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 15px;
-  border: 1px solid rgba(56,189,248,.3);
-  border-radius: 16px;
-  background: linear-gradient(135deg,rgba(9,32,67,.96),rgba(13,42,83,.94));
-  box-shadow: 0 15px 40px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.08);
-  white-space: nowrap;
-  transition: border-color .4s ease,box-shadow .4s ease,background .4s ease;
-}
-
-.hero-badge-icon {
-  display: grid;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  place-items: center;
-  border: 1px solid rgba(56,189,248,.2);
-  border-radius: 12px;
-  background: rgba(56,189,248,.12);
-}
-
-.hero-badge-top { top: 12%; right: -8%; }
-.hero-badge-bottom { right: -8%; bottom: 8%; }
-
-.hero-scroll-indicator {
-  position: absolute;
-  z-index: 25;
-  bottom: 58px;
-  left: 50%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  transform: translateX(-50%);
-  color: rgba(186,230,253,.65);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: .2em;
-}
-
-.hero-scroll-mouse {
-  display: flex;
-  width: 21px;
-  height: 34px;
-  justify-content: center;
-  padding-top: 6px;
-  border: 1px solid rgba(125,211,252,.5);
-  border-radius: 20px;
-}
-
-.hero-scroll-mouse i {
-  width: 3px;
-  height: 7px;
-  border-radius: 5px;
-  background: #7dd3fc;
-}
-
-.hero-curve-line {
-  stroke-dasharray: 1600;
-  stroke-dashoffset: 1600;
-  filter: drop-shadow(0 0 5px rgba(56,189,248,.3));
-}
-
-/* =========================================================
-   ANIMACIONES DE ESCRITORIO
-   ========================================================= */
-
-@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-
-  @keyframes visual-glow-pulse {
-    from { opacity:.45;transform:scale(.85); }
-    to { opacity:.95;transform:scale(1.12); }
-  }
-
-  @keyframes diploma-float {
-    0%,100% { transform:translateY(0) rotate(-1deg); }
-    50% { transform:translateY(-10px) rotate(.3deg); }
-  }
-
-  @keyframes shadow-float {
-    0%,100% { transform:scale(1);opacity:.5; }
-    50% { transform:scale(.85);opacity:.3; }
-  }
-
-  @keyframes qr-scan {
-    0% { translate:0 0;opacity:0; }
-    20%,90% { opacity:1; }
-    100% { translate:0 100%;opacity:0; }
-  }
-
-  @keyframes paper-shine {
-    0%,50% { transform:translateX(-130%); }
-    80%,100% { transform:translateX(130%); }
-  }
-
-  @keyframes cap-float {
-    0%,100% { transform:translate(-50%,0) rotate(-2deg); }
-    50% { transform:translate(-50%,-8px) rotate(2deg); }
-  }
-
-  @keyframes badge-float {
-    0%,100% { translate:0 0; }
-    50% { translate:0 -9px; }
-  }
-
-  @keyframes scroll-indicator {
-    0%,100% { opacity:.55; }
-    50% { opacity:1; }
-  }
-
-  @keyframes scroll-dot {
-    0% { transform:translateY(0);opacity:1; }
-    100% { transform:translateY(11px);opacity:0; }
-  }
-
-  @keyframes curve-appear {
-    to { stroke-dashoffset:0; }
-  }
-
-  .hero-visual-glow {
-    animation: visual-glow-pulse 6s ease-in-out infinite alternate;
-  }
-
-  .hero-diploma-scene {
-    animation: diploma-float 7s ease-in-out infinite;
-  }
-
-  .hero-diploma-shadow {
-    animation: shadow-float 7s ease-in-out infinite;
-  }
-
-  .hero-qr-scan {
-    animation: qr-scan 2.5s ease-in-out infinite;
-  }
-
-  .hero-paper-shine {
-    animation: paper-shine 8s ease-in-out infinite;
-  }
-
-  .hero-cap {
-    animation: cap-float 5s ease-in-out infinite;
-  }
-
-  .hero-badge-top {
-    animation: badge-float 6s ease-in-out infinite;
-  }
-
-  .hero-badge-bottom {
-    animation: badge-float 7s 1s ease-in-out infinite;
-  }
-
-  .hero-scroll-indicator {
-    animation: scroll-indicator 2s ease-in-out infinite;
-  }
-
-  .hero-scroll-mouse i {
-    animation: scroll-dot 1.5s ease-in-out infinite;
-  }
-
-  .hero-curve-line {
-    animation: curve-appear 2.5s 1s ease forwards;
-  }
-
-  .hero-cap-tassel {
-    animation: tassel-swing 4s ease-in-out infinite;
-  }
-
-  @keyframes tassel-swing {
-    0%,100% { transform: rotate(-6deg); }
-    50% { transform: rotate(6deg); }
-  }
-}
-
-/* =========================================================
-   HALO ANIMADO DE ESCRITORIO
-   ========================================================= */
-
-.hero-halo {
-  display: none;
-}
-
-@media (min-width:1024px) {
-
-  .hero-orbit {
-    display: none;
-  }
-
-  .hero-title-gradient {
-    animation: none;
-    background-size: 100% auto;
-  }
-
-  .hero-halo {
-    display: block;
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-
-  .halo-rays,
-  .halo-ring {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    aspect-ratio: 1;
-    border-radius: 50%;
-    translate: -50% -50%;
-  }
-
-  .halo-rays {
-    width: 125%;
-    background: repeating-conic-gradient(
-      rgba(125,211,252,.17) 0deg,
-      transparent 7deg 17deg,
-      rgba(125,211,252,.17) 24deg
-    );
-    -webkit-mask-image: radial-gradient(closest-side,black 35%,transparent 100%);
-    mask-image: radial-gradient(closest-side,black 35%,transparent 100%);
-  }
-
-  .halo-ring {
-    width: 118%;
-    border: 1px solid rgba(125,211,252,.45);
-    box-shadow:
-      0 0 24px rgba(56,189,248,.18),
-      inset 0 0 24px rgba(56,189,248,.14);
-    opacity: 0;
-  }
-
-  .hero-halo b {
-    position: absolute;
-    bottom: 8%;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: #fde7ac;
-    box-shadow: 0 0 10px 3px rgba(245,196,90,.55);
-    opacity: 0;
-  }
-
-  .hero-halo b:nth-of-type(even) {
-    background: #e0f2fe;
-    box-shadow: 0 0 10px 3px rgba(56,189,248,.6);
-  }
-
-  .hero-halo b:nth-of-type(1) { left:1%;--delay:0s; }
-  .hero-halo b:nth-of-type(2) { left:12%;--delay:-5s; }
-  .hero-halo b:nth-of-type(3) { left:26%;--delay:-2s; }
-  .hero-halo b:nth-of-type(4) { left:41%;--delay:-7s; }
-  .hero-halo b:nth-of-type(5) { left:60%;--delay:-3.5s; }
-  .hero-halo b:nth-of-type(6) { left:75%;--delay:-8s; }
-  .hero-halo b:nth-of-type(7) { left:90%;--delay:-1s; }
-  .hero-halo b:nth-of-type(8) { left:99%;--delay:-6s; }
-
-  .hero-badge-top {
-    top: 6%;
-    right: -3%;
-  }
-
-  .hero-visual {
-    container-type: inline-size;
-  }
-
-  .hero-badge-bottom {
-    right: auto;
-    bottom: auto;
-    top: calc(50% + 32.5cqw);
-    left: -3%;
-  }
-}
-
-@media (min-width:1024px) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-
-  .halo-rays {
-    animation: halo-spin 60s linear infinite;
-  }
-
-  .halo-ring {
-    animation: halo-wave 6s ease-out infinite;
-  }
-
-  .halo-ring:nth-of-type(2) { animation-delay:2s; }
-  .halo-ring:nth-of-type(3) { animation-delay:4s; }
-
-  .hero-halo b {
-    animation: halo-rise 9s var(--delay) linear infinite;
-  }
-
-  @keyframes halo-spin {
-    to { rotate:360deg; }
-  }
-
-  @keyframes halo-wave {
-    0% { scale:.55;opacity:0; }
-    25% { opacity:.8; }
-    100% { scale:1.08;opacity:0; }
-  }
-
-  @keyframes halo-rise {
-    0% { translate:0 0;opacity:0; }
-    20%,70% { opacity:.9; }
-    100% { translate:0 -430px;opacity:0; }
-  }
-}
-
-/* =========================================================
-   CONFIGURACIÓN DE ESCRITORIO
-   ========================================================= */
-
-@media (min-width:1024px) {
-
-  .hero-section {
-    min-height: max(720px,100svh);
-  }
-
-  .hero-container {
-    min-height: min(820px,calc(100svh - 76px));
-    padding-top: 30px;
-    padding-bottom: 100px;
-  }
-
-  .hero-heading {
-    font-size: clamp(2.6rem,4.05vw,4.1rem);
-  }
-
-  .hero-description {
-    font-size: clamp(13px,1.1vw,16px);
-    line-height: 1.7;
-  }
-
-  .hero-visual {
-    max-height: 590px;
-  }
-}
-
-@media (min-width:1024px) and (max-height:760px) {
-
-  .hero-section { min-height:760px; }
-
-  .hero-container {
-    min-height:680px;
-    padding-top:20px;
-    padding-bottom:90px;
-  }
-
-  .hero-heading {
-    font-size:clamp(2.3rem,3.5vw,3.4rem);
-  }
-
-  .hero-description {
-    margin-top:12px;
-    font-size:13px;
-  }
-
-  .hero-visual {
-    max-height:470px;
-  }
-}
-
-/* =========================================================
-   TABLETS
-   ========================================================= */
-
-@media (max-width:1023px) {
-
-  .hero-curve-line {
-    stroke-dashoffset:0;
-  }
-
-  .hero-section {
-    min-height:auto;
-    padding-top:100px;
-  }
-
-  .hero-container {
-    min-height:auto;
-    grid-template-columns:1fr;
-    gap:35px;
-    padding-top:25px;
-    padding-bottom:110px;
-  }
-
-  .hero-copy {
-    max-width:720px;
-  }
-
-  .hero-heading {
-    font-size:clamp(2.8rem,7vw,4.5rem);
-    line-height:1;
-  }
-
-  .hero-description {
-    max-width:620px;
-  }
-
-  .hero-visual {
-    width:min(100%,600px);
-    aspect-ratio:1/.82;
-  }
-
-  .hero-badge-top,
-  .hero-badge-bottom {
-    right:0;
-  }
-}
-
-@media (min-width:641px) and (max-width:1023px) {
-
-  .hero-visual-glow {
-    opacity:.55;
-  }
-
-  .hero-floating-badge {
-    box-shadow:0 8px 20px rgba(0,0,0,.2);
-  }
-
-  .hero-diploma-shadow {
-    filter:blur(9px);
-  }
-
-  .hero-orbit {
-    opacity:.35;
-  }
-
-  .hero-badge-top,
-  .hero-badge-bottom {
-    right:0;
-  }
-}
-
-/* =========================================================
-   MÓVILES
-   ========================================================= */
-
-@media (max-width:640px) {
-
-  .hero-section {
-    min-height:auto;
-    padding-top:85px;
-  }
-
-  .hero-container {
-    gap:25px;
-    padding:32px 20px 105px;
-  }
-
-  .hero-eyebrow {
-    padding:9px 13px;
-    gap:8px;
-  }
-
-  .hero-heading {
-    font-size:clamp(2.35rem,10vw,3.5rem);
-    line-height:1.02;
-    letter-spacing:-.06em;
-  }
-
-  .hero-description {
-    margin-top:17px;
-    font-size:14px;
-    line-height:1.7;
-  }
-
-  .hero-copy > div:nth-of-type(2) {
-    gap:10px 15px;
-    font-size:11px;
-  }
-
-  .hero-buttons-container {
-    margin-top:23px;
-  }
-
-  .hero-buttons-container > div {
-    width:100%;
-  }
-
-  .hero-buttons-container a {
-    justify-content:center;
-  }
-
-  .hero-visual {
-    width:100%;
-    max-width:500px;
-    aspect-ratio:1/.88;
-  }
-
-  .hero-diploma {
-    width:94%;
-    margin:auto;
-    padding:7px;
-    box-shadow:0 15px 30px rgba(0,0,0,.25);
-  }
-
-  .hero-diploma-frame {
-    padding:8px 12px;
-  }
-
-  .hero-university-emblem {
-    width:30px;
-    height:30px;
-  }
-
-  .hero-university-name { font-size:9px; }
-  .hero-university-subtitle { font-size:5px; }
-
-  .hero-document-title h2 { font-size:21px; }
-
-  .hero-document-body { margin-top:6px; }
-  .hero-document-body p { font-size:6px; }
-  .hero-document-body h3 { font-size:11px; }
-  .hero-document-body strong { font-size:7px; }
-
-  .hero-signatures {
-    bottom:8%;
-    gap:20%;
-  }
-
-  .hero-signature-drawing {
-    height:25px;
-    filter:none;
+  .hero-section { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: center; overflow: clip; min-height: max(720px, 100svh); padding-top: 76px; background: #f3f8ff; color: #0e1e3d; }
+
+  /* ===== Fondo ===== */
+  .hero-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; background: linear-gradient(115deg, #fff, #f3f8ff 48%, #dde6ff); }
+  .hero-grid { position: absolute; inset: 0; opacity: .3; background-image: linear-gradient(rgb(11 110 218 / .1) 1px, transparent 1px), linear-gradient(90deg, rgb(11 110 218 / .1) 1px, transparent 1px); background-size: 58px 58px; mask-image: linear-gradient(#000, transparent 95%); }
+  .hero-blob { position: absolute; width: 620px; height: 620px; border-radius: 50%; }
+  .blob-one { top: -220px; left: -220px; background: radial-gradient(circle, rgb(79 157 214 / .22), transparent 68%); }
+  .blob-two { top: 8%; right: -180px; background: radial-gradient(circle, rgb(79 70 229 / .22), transparent 68%); }
+
+  /* ===== Texto ===== */
+  .hero-container { position: relative; display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: center; gap: 24px; width: min(1440px, 100%); margin-inline: auto; padding: 30px 48px 100px; }
+  .hero-copy { max-width: 650px; }
+  .hero-eyebrow { display: inline-block; padding: 10px 16px; border: 1px solid #c7d2fe; border-radius: 999px; background: #fff; color: #3730a3; font-size: 11px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+  .hero-heading { margin-top: 18px; font-size: clamp(2.5rem, 4.1vw, 4.2rem); font-weight: 800; line-height: 1.02; letter-spacing: -.05em; }
+  .hero-heading span { display: block; }
+  .hero-title-gradient { background: linear-gradient(100deg, #0b6eda, #4f46e5); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-description { max-width: 590px; margin-top: 18px; color: #4b5563; font-size: 15px; line-height: 1.75; }
+  .hero-chips { display: flex; flex-wrap: wrap; gap: 10px 20px; margin-top: 18px; color: #4b5563; font-size: 14px; font-weight: 500; }
+  .hero-chips span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-chips :global(svg) { width: 16px; height: 16px; color: #0b6eda; }
+
+  .hero-buttons-container { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .hero-btn-left { display: flex; }
+  .hero-btn-left :global(:is(a, button)) { position: relative; display: inline-flex; width: 100%; min-height: 50px; align-items: center; justify-content: center; gap: 8px; overflow: hidden; border-color: transparent; background: linear-gradient(110deg, #0b6eda, #4f46e5); color: #fff; box-shadow: 0 12px 30px rgb(79 70 229 / .35); transition: translate .3s ease; }
+  .hero-btn-left :global(:is(a, button))::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / .35) 50%, transparent 65%); transform: translateX(-100%); pointer-events: none; }
+  .hero-secondary { display: inline-flex; min-height: 50px; align-items: center; justify-content: center; gap: 8px; padding: 0 22px; border: 2px solid #0b6eda; border-radius: 12px; background: #fff; color: #0957ae; font-size: 14px; font-weight: 800; white-space: nowrap; transition: translate .3s ease; }
+  .hero-secondary :global(svg) { width: 16px; height: 16px; }
+
+  .hero-identity { display: flex; align-items: center; gap: 12px; margin-top: 30px; color: #4b5563; font-size: 12px; font-weight: 500; }
+  .hero-avatars { display: flex; }
+  .hero-avatars span { display: grid; width: 36px; height: 36px; place-items: center; margin-right: -8px; border: 2px solid #fff; border-radius: 50%; background: #0b6eda; color: #fff; }
+  .hero-avatars span:nth-child(2) { background: #4f46e5; }
+  .hero-avatars span:nth-child(3) { background: #3730a3; }
+  .hero-avatars :global(svg) { width: 16px; height: 16px; }
+
+  /* ===== Diploma ===== */
+  .hero-visual { position: relative; display: flex; width: min(100%, 580px); aspect-ratio: 1.1; align-items: center; justify-self: center; }
+  .hero-halo { position: absolute; inset: 0; pointer-events: none; }
+  .hero-halo i { position: absolute; top: 50%; left: 50%; width: 110%; aspect-ratio: 1; border: 1px solid rgb(79 70 229 / .35); border-radius: 50%; opacity: 0; translate: -50% -50%; }
+  .hero-diploma-scene { position: relative; width: 100%; }
+  .hero-cap { position: absolute; z-index: 5; top: -17%; left: 0; right: 0; width: 26%; margin-inline: auto; }
+  .hero-cap svg { display: block; width: 100%; overflow: visible; }
+  .hero-tassel { transform-origin: 170px 54px; }
+
+  .hero-diploma { container-type: inline-size; width: 100%; aspect-ratio: 1.38; padding: 1.8cqw; border-radius: 12px; background: linear-gradient(145deg, #0e1e3d, #3730a3 55%, #0e1e3d); box-shadow: 0 35px 60px -15px rgb(14 30 61 / .5), 0 0 0 1px rgb(14 30 61 / .15); rotate: -1.5deg; }
+  .hero-frame { position: relative; display: flex; height: 100%; flex-direction: column; align-items: center; overflow: hidden; padding: 3.2cqw 4cqw 0; border: .6cqw solid #c9a24b; background: radial-gradient(ellipse at 50% 38%, #fff 45%, #fbf6e9); color: #0e1e3d; font-family: Georgia, serif; text-align: center; }
+  .doc-emblem { flex-shrink: 0; width: 8.4cqw; height: 8.4cqw; padding: .5cqw; border: 1px solid #c9a24b; border-radius: 50%; background: #fff; }
+  .doc-emblem img { width: 100%; height: 100%; object-fit: contain; }
+  .doc-university { margin-top: .8cqw; font-size: 3cqw; font-weight: 800; line-height: 1.2; letter-spacing: .14em; }
+  .doc-sub { color: #334155; font-family: var(--font-sans, sans-serif); font-size: 1.5cqw; font-weight: 700; line-height: 1.4; letter-spacing: .14em; }
+  .doc-title { display: flex; flex-direction: column; margin-top: .8cqw; color: #334155; font-size: 1.5cqw; font-weight: 700; line-height: 1.4; letter-spacing: .12em; }
+  .doc-title h2 { color: #0e1e3d; font-family: Georgia, serif; font-size: 7cqw; font-weight: 700; line-height: 1.08; letter-spacing: .1em; }
+  .hero-frame p { margin-top: .5cqw; color: #1f2937; font-size: 1.75cqw; line-height: 1.4; }
+  .hero-frame .doc-text { max-width: 66cqw; }
+  .hero-frame h3 { margin-top: .2cqw; padding-inline: 5cqw; border-bottom: .25cqw solid #c9a24b; color: #3730a3; font-family: Georgia, serif; font-size: 4.2cqw; font-style: italic; font-weight: 700; line-height: 1.25; }
+  .hero-frame > strong { margin-top: .8cqw; color: #0e1e3d; font-size: 1.9cqw; line-height: 1.3; }
+  .doc-place { margin-top: .4cqw; color: #334155; font-size: 1.4cqw; font-style: italic; line-height: 1.3; }
+  .doc-signatures { position: absolute; right: 7%; bottom: 3cqw; left: 7%; display: grid; grid-template-columns: 1fr 1fr; gap: 42%; line-height: 1.35; font-family: var(--font-sans, sans-serif); }
+  .doc-signatures div { display: flex; flex-direction: column; align-items: center; }
+  .doc-signatures svg { width: 100%; height: 4.6cqw; overflow: visible; color: #1e2a5a; border-bottom: 1px solid #0e1e3d; }
+  .doc-signatures b { margin-top: .4cqw; font-size: 1.55cqw; letter-spacing: .06em; }
+  .doc-signatures small { color: #334155; font-size: 1.3cqw; }
+  .doc-qr { position: absolute; top: 3.4cqw; left: 3.4cqw; display: grid; width: 9cqw; height: 9cqw; place-items: center; overflow: hidden; border: 1px solid #c9a24b; border-radius: 1cqw; background: #fff; color: #0e1e3d; }
+  .doc-qr :global(svg) { width: 7.5cqw; height: 7.5cqw; }
+  .doc-qr span { position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: #4f46e5; opacity: 0; }
+  .doc-seal { position: absolute; top: 14%; right: 4.5%; width: 14cqw; aspect-ratio: 4 / 5; filter: none; }
+  .doc-seal svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .doc-seal::after { content: ""; position: absolute; top: 3%; left: 4%; width: 92%; aspect-ratio: 1; border: 2px solid #c9a24b; border-radius: 50%; opacity: 0; }
+  .hero-frame::before { content: ""; position: absolute; inset: 1.2cqw; border: 1px solid #c9a24b; outline: 1px solid rgb(201 162 75 / .45); outline-offset: .5cqw; pointer-events: none; }
+  .doc-shine { position: absolute; inset: 0; background: linear-gradient(115deg, transparent 30%, rgb(79 70 229 / .13) 48%, transparent 65%); transform: translateX(-130%); pointer-events: none; }
+
+  /* ===== Etiquetas flotantes ===== */
+  .hero-badge { position: absolute; z-index: 10; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid #c7d2fe; border-radius: 16px; background: #fff; box-shadow: 0 14px 30px rgb(79 70 229 / .2); }
+  .hero-badge-top { top: 0; right: -2%; }
+  .hero-badge-bottom { bottom: -7%; left: -2%; background: linear-gradient(120deg, #0e1e3d, #3730a3); color: #fff; }
+  .hero-badge-icon { display: grid; width: 40px; height: 40px; flex-shrink: 0; place-items: center; border-radius: 12px; background: #eef2ff; color: #4f46e5; }
+  .hero-badge-icon :global(svg) { width: 22px; height: 22px; }
+  .hero-badge strong { display: block; font-size: 13px; }
+  .hero-badge small { display: block; font-size: 10.5px; opacity: .8; }
+
+  .hero-scroll-indicator { position: absolute; bottom: 52px; left: 50%; display: flex; flex-direction: column; align-items: center; gap: 6px; translate: -50% 0; color: #4f46e5; font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+  .hero-scroll-indicator i { width: 3px; height: 12px; border-radius: 4px; background: #4f46e5; }
+  .hero-curve { position: absolute; bottom: -1px; left: 0; width: 100%; height: clamp(40px, 7vw, 100px); fill: #f1f7ff; pointer-events: none; }
+
+  /* ===== Entrada (se repite al bajar y subir) ===== */
+  #inicio.hero-section .hero-copy > *,
+  #inicio.hero-section .hero-visual { animation: none !important; }
+  .hero-section.is-ready [data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity .35s ease, transform .45s ease-out; }
+  /* El título y los botones nunca se ocultan: solo se desplazan */
+  .hero-section.is-ready .hero-heading[data-reveal],
+  .hero-section.is-ready .hero-buttons-container[data-reveal] { opacity: 1; }
+  .hero-section.is-ready [data-reveal].is-visible,
+  .hero-section.is-ready .is-visible [data-reveal] { opacity: 1; transform: none; }
+
+  /* ===== Móvil, tablet y PC: solo flotación suave ===== */
+  .is-ready .hero-diploma-scene { animation: flota 6s ease-in-out infinite !important; }
+
+  @keyframes flota { 50% { translate: 0 -9px; } }
+  @keyframes borla { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+  @keyframes deriva { to { translate: 50px 40px; scale: 1.1; } }
+  @keyframes onda { 0% { scale: .55; opacity: 0; } 25% { opacity: .8; } 100% { scale: 1.05; opacity: 0; } }
+  @keyframes latido { 50% { scale: 1.08; } }
+  @keyframes aro { from { scale: 1; opacity: .7; } to { scale: 1.7; opacity: 0; } }
+  @keyframes brillo { 0%, 55% { transform: translateX(-100%); } 90%, 100% { transform: translateX(100%); } }
+  @keyframes escaneo { 0% { transform: translateY(0); opacity: 0; } 20%, 80% { opacity: 1; } 100% { transform: translateY(9cqw); opacity: 0; } }
+  @keyframes salida { to { translate: 0 -48px; opacity: .35; } }
+  @keyframes firma { 0% { stroke-dashoffset: 1; } 45%, 100% { stroke-dashoffset: 0; } }
+
+  /* ===== PC y laptop: todos los efectos ===== */
+  @media (min-width: 1024px) {
+    .hero-section.is-ready [data-reveal] { transform: translateY(24px); transition: opacity .7s ease, transform .8s cubic-bezier(.16, 1, .3, 1); }
+    .hero-section.is-ready .hero-visual[data-reveal] { transform: translateX(60px) scale(.94); }
+    .hero-section.is-ready [data-reveal].is-visible,
+    .hero-section.is-ready .is-visible [data-reveal] { transform: none; }
+    .hero-copy > :nth-child(2) { transition-delay: .08s !important; }
+    .hero-copy > :nth-child(3) { transition-delay: .16s !important; }
+    .hero-copy > :nth-child(4) { transition-delay: .24s !important; }
+    .hero-copy > :nth-child(5) { transition-delay: .32s !important; }
+    .hero-copy > :nth-child(6) { transition-delay: .4s !important; }
+
+    .is-ready .hero-cap { animation: flota 4s ease-in-out infinite; }
+    .is-ready .hero-tassel { animation: borla 3s ease-in-out infinite; }
+    .is-ready .hero-badge { animation: flota 5s ease-in-out infinite; }
+    .is-ready .hero-badge-bottom { animation-delay: -2.5s; }
+    .is-ready .blob-one, .is-ready .blob-two { animation: deriva 14s ease-in-out infinite alternate; }
+    .is-ready .blob-two { animation-delay: -7s; }
+    .is-ready .hero-halo i { animation: onda 6s ease-out infinite; }
+    .is-ready .hero-halo i:nth-child(2) { animation-delay: 2s; }
+    .is-ready .hero-halo i:nth-child(3) { animation-delay: 4s; }
+    .is-ready .doc-seal svg { animation: latido 3s ease-in-out infinite; }
+    .is-ready .doc-seal::after { animation: aro 2.4s ease-out infinite; }
+    .is-ready .doc-shine { animation: brillo 7s ease-in-out infinite; }
+    .is-ready .doc-qr span { animation: escaneo 2.5s ease-in-out infinite; }
+    .is-ready .doc-signatures path { stroke-dasharray: 1; animation: firma 5s ease-in-out infinite; }
+    .is-ready .hero-btn-left :global(:is(a, button))::after { animation: brillo 4.5s ease-in-out infinite; }
+    .is-ready .hero-badge-icon { animation: latido 2.8s ease-in-out infinite; }
+    .is-ready .hero-scroll-indicator i { animation: flota 1.6s ease-in-out infinite; }
+  }
+
+  /* ===== Animación al hacer scroll (solo PC, navegadores compatibles) ===== */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+      :global(:root:not([data-motion="off"]):not([data-motion="lite"])) #inicio.hero-section:not(.hero-performance-low) .hero-copy,
+      :global(:root:not([data-motion="off"]):not([data-motion="lite"])) #inicio.hero-section:not(.hero-performance-low) .hero-visual {
+        animation-name: salida !important;
+        animation-duration: auto !important;
+        animation-timing-function: linear !important;
+        animation-fill-mode: both !important;
+        animation-timeline: view() !important;
+        animation-range: exit 0% exit 100% !important;
+      }
+    }
+  }
+
+  .hero-paused *, .hero-paused *::before, .hero-paused *::after { animation-play-state: paused !important; }
+
+  @media (hover: hover) and (pointer: fine) {
+    .hero-btn-left :global(:is(a, button):hover), .hero-secondary:hover { translate: 0 -4px; }
+  }
+
+  /* ===== Acabado del texto y los botones ===== */
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 9px; box-shadow: 0 6px 18px rgb(79 70 229 / .12); }
+  .hero-eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #4f46e5; box-shadow: 0 0 0 4px rgb(79 70 229 / .16); }
+  .hero-title-gradient { position: relative; padding-bottom: .22em; }
+  .hero-title-gradient::after { content: ""; position: absolute; bottom: 0; left: 0; width: 120px; height: 5px; border-radius: 9px; background: linear-gradient(90deg, #0b6eda, #4f46e5); }
+  .hero-chips { gap: 10px; }
+  .hero-chips span { padding: 8px 14px; border: 1px solid #c7d2fe; border-radius: 999px; background: #fff; color: #0e1e3d; font-size: 13px; box-shadow: 0 6px 16px rgb(79 70 229 / .09); }
+  .hero-buttons-container { align-items: center; }
+  .hero-btn-left :global(:is(a, button)) { min-height: 54px !important; padding: 0 22px !important; border-radius: 14px !important; font-size: 15px !important; white-space: nowrap; }
+  .hero-secondary { min-height: 54px; border-width: 1.5px; border-radius: 14px; }
+  .hero-identity { max-width: 540px; padding-top: 18px; border-top: 1px solid #c7d2fe; }
+  .hero-identity p { line-height: 1.5; }
+
+  /* ===== Pantallas ===== */
+  @media (min-width: 1700px) {
+    .hero-container { width: min(1600px, 100%); }
+    .hero-heading { font-size: 4.8rem; }
+    .hero-description { font-size: 18px; }
+  }
+  /* Laptops de poca altura: todo el Hero entra de un vistazo */
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .hero-section { min-height: max(560px, 100svh); }
+    .hero-container { padding-block: 12px 56px; }
+    .hero-eyebrow { padding-block: 7px; font-size: 10px; }
+    .hero-heading { margin-top: 12px; font-size: clamp(2rem, min(3.5vw, 6.2svh), 3.4rem); }
+    .hero-description { margin-top: 10px; font-size: 14px; line-height: 1.6; }
+    .hero-chips { margin-top: 12px; }
+    .hero-chips span { padding-block: 5px; font-size: 12px; }
+    .hero-buttons-container { margin-top: 16px; }
+    .hero-btn-left :global(:is(a, button)), .hero-secondary { min-height: 46px !important; font-size: 14px !important; }
+    .hero-identity { margin-top: 16px; padding-top: 12px; }
+    .hero-avatars span { width: 30px; height: 30px; }
+    .hero-visual { width: min(100%, 580px, 80svh); }
+    .hero-badge-bottom { bottom: 0; }
+    .hero-scroll-indicator { display: none; }
+    .hero-curve { height: 44px; }
+  }
+  @media (max-width: 1023px) {
+    .hero-section { min-height: auto; padding-top: 96px; }
+    #inicio.hero-section .hero-container { animation: none !important; }
+    .hero-container { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 20px 24px 90px; }
+    .hero-copy { margin-inline: auto; text-align: center; }
+    .hero-description { margin-inline: auto; }
+    .hero-title-gradient::after { left: calc(50% - 60px); }
+    .hero-identity { max-width: none; }
+    .hero-chips, .hero-buttons-container, .hero-identity { justify-content: center; }
+    .hero-visual { aspect-ratio: auto; flex-direction: column; padding-top: 30px; }
+    .hero-scroll-indicator { display: none; }
+    .hero-halo { display: none; }
+  }
+  @media (min-width: 641px) and (max-width: 1023px) {
+    /* Da contraste a la curva inferior, que se confundía con el fondo */
+    .hero-bg::after { content: ""; position: absolute; right: 0; bottom: 0; left: 0; height: 180px; background: linear-gradient(transparent, #dde6ff 60%); }
+  }
+  @media (max-width: 640px) {
+    .hero-container { padding-inline: 18px; gap: 36px; }
+    .hero-heading { font-size: clamp(2.2rem, 10vw, 3.4rem); }
+    .hero-chips span { font-size: 12px; padding: 6px 11px; }
+    .hero-title-gradient::after { left: calc(50% - 45px); width: 90px; }
+    .hero-identity { border-top: 0; padding-top: 0; }
+    .hero-btn-left, .hero-secondary { width: 100%; }
+    .doc-sub, .doc-text, .doc-place, .doc-signatures small { display: none; }
+    .doc-university { font-size: 4cqw; }
+    .doc-title { font-size: 2.3cqw; }
+    .doc-title h2 { font-size: 8.5cqw; }
+    .hero-frame p { font-size: 2.7cqw; }
+    .hero-frame h3 { font-size: 5cqw; }
+    .hero-frame > strong { font-size: 2.7cqw; }
+    .doc-signatures b { font-size: 2.4cqw; }
+    .hero-badge { position: static; width: 100%; margin-top: 16px; }
+    .hero-badge-top { margin-top: 28px; }
+    .hero-cap { top: -19%; width: 24%; }
+  }
+
+  /* ===== Equipos modestos y sin movimiento ===== */
+  .hero-performance-low .hero-halo { display: none; }
+  .hero-performance-low *, .hero-performance-low *::before, .hero-performance-low *::after { animation: none !important; }
+
+  /* lite: igual que en móvil. :global(*) alcanza también al botón, que viene de Button.astro */
+  :global(:root[data-motion="lite"] .hero-section *:not(.hero-diploma-scene)),
+  :global(:root[data-motion="lite"] .hero-section *::after) { animation: none !important; }
+  :global(:root[data-motion="lite"] .hero-section .hero-halo) { display: none; }
+  :global(:root[data-motion="lite"] #inicio.hero-section [data-reveal]) { transition-duration: .45s !important; transition-delay: 0s !important; }
+
+  :global(:root[data-motion="off"] #inicio.hero-section [data-reveal]) { opacity: 1 !important; transform: none !important; }
+  :global(:root[data-motion="off"] #inicio.hero-section *),
+  :global(:root[data-motion="off"] #inicio.hero-section *::after) { animation: none !important; transition: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(#inicio.hero-section *), :global(#inicio.hero-section *::before), :global(#inicio.hero-section *::after) { animation: none !important; transition: none !important; }
+    :global(#inicio.hero-section [data-reveal]) { opacity: 1 !important; transform: none !important; }
   }
-
-  .hero-signature strong { font-size:5px; }
-  .hero-signature small { font-size:4px; }
-
-  .hero-gold-seal {
-    width:54px;
-    height:54px;
-  }
-
-  .hero-seal-ribbon {
-    height:45px;
-    width:16px;
-  }
-
-  .hero-diploma-qr {
-    width:34px;
-    height:34px;
-  }
-
-  .hero-diploma-qr svg {
-    width:27px;
-    height:27px;
-  }
-
-  .hero-cap {
-    scale:.72;
-    top:-10%;
-  }
-
-  .hero-floating-badge {
-    gap:7px;
-    padding:8px 10px;
-    border-radius:12px;
-    box-shadow:0 7px 18px rgba(0,0,0,.22);
-    background:#0b2850;
-  }
-
-  .hero-floating-badge p:first-child { font-size:10px; }
-  .hero-floating-badge p:last-child { font-size:8px; }
-
-  .hero-badge-icon {
-    width:30px;
-    height:30px;
-    border-radius:9px;
-  }
-
-  .hero-badge-icon svg {
-    width:18px;
-    height:18px;
-  }
-
-  .hero-badge-top {
-    top:1%;
-    right:0;
-  }
-
-  .hero-badge-bottom {
-    right:0;
-    bottom:1%;
-  }
-
-  .hero-visual-glow {
-    opacity:.35;
-    background:radial-gradient(circle,rgba(59,130,246,.22),transparent 70%);
-  }
-
-  .hero-grid {
-    opacity:.09;
-    background-size:75px 75px;
-  }
-
-  .hero-building {
-    opacity:.07;
-  }
-
-  .hero-orbit {
-    opacity:.25;
-  }
-
-  .hero-diploma-shadow {
-    filter:none !important;
-  }
-
-  .hero-diploma-shadow {
-    opacity:.45;
-  }
-
-  .hero-watermark svg {
-    width:150px;
-    height:150px;
-  }
-
-  .hero-paper-shine,
-  .hero-qr-scan {
-    display:none !important;
-  }
-
-  .hero-eyebrow .animate-ping {
-    animation:none !important;
-  }
-
-  .hero-scroll-indicator,
-  .hero-scroll-mouse i,
-  .hero-curve-line,
-  .hero-title-gradient {
-    animation:none !important;
-  }
-
-  .hero-curve-line {
-    stroke-dashoffset:0;
-  }
-
-  .hero-title-gradient {
-    background-size:100% auto;
-  }
-
-  .hero-btn-left:hover,
-  .hero-btn-right:hover {
-    transform:none;
-  }
-
-  .hero-btn-left a:hover,
-  .hero-btn-right a:hover,
-  .hero-btn-left button:hover,
-  .hero-btn-right button:hover {
-    transform:none;
-    box-shadow:none;
-  }
-
-  .hero-scroll-indicator {
-    bottom:43px;
-  }
-}
-
-/* Composición específica del diploma en móviles */
-
-@media (max-width:640px) {
-
-  .hero-visual {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:14px 10px;
-    aspect-ratio:auto;
-    max-height:none;
-  }
-
-  .hero-diploma-scene {
-    grid-column:1 / -1;
-    padding-top:50px;
-  }
-
-  .hero-cap {
-    top:0;
-    scale:.7;
-    transform-origin:center top;
-  }
-
-  .hero-diploma {
-    width:96%;
-    aspect-ratio:1.34 / 1;
-    transform:rotate(-3deg);
-    container-type:inline-size;
-    -webkit-text-size-adjust:100%;
-    text-size-adjust:100%;
-  }
-
-  .hero-diploma-frame {
-    padding:8cqw 4cqw 0;
-  }
-
-  .hero-university-emblem,
-  .hero-university-subtitle,
-  .hero-document-divider,
-  .hero-document-title > span:last-child,
-  .hero-document-body p,
-  .hero-document-location,
-  .hero-signature small {
-    display:none;
-  }
-
-  .hero-university-name {
-    margin:0;
-    font-size:3.8cqw;
-  }
-
-  .hero-document-title {
-    margin-top:3cqw;
-  }
-
-  .hero-document-title > span:first-child {
-    font-size:2.6cqw;
-  }
-
-  .hero-document-title h2 {
-    font-size:10cqw;
-  }
-
-  .hero-document-body {
-    margin-top:2cqw;
-  }
-
-  .hero-document-body h3 {
-    margin:0;
-    font-size:4.6cqw;
-  }
-
-  .hero-name-underline {
-    margin:1cqw auto 1.5cqw;
-  }
-
-  .hero-document-body strong {
-    margin:0;
-    font-size:2.8cqw;
-  }
-
-  .hero-signatures {
-    right:6%;
-    bottom:7%;
-    left:6%;
-    gap:30%;
-  }
-
-  .hero-signature-drawing {
-    height:8cqw;
-  }
-
-  .hero-signature strong {
-    font-size:2.3cqw;
-    letter-spacing:.06em;
-  }
-
-  .hero-gold-seal {
-    bottom:11%;
-    width:17cqw;
-    height:17cqw;
-  }
-
-  .hero-seal-center svg {
-    width:6cqw;
-    height:6cqw;
-  }
-
-  .hero-seal-ribbon {
-    width:4.5cqw;
-    height:10cqw;
-  }
-
-  .ribbon-left { left:3cqw; }
-  .ribbon-right { right:3cqw; }
-
-  .hero-diploma-qr {
-    top:5%;
-    right:5%;
-    bottom:auto;
-    width:12cqw;
-    height:12cqw;
-  }
-
-  .hero-diploma-qr svg {
-    width:9cqw;
-    height:9cqw;
-  }
-
-  .hero-floating-badge {
-    position:static;
-    min-width:0;
-    white-space:normal;
-  }
-
-  .hero-scroll-indicator {
-    display:none;
-  }
-}
-
-/* Móviles pequeños */
-
-@media (max-width:380px) {
-
-  .hero-container {
-    padding-right:15px;
-    padding-left:15px;
-    padding-bottom:95px;
-  }
-
-  .hero-heading { font-size:2.25rem; }
-  .hero-description { font-size:13px; }
-
-  .hero-visual {
-    aspect-ratio:auto;
-  }
-
-  .hero-floating-badge {
-    scale:1;
-    padding:7px;
-  }
-
-  .hero-badge-icon {
-    display:none;
-  }
-
-  .hero-cap { scale:.65; }
-  .hero-diploma { padding:5px; }
-  .hero-document-body h3 { font-size:9px; }
-}
-
-/* =========================================================
-   RESPONSIVE DEL DOCUMENTO
-   ========================================================= */
-
-@media (min-width:641px) {
-
-  .hero-diploma {
-    container-type:inline-size;
-  }
-
-  .hero-diploma-frame {
-    padding:5cqw 4cqw 0;
-  }
-
-  .hero-university-emblem {
-    width:5.6cqw;
-    height:5.6cqw;
-  }
-
-  .hero-university-emblem svg {
-    width:3.2cqw;
-    height:3.2cqw;
-  }
-
-  .hero-university-name {
-    margin-top:.6cqw;
-    font-size:2.2cqw;
-  }
-
-  .hero-university-subtitle {
-    margin-top:.2cqw;
-    font-size:1.1cqw;
-  }
-
-  .hero-document-divider {
-    margin-top:.7cqw;
-  }
-
-  .hero-document-title {
-    margin-top:.8cqw;
-  }
-
-  .hero-document-title > span:first-child {
-    font-size:1.25cqw;
-  }
-
-  .hero-document-title h2 {
-    font-size:5.2cqw;
-  }
-
-  .hero-document-title > span:last-child {
-    font-size:1.1cqw;
-  }
-
-  .hero-document-body {
-    margin-top:1.2cqw;
-  }
-
-  .hero-document-body p {
-    max-width:58cqw;
-    font-size:1.4cqw;
-    line-height:1.5;
-  }
-
-  .hero-document-body h3 {
-    margin-top:.6cqw;
-    font-size:2.9cqw;
-  }
-
-  .hero-name-underline {
-    margin:.4cqw auto .8cqw;
-  }
-
-  .hero-document-body strong {
-    margin-top:.8cqw;
-    font-size:1.55cqw;
-  }
-
-  .hero-document-location {
-    margin-top:.4cqw;
-    font-size:1.1cqw;
-  }
-
-  .hero-signatures {
-    right:8%;
-    bottom:6%;
-    left:8%;
-    gap:30%;
-  }
-
-  .hero-signature-drawing {
-    height:5.5cqw;
-  }
-
-  .hero-signature strong { font-size:1.2cqw; }
-  .hero-signature small { font-size:1cqw; }
-
-  .hero-gold-seal {
-    bottom:8%;
-    width:11cqw;
-    height:11cqw;
-  }
-
-  .hero-seal-center svg {
-    width:4cqw;
-    height:4cqw;
-  }
-
-  .hero-seal-ribbon {
-    width:3cqw;
-    height:6cqw;
-  }
-
-  .ribbon-left { left:2cqw; }
-  .ribbon-right { right:2cqw; }
-
-  .hero-diploma-qr {
-    top:7%;
-    bottom:auto;
-    left:5%;
-    right:auto;
-  }
-
-  .hero-cap {
-    top:-76px;
-  }
-}
-
-/* =========================================================
-   ANIMACIONES PRINCIPALES PARA TABLETS Y MÓVILES
-   ========================================================= */
-
-@media (max-width:1023px) and (prefers-reduced-motion:no-preference), (pointer:coarse) and (prefers-reduced-motion:no-preference) {
-
-  .hero-diploma-scene {
-    animation:m-float 6s 2s ease-in-out infinite;
-  }
-
-  .hero-cap {
-    animation:m-cap 5s ease-in-out infinite;
-  }
-
-  .hero-badge-top {
-    animation:m-float 5s 2.8s ease-in-out infinite;
-  }
-
-  .hero-badge-bottom {
-    animation:m-float 5s 3.2s ease-in-out infinite;
-  }
-
-  .hero-cap-tassel {
-    animation:m-tassel 3s ease-in-out infinite;
-  }
-
-  .hero-paper-shine {
-    display:block;
-    animation:m-shine 7s ease-in-out infinite;
-  }
-
-  @keyframes m-float {
-    0%,100% { translate:0 0; }
-    50% { translate:0 -6px; }
-  }
-
-  @keyframes m-cap {
-    0%,100% { transform:translate(-50%,0) rotate(-2deg); }
-    50% { transform:translate(-50%,-5px) rotate(2deg); }
-  }
-
-  @keyframes m-tassel {
-    0%,100% { transform:rotate(-7deg); }
-    50% { transform:rotate(5deg); }
-  }
-
-  @keyframes m-shine {
-    0%,60% { transform:translateX(-130%); }
-    90%,100% { transform:translateX(130%); }
-  }
-}
-
-/* Primera entrada del texto: solo CSS, sin esperar al JavaScript.
-   El título y la descripción no se ocultan, para que carguen antes. */
-@media (prefers-reduced-motion:no-preference) {
-  .hero-copy [data-hero-in]:not(h1):not(.hero-description) {
-    animation:hero-aparece .9s var(--hero-ease) both;
-  }
-  .hero-heading > span,
-  .hero-description {
-    animation:hero-desliza 1s var(--hero-ease) backwards;
-  }
-  .hero-heading > span:nth-child(2) { animation-delay:.08s; }
-  .hero-heading > span:nth-child(3) { animation-delay:.16s; }
-  .hero-description { animation-delay:.24s; }
-  .hero-copy [data-hero-in]:nth-child(4) { animation-delay:.32s; }
-  .hero-copy [data-hero-in]:nth-child(5) { animation-delay:.4s; }
-  .hero-copy [data-hero-in]:nth-child(6) { animation-delay:.48s; }
-
-  @keyframes hero-aparece { from { opacity:0;translate:0 20px; } }
-  @keyframes hero-desliza { from { translate:0 24px; } }
-}
-
-/* Oculta el diploma hasta que arranca su entrada (si el JS falla, aparece a los 3s) */
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference) {
-  .hero-section:not(.hero-ready) .hero-visual {
-    opacity:0;
-    animation:hero-failsafe .3s 3s forwards;
-  }
-  @keyframes hero-failsafe { to { opacity:1; } }
-}
-
-/* =========================================================
-   OPTIMIZACIÓN DE GAMA MEDIA
-   ========================================================= */
-
-@media (max-width:1023px), (pointer:coarse) {
-
-  .hero-section.hero-performance-medium .hero-orbit {
-    display:none !important;
-  }
-
-  .hero-section.hero-performance-medium .hero-visual-glow {
-    filter:none !important;
-    opacity:.28;
-  }
-
-  .hero-section.hero-performance-medium .hero-floating-badge {
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-    box-shadow:0 7px 18px rgba(0,0,0,.22);
-  }
-
-  .hero-section.hero-performance-medium .hero-diploma-shadow,
-  .hero-section.hero-performance-medium .hero-cap-svg,
-  .hero-section.hero-performance-medium .hero-signature-drawing {
-    filter:none !important;
-  }
-
-  .hero-section.hero-performance-medium .hero-diploma-shadow {
-    opacity:.4;
-  }
-
-  .hero-section.hero-performance-medium .hero-paper-shine,
-  .hero-section.hero-performance-medium .hero-qr-scan {
-    display:none !important;
-    animation:none !important;
-  }
-
-  .hero-section.hero-performance-medium .hero-scroll-indicator,
-  .hero-section.hero-performance-medium .hero-scroll-mouse i {
-    animation:none !important;
-  }
-
-}
-
-/* =========================================================
-   OPTIMIZACIÓN DE GAMA BAJA
-   ========================================================= */
-
-@media (max-width:1023px), (pointer:coarse) {
-
-  .hero-section.hero-performance-low *,
-  .hero-section.hero-performance-low *::before,
-  .hero-section.hero-performance-low *::after {
-    animation:none !important;
-    transition:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-orbit {
-    display:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-visual-glow {
-    filter:none !important;
-    opacity:.25;
-  }
-
-  .hero-section.hero-performance-low .hero-floating-badge {
-    backdrop-filter:none !important;
-    -webkit-backdrop-filter:none !important;
-    box-shadow:0 4px 10px rgba(0,0,0,.18);
-  }
-
-  .hero-section.hero-performance-low .hero-diploma-shadow,
-  .hero-section.hero-performance-low .hero-cap-svg,
-  .hero-section.hero-performance-low .hero-signature-drawing {
-    filter:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-paper-shine,
-  .hero-section.hero-performance-low .hero-qr-scan {
-    display:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-title-gradient {
-    animation:none !important;
-    background-size:100% auto;
-    filter:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-curve-line {
-    animation:none !important;
-    stroke-dashoffset:0 !important;
-    filter:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-scroll-indicator,
-  .hero-section.hero-performance-low .hero-scroll-mouse i {
-    animation:none !important;
-  }
-
-  .hero-section.hero-performance-low .hero-diploma,
-  .hero-section.hero-performance-low .hero-diploma-paper,
-  .hero-section.hero-performance-low .hero-diploma-frame,
-  .hero-section.hero-performance-low .hero-gold-seal,
-  .hero-section.hero-performance-low .hero-cap {
-    filter:none !important;
-    animation:none !important;
-  }
-}
-
-
-
-/* Gama baja: un solo movimiento suave para que no se vea estático */
-@media (max-width:1023px) and (prefers-reduced-motion:no-preference), (pointer:coarse) and (prefers-reduced-motion:no-preference) {
-  .hero-section.hero-performance-low .hero-diploma-scene {
-    animation:m-float 7s ease-in-out infinite !important;
-  }
-}
-
-.hero-section.hero-paused *,
-.hero-section.hero-paused *::before,
-.hero-section.hero-paused *::after {
-  animation-play-state:paused !important;
-}
-
-
-
-@media (prefers-reduced-motion:reduce) {
-
-  .hero-section *,
-  .hero-section *::before,
-  .hero-section *::after {
-    animation:none !important;
-    transition:none !important;
-    scroll-behavior:auto !important;
-  }
-
-  .hero-section .hero-curve-line {
-    stroke-dashoffset:0 !important;
-  }
-}
-
-@media (pointer:coarse) {
-  .hero-curve-line { stroke-dashoffset:0; }
-}
 </style>
 
 <script>
-  type Paso = [selector: string, desde: Keyframe, espera: number, duracion?: number];
+  type ExtendedNavigator = Navigator & {
+    deviceMemory?: number;
+    connection?: { saveData?: boolean };
+  };
 
-  let limpiarHero = () => {};
+  let cleanupHero = () => {};
 
-  const iniciarHero = () => {
+  const initHero = () => {
     const hero = document.querySelector<HTMLElement>('.hero-section');
+    if (!hero || hero.dataset.heroInitialized === 'true') return;
+    hero.dataset.heroInitialized = 'true';
 
-    if (!hero || hero.dataset.heroInit) return;
+    const nav = navigator as ExtendedNavigator;
+    const low =
+      nav.connection?.saveData === true ||
+      (nav.deviceMemory ?? 8) <= 2 ||
+      (navigator.hardwareConcurrency || 8) <= 2;
+    hero.classList.toggle('hero-performance-low', low);
 
-    limpiarHero();
-    hero.dataset.heroInit = 'true';
+    const still =
+      document.documentElement.dataset.motion === 'off' ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (still || !('IntersectionObserver' in window)) return;
 
-    const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    if (sinMovimiento || !('IntersectionObserver' in window) || !hero.animate) {
-      hero.classList.add('hero-ready');
-      return;
-    }
-
-    const escritorio =
-      window.matchMedia('(min-width: 1024px)').matches &&
-      !window.matchMedia('(pointer: coarse)').matches;
-
-    /* ---------- Rendimiento (solo celular y tablet) ---------- */
-
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-    const memoria = nav.deviceMemory;
-    const nucleos = nav.hardwareConcurrency;
-
-    const gamaBaja =
-      !escritorio &&
-      (nav.connection?.saveData === true ||
-        (memoria !== undefined && memoria <= 2) ||
-        nucleos <= 2 ||
-        (memoria !== undefined && memoria <= 4 && nucleos <= 4));
-
-    const gamaMedia =
-      !escritorio && !gamaBaja && ((memoria !== undefined && memoria <= 4) || nucleos <= 4);
-
-    if (gamaBaja) hero.classList.add('hero-performance-low');
-    if (gamaMedia) hero.classList.add('hero-performance-medium');
-
-    /* ---------- Coreografía de entrada ----------
-       [elemento, estado inicial, espera (ms), duración (ms)] */
-
-    const texto: Paso[] = [
-      ['.hero-copy > div:nth-child(1)', { translate: '0 -18px' }, 100],
-      ['#hero-titulo > span:nth-child(1)', { translate: '-32px 0' }, 220],
-      ['#hero-titulo > span:nth-child(2)', { translate: '32px 0' }, 360],
-      ['#hero-titulo > span:nth-child(3)', { translate: '0 28px' }, 500, 1200],
-      ['.hero-description', { translate: '0 35px' }, 720],
-      ['.hero-description + div', { translate: '0 30px' }, 840],
-      ['.hero-btn-left', { translate: '0 24px' }, 960],
-      ['.hero-btn-right', { translate: '0 24px' }, 1080],
-      ['.hero-buttons-container + div', { translate: '0 25px' }, 1220],
-    ];
-
-    const diploma: Paso[] = [
-      ['.hero-visual-glow', { scale: '.6' }, 0, 1800],
-      ['.hero-halo', { scale: '.7' }, 500, 1600],
-      [
-        '.hero-diploma-scene',
-        { translate: '0 50px', scale: '.85', rotate: escritorio ? 'y -25deg' : '-3deg' },
-        250,
-        1500,
-      ],
-      ['.hero-cap', { translate: '0 -60px' }, 1100, 900],
-      ['.hero-gold-seal', { scale: '1.6', rotate: '-30deg' }, 1550, 700],
-      ['.hero-badge-top', { translate: '40px 0' }, 1500],
-      ['.hero-badge-bottom', { translate: '-40px 0' }, 1700],
-    ];
-
-    const animar = (pasos: Paso[]) =>
-      pasos.flatMap(([selector, desde, espera, duracion = 1000]) => {
-        const el = hero.querySelector<HTMLElement>(selector);
-        if (!el) return [];
-
-        // En gama baja: aparecer subiendo un poco (ligero para el equipo).
-        const inicio = gamaBaja ? { opacity: 0, translate: '0 20px' } : { opacity: 0, ...desde };
-
-        return el.animate([{ offset: 0, ...inicio }], {
-          duration: gamaBaja ? 700 : duracion,
-          delay: gamaBaja ? Math.min(espera * 0.5, 600) : espera,
-          easing: 'cubic-bezier(.16,1,.3,1)',
-          fill: 'backwards',
-        });
-      });
-
-    // Las firmas se "escriben" solas.
-    const firmar = () =>
-      gamaBaja
-        ? []
-        : [...hero.querySelectorAll<SVGPathElement>('path[pathLength]')].map((trazo, i) =>
-            escritorio
-              ? trazo.animate(
-                  [
-                    { strokeDasharray: '1', strokeDashoffset: '1' },
-                    { strokeDasharray: '1', strokeDashoffset: '0' },
-                  ],
-                  { duration: 1200, delay: 1700 + i * 350, easing: 'ease-in-out', fill: 'backwards' }
-                )
-              : trazo.closest('svg')!.animate([{ offset: 0, opacity: 0, translate: '-8px 0' }], {
-                  duration: 700,
-                  delay: 1500 + i * 250,
-                  easing: 'ease-out',
-                  fill: 'backwards',
-                })
-          );
-
-    /* ---------- Reproducir y repetir ---------- */
-
-    const grupos = [
-      { zona: '.hero-copy', crear: () => animar(texto) },
-      { zona: '.hero-visual', crear: () => [...animar(diploma), ...firmar()] },
-    ].flatMap(({ zona, crear }) => {
-      const el = hero.querySelector<HTMLElement>(zona);
-      return el ? [{ el, crear, animaciones: [] as Animation[], visible: false, lista: false }] : [];
-    });
-
-    type Grupo = (typeof grupos)[number];
-
-    // Vuelve al primer cuadro y queda en pausa.
-    const rebobinar = (g: Grupo) => {
-      g.animaciones.forEach((a) => a.cancel());
-      g.animaciones = g.crear();
-      g.animaciones.forEach((a) => a.pause());
-      g.lista = true;
-    };
-
-    const reproducir = (g: Grupo) => {
-      if (!g.lista || !g.visible || document.hidden) return;
-      g.lista = false;
-      g.animaciones.forEach((a) => a.play());
-    };
-
-    // El texto ya entró con CSS; solo se prepara el diploma.
-    grupos.filter((g) => g.el.classList.contains('hero-visual')).forEach(rebobinar);
-    hero.classList.add('hero-ready');
-
-    // Al bajar y volver a subir, la entrada se repite.
-    const entrada = new IntersectionObserver(
-      (entradas) => {
-        entradas.forEach((e) => {
-          const g = grupos.find((grupo) => grupo.el === e.target);
-          if (!g) return;
-
-          if (!e.isIntersecting) {
-            g.visible = false;
-            if (!g.lista) rebobinar(g);
-          } else if (e.intersectionRatio >= 0.15) {
-            g.visible = true;
-            reproducir(g);
-          }
-        });
-      },
-      { threshold: [0, 0.15] }
+    // .hero-copy y .hero-visual se observan por separado (en móvil van una debajo de otra).
+    // Se muestran al entrar y se reinician solo cuando salen por completo.
+    const reveal = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.intersectionRatio >= 0.08) e.target.classList.add('is-visible');
+        else if (!e.isIntersecting) e.target.classList.remove('is-visible');
+      }),
+      { threshold: [0, 0.08] }
     );
-    grupos.forEach((g) => entrada.observe(g.el));
 
-    // Pausa las animaciones continuas cuando el Hero no se ve.
-    const pausa = new IntersectionObserver(([e]) => {
-      hero.classList.toggle('hero-paused', !e.isIntersecting);
+    const pause = new IntersectionObserver(([entry]) => {
+      hero.classList.toggle('hero-paused', !entry.isIntersecting);
     });
-    pausa.observe(hero);
 
-    // Al cambiar de pestaña y volver.
-    const alCambiarPestana = () => {
-      grupos.forEach(document.hidden ? rebobinar : reproducir);
-    };
+    hero.classList.add('is-ready');
+    hero.querySelectorAll('.hero-copy, .hero-visual').forEach((el) => reveal.observe(el));
+    pause.observe(hero);
 
-    // Al volver con el botón "atrás" del navegador.
-    const alRegresar = (e: PageTransitionEvent) => {
-      if (!e.persisted) return;
-      grupos.forEach((g) => {
-        rebobinar(g);
-        reproducir(g);
-      });
-    };
-
-    document.addEventListener('visibilitychange', alCambiarPestana);
-    window.addEventListener('pageshow', alRegresar);
-
-    limpiarHero = () => {
-      entrada.disconnect();
-      pausa.disconnect();
-      document.removeEventListener('visibilitychange', alCambiarPestana);
-      window.removeEventListener('pageshow', alRegresar);
-      grupos.forEach((g) => g.animaciones.forEach((a) => a.cancel()));
-      delete hero.dataset.heroInit;
+    cleanupHero = () => {
+      reveal.disconnect();
+      pause.disconnect();
+      delete hero.dataset.heroInitialized;
+      cleanupHero = () => {};
     };
   };
 
-  iniciarHero(); // carga normal
-  document.addEventListener('astro:page-load', iniciarHero); // con ClientRouter
-  document.addEventListener('astro:before-swap', () => limpiarHero());
+  initHero();
+  document.addEventListener('astro:page-load', initHero);
+  document.addEventListener('astro:before-swap', () => cleanupHero());
 </script>
