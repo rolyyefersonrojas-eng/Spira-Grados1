@@ -1,882 +1,187 @@
 ---
-import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
 
 const problem = site.problem;
 const headingId = `${problem.id}-titulo`;
 
-const descriptions = [
-  'La información se encuentra dispersa entre archivos y documentos físicos, lo que dificulta el control y seguimiento de cada expediente.',
-  'La elaboración repetitiva de documentos consume tiempo y aumenta el riesgo de errores en la información académica.',
-  'Preparar y consolidar reportes manualmente genera trabajo adicional y dificulta mantener los datos actualizados.',
-  'La circulación de documentos entre oficinas retrasa las aprobaciones y prolonga los procesos administrativos.'
-];
-
-const cols = 5;
-const rows = 6;
-const cellW = 34;
-const cellH = 16;
-
-const errorCells = new Set(['1-2', '3-4', '4-1']);
-const cells = [];
-
-for (let r = 0; r < rows; r++) {
-  for (let c = 0; c < cols; c++) {
-    cells.push({
-      x: c * cellW,
-      y: r * cellH,
-      error: errorCells.has(`${r}-${c}`),
-      delay: (r + c) * 0.3
-    });
-  }
-}
-
-const ticks = Array.from({ length: 12 }, (_, i) => i * 30);
-
-const offices = [
-  { x: 52, y: 378, fill: '#123B78' },
-  { x: 236, y: 372, fill: '#4338A5' },
-  { x: 418, y: 378, fill: '#123B78' }
+// Mismo orden que los problemas en site.ts
+const extras = [
+  { art: 'papeles', solution: 'Cada expediente, ordenado en un solo sistema.' },
+  { art: 'excel', solution: 'Reportes listos para SUNEDU.' },
+  { art: 'tiempo', solution: 'Resoluciones y diplomas en minutos.' },
+  { art: 'oficinas', solution: 'Del expediente al diploma firmado, en línea.' },
 ];
 ---
 
-<section
-  id={problem.id}
-  aria-labelledby={headingId}
-  data-motion="lite"
-  class="problem-section relative isolate overflow-hidden py-20 text-white sm:py-24 lg:py-28"
->
-  <!-- Fondo visual -->
-  <div class="problem-bg pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="problem-grid absolute inset-0"></div>
-
-    <div class="problem-light problem-light-one absolute -left-64 -top-48 size-[600px] rounded-full"></div>
-    <div class="problem-light problem-light-two absolute -right-64 top-[20%] size-[620px] rounded-full"></div>
-    <div class="problem-light problem-light-three absolute -bottom-80 left-[30%] size-[600px] rounded-full"></div>
-
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/50 to-transparent"></div>
-    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent"></div>
-
-    <span class="problem-particle absolute left-[12%] top-[18%] size-1.5 rounded-full bg-sky-300"></span>
-    <span class="problem-particle problem-particle-two absolute right-[17%] top-[25%] size-2 rounded-full bg-violet-300"></span>
-    <span class="problem-particle problem-particle-three absolute bottom-[15%] left-[48%] size-1.5 rounded-full bg-blue-300"></span>
-  </div>
-
-  <div class="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
-
-    <!-- Encabezado -->
-    <header class="mx-auto mb-14 max-w-3xl text-center lg:mb-20">
-      <div style="--delay: 0ms" class="problem-reveal problem-eyebrow mb-6 inline-flex items-center gap-2.5 rounded-full border border-sky-300/25 bg-sky-300/[0.09] px-4 py-2.5 shadow-[0_0_30px_rgba(56,189,248,0.08)]">
-        <span class="relative flex size-2" aria-hidden="true">
-          <span class="problem-ping absolute inline-flex size-full rounded-full bg-sky-400 opacity-50"></span>
-          <span class="relative size-2 rounded-full bg-sky-400"></span>
-        </span>
-        <span class="text-[10px] font-extrabold tracking-[0.2em] text-sky-200 uppercase">
-          Los retos de la gestión académica
-        </span>
-      </div>
-
-      <h2
-        id={headingId}
-        style="--delay: 120ms"
-        class="problem-reveal problem-heading text-3xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-4xl md:text-5xl lg:text-[3.7rem]"
-      >
-        Los desafíos de gestionar grados y títulos universitarios
-      </h2>
-
-      <p style="--delay: 240ms" class="problem-reveal mx-auto mt-6 max-w-2xl text-sm leading-7 text-slate-300 sm:text-base sm:leading-8">
-        Los procesos administrativos tradicionales pueden generar retrasos,
-        duplicidad de tareas y dificultades para mantener el control de la
-        información académica.
-      </p>
-
-      <div style="--delay: 360ms" class="problem-reveal mt-8 flex items-center justify-center gap-3" aria-hidden="true">
-        <span class="h-px w-12 bg-gradient-to-r from-transparent to-sky-400"></span>
-        <span class="size-1.5 rotate-45 bg-sky-400"></span>
-        <span class="h-px w-12 bg-gradient-to-l from-transparent to-violet-400"></span>
-      </div>
+<section id={problem.id} class="pg" data-pg aria-labelledby={headingId}>
+  <div class="wrap">
+    <header>
+      <p class="pill">El reto de cada día</p>
+      <h2 id={headingId}>{problem.title}</h2>
     </header>
 
-    <!-- Contenido principal -->
-    <div class="grid items-center gap-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16 xl:gap-24">
+    <ul class="grid">
+      {problem.items.map((item, i) => {
+        const { art, solution } = extras[i % extras.length];
+        return (
+          <li class="card" style={`--i:${i}`}>
+            <span class="num" aria-hidden="true">0{i + 1}</span>
+            <svg class="art" viewBox="0 0 240 150" aria-hidden="true">
+              <circle class="halo" cx="120" cy="75" r="66" />
+              <circle class="ring" cx="120" cy="75" r="72" />
 
-      <!-- Ilustración -->
-      <div
-        class="problem-reveal problem-visual relative mx-auto w-full max-w-[560px] lg:max-w-none"
-        style="--delay: 100ms"
-      >
-        <div class="problem-aura pointer-events-none absolute inset-[5%] rounded-full" aria-hidden="true"></div>
-
-        <div class="problem-illustration-frame problem-glass relative rounded-[2rem] border border-sky-300/20 bg-gradient-to-br from-[#17386B] via-[#102750] to-[#211B55] p-3 shadow-[0_30px_100px_-35px_rgba(14,165,233,0.35)] sm:p-5">
-
-          <div class="pointer-events-none absolute inset-0 rounded-[2rem] bg-gradient-to-br from-sky-400/[0.10] via-transparent to-violet-400/[0.12]"></div>
-          <div class="problem-frame-glow pointer-events-none absolute inset-x-10 top-0 h-px"></div>
-
-          <!-- Etiqueta -->
-          <div class="problem-float problem-badge absolute left-3 top-3 z-20 flex items-center gap-2 rounded-full border border-sky-200/20 bg-[#10264B] px-3.5 py-2 shadow-xl sm:left-5 sm:top-5">
-            <span class="relative flex size-2" aria-hidden="true">
-              <span class="problem-ping absolute inline-flex size-full rounded-full bg-emerald-400 opacity-70"></span>
-              <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
-            </span>
-            <span class="text-[10px] font-extrabold tracking-[0.15em] text-sky-100 uppercase">
-              Gestión tradicional
-            </span>
-          </div>
-
-          <svg
-            viewBox="0 0 520 460"
-            role="img"
-            aria-label={problem.illustrationLabel}
-            class="problem-svg relative z-10 h-auto w-full overflow-visible"
-          >
-            <defs>
-              <linearGradient id={`problem-circle-${problem.id}`} x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#1E55A5" />
-                <stop offset="1" stop-color="#29216E" />
-              </linearGradient>
-
-              <linearGradient id={`problem-path-${problem.id}`} x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#0EA5E9" />
-                <stop offset="1" stop-color="#A78BFA" />
-              </linearGradient>
-            </defs>
-
-            <!-- Círculo tecnológico -->
-            <circle cx="260" cy="230" r="200" fill={`url(#problem-circle-${problem.id})`} opacity=".85" />
-            <circle
-              cx="260"
-              cy="230"
-              r="200"
-              fill="none"
-              stroke="#7DD3FC"
-              stroke-opacity=".55"
-              stroke-dasharray="4 10"
-              class="problem-orbit"
-            />
-            <circle cx="260" cy="230" r="177" fill="none" stroke="#93C5FD" stroke-opacity=".15" stroke-dasharray="2 12" />
-
-            <!-- Documentos -->
-            <g class="problem-documents">
-              <g transform="translate(64 96)">
-                <rect y="12" width="170" height="220" rx="12" fill="#020617" opacity=".28" />
-                <rect width="170" height="220" rx="12" fill="#CBD5E1" opacity=".7" stroke="#93C5FD" transform="rotate(-14 85 110)" />
-                <rect width="170" height="220" rx="12" fill="#E2E8F0" stroke="#BFDBFE" transform="rotate(-6 85 110)" />
-
-                <g transform="rotate(3 85 110)">
-                  <rect width="170" height="220" rx="12" fill="#FFFFFF" stroke="#BFDBFE" />
-                  <path d="M140 0 h18 a12 12 0 0 1 12 12 v18 z" fill="#DBEAFE" />
-                  <rect x="22" y="28" width="90" height="10" rx="5" fill="#1E3A8A" opacity=".85" />
-                  <rect x="22" y="54" width="126" height="6" rx="3" fill="#94A3B8" />
-                  <rect x="22" y="70" width="110" height="6" rx="3" fill="#CBD5E1" />
-                  <rect x="22" y="86" width="120" height="6" rx="3" fill="#CBD5E1" />
-                  <rect x="22" y="112" width="126" height="6" rx="3" fill="#CBD5E1" />
-                  <rect x="22" y="128" width="80" height="6" rx="3" fill="#CBD5E1" />
-                  <path d="M24 182 q10 -14 20 -3 t20 -2 t18 -6" fill="none" stroke="#64748B" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5" />
-                  <line x1="22" y1="194" x2="100" y2="194" stroke="#E2E8F0" stroke-width="1.5" />
+              {art === 'papeles' && (
+                <g class="float">
+                  <rect class="sheet" x="72" y="30" width="72" height="94" rx="7" transform="rotate(-13 108 77)" />
+                  <rect class="sheet" x="88" y="26" width="72" height="94" rx="7" transform="rotate(6 124 73)" />
+                  <path class="line" d="M102 48h40M101 62h46M99 76h46M98 90h28" />
+                  <circle class="bad" cx="164" cy="108" r="17" /><path class="mark" d="M164 99v11M164 117v.5" />
                 </g>
-              </g>
-            </g>
-
-            <!-- Hoja de cálculo -->
-            <g class="problem-panel">
-              <g transform="translate(250 176)">
-                <rect y="10" width="206" height="146" rx="14" fill="#020617" opacity=".28" />
-                <rect width="206" height="146" rx="14" fill="#FFFFFF" stroke="#93C5FD" stroke-width="1.5" />
-                <rect width="206" height="28" rx="14" fill="#102D64" />
-                <rect y="14" width="206" height="14" fill="#102D64" />
-
-                <circle cx="18" cy="14" r="4" fill="#F43F5E" />
-                <circle cx="32" cy="14" r="4" fill="#F59E0B" />
-                <circle cx="46" cy="14" r="4" fill="#38BDF8" />
-
-                <g transform="translate(18 36)">
-                  {cells.map((c) => (
-                    <rect
-                      class={c.error ? 'problem-cell-error' : ''}
-                      style={c.error ? `animation-delay: ${c.delay}s` : undefined}
-                      x={c.x}
-                      y={c.y}
-                      width={cellW - 4}
-                      height={cellH - 4}
-                      rx="3"
-                      fill={c.error ? '#FFE4E6' : '#DBEAFE'}
-                      stroke={c.error ? '#F43F5E' : 'none'}
-                      stroke-width="1.5"
-                    />
+              )}
+              {art === 'excel' && (
+                <g class="float">
+                  <rect class="sheet" x="58" y="34" width="124" height="86" rx="10" />
+                  <path class="bar" d="M58 56V44a10 10 0 0 1 10-10h104a10 10 0 0 1 10 10v12Z" />
+                  <path class="line" d="M70 70h28M106 70h28M70 87h28M142 87h28M106 104h28M142 104h28" />
+                  <path class="err" d="M142 70h28M106 87h28M70 104h28" />
+                  <circle class="bad" cx="182" cy="36" r="15" /><path class="mark" d="m176 30 12 12m0-12-12 12" />
+                </g>
+              )}
+              {art === 'tiempo' && (
+                <g class="float">
+                  <circle class="sheet" cx="120" cy="75" r="48" />
+                  <circle class="dial" cx="120" cy="75" r="40" />
+                  <path class="hand" d="M120 75V46M120 75l20 12" />
+                  <rect class="sheet" x="152" y="92" width="38" height="44" rx="5" />
+                  <path class="line" d="M161 105h20M161 115h20M161 125h12" />
+                </g>
+              )}
+              {art === 'oficinas' && (
+                <g>
+                  <path class="route" d="M58 104C80 30 105 130 122 70S170 40 186 96" />
+                  {[[36, 84], [100, 46], [168, 90]].map(([x, y]) => (
+                    <g transform={`translate(${x} ${y})`}>
+                      <rect class="bar" width="40" height="40" rx="10" />
+                      <path class="mark" d="M11 30V17l9-7 9 7v13ZM17 30v-7h6v7" />
+                    </g>
                   ))}
+                  <g class="float"><rect class="sheet" x="150" y="22" width="30" height="38" rx="4" /><path class="line" d="M157 33h16M157 42h16M157 51h9" /></g>
                 </g>
-              </g>
-            </g>
+              )}
+            </svg>
 
-            <!-- Alerta -->
-            <g transform="translate(452 172)">
-              <g class="problem-alert">
-                <circle r="20" fill="#F43F5E" />
-                <rect x="-2.5" y="-11" width="5" height="13" rx="2.5" fill="#FFFFFF" />
-                <circle cy="7" r="3" fill="#FFFFFF" />
-              </g>
-            </g>
-
-            <!-- Reloj -->
-            <g class="problem-clock">
-              <circle cx="392" cy="108" r="51" fill="#020617" opacity=".28" />
-              <circle cx="392" cy="98" r="50" fill="#FFFFFF" />
-              <circle cx="392" cy="98" r="50" fill="none" stroke="#38BDF8" stroke-width="6" />
-
-              {ticks.map((deg) => (
-                <line
-                  x1="392"
-                  y1="56"
-                  x2="392"
-                  y2={deg % 90 === 0 ? 64 : 60}
-                  stroke="#64748B"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  transform={`rotate(${deg} 392 98)`}
-                />
-              ))}
-
-              <line class="problem-hand-slow" x1="392" y1="98" x2="412" y2="110" stroke="#1E3A8A" stroke-width="4" stroke-linecap="round" />
-              <line class="problem-hand" x1="392" y1="98" x2="392" y2="64" stroke="#EC4899" stroke-width="3" stroke-linecap="round" />
-              <circle cx="392" cy="98" r="4.5" fill="#1E3A8A" />
-            </g>
-
-            <!-- Camino de documentos -->
-            <path
-              class="problem-dash"
-              d="M78 404 C140 340 200 450 262 396 S380 330 444 402"
-              fill="none"
-              stroke={`url(#problem-path-${problem.id})`}
-              stroke-width="3"
-              stroke-linecap="round"
-              stroke-dasharray="2 12"
-            />
-
-            <!-- Oficinas -->
-            {offices.map((office) => (
-              <g transform={`translate(${office.x} ${office.y})`}>
-                <rect width="52" height="52" rx="12" fill={office.fill} stroke="#38BDF8" stroke-opacity=".6" />
-                <path d="M14 40 V22 l12 -8 l12 8 V40 Z" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="round" />
-                <rect x="22" y="30" width="8" height="10" fill="#FFFFFF" />
-              </g>
-            ))}
-          </svg>
-
-          <!-- Indicador inferior -->
-          <div class="problem-float-reverse problem-badge absolute -bottom-3 right-3 z-20 flex items-center gap-3 rounded-2xl border border-white/15 bg-[#10264B] px-3.5 py-3 shadow-2xl sm:bottom-4 sm:right-5 sm:px-4">
-            <span class="flex size-10 items-center justify-center rounded-xl border border-rose-300/20 bg-rose-400/15 text-rose-300">
-              <Icon name="lucide:clock-3" class="size-5" aria-hidden="true" />
-            </span>
-            <div>
-              <p class="text-xs font-extrabold text-white">Procesos manuales</p>
-              <p class="mt-0.5 text-[11px] text-slate-300">Más tiempo, más trabajo</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Texto inferior -->
-        <div class="mt-8 flex items-center justify-center gap-3 text-center">
-          <span class="size-2 rounded-full bg-rose-400 shadow-[0_0_12px_rgba(251,113,133,.8)]" aria-hidden="true"></span>
-          <span class="text-[10px] font-bold tracking-[0.16em] text-slate-300 uppercase sm:text-xs">
-            Procesos desconectados y poco eficientes
-          </span>
-        </div>
-      </div>
-
-      <!-- Tarjetas de problemas -->
-      <div class="relative z-10">
-        <div style="--delay: 100ms" class="problem-reveal mb-6 flex items-center gap-3">
-          <span class="h-px w-8 bg-gradient-to-r from-sky-400 to-violet-400"></span>
-          <p class="text-xs font-extrabold tracking-[0.18em] text-sky-200 uppercase">
-            Los principales obstáculos
-          </p>
-        </div>
-
-        <ul class="grid gap-4">
-          {problem.items.map((item, i) => (
-            <li
-              class="problem-reveal problem-card group relative flex gap-4 overflow-hidden rounded-2xl border border-sky-200/15 bg-gradient-to-br from-[#193967]/90 via-[#142C53]/90 to-[#201D50]/90 p-5 shadow-[0_16px_45px_-28px_rgba(0,0,0,.9)] sm:gap-5 sm:p-6"
-              style={`--delay: ${180 + i * 120}ms`}
-            >
-              <div class="problem-card-glow pointer-events-none absolute inset-0" aria-hidden="true"></div>
-              <div class="problem-card-line pointer-events-none absolute bottom-0 left-5 right-5 h-px" aria-hidden="true"></div>
-
-              <span class="problem-card-icon relative flex size-12 shrink-0 items-center justify-center rounded-xl border border-sky-300/25 bg-gradient-to-br from-sky-400/25 to-indigo-500/25 text-sky-200 shadow-[0_5px_22px_rgba(56,189,248,.12)] sm:size-14">
-                <Icon name={item.icon} class="size-6 sm:size-7" aria-hidden="true" />
-              </span>
-
-              <div class="relative min-w-0 flex-1">
-                <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <h3 class="problem-card-title text-base leading-snug font-bold text-white sm:text-lg">
-                    {item.title}
-                  </h3>
-
-                  <span class="rounded-md border border-sky-200/15 bg-sky-300/[0.08] px-2 py-1 text-[10px] font-extrabold tracking-widest text-sky-200" aria-hidden="true">
-                    0{i + 1}
-                  </span>
-                </div>
-
-                <p class="text-sm leading-6 text-slate-300">
-                  {descriptions[i] ?? 'Este proceso puede dificultar la gestión y el seguimiento de la información académica.'}
-                </p>
-              </div>
-
-              <Icon
-                name="lucide:arrow-up-right"
-                class="problem-card-arrow relative mt-1 hidden size-5 shrink-0 text-sky-300 sm:block"
-                aria-hidden="true"
-              />
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+            <h3>{item.title}</h3>
+            <p><span aria-hidden="true">✓</span>{solution}</p>
+          </li>
+        );
+      })}
+    </ul>
   </div>
 </section>
 
 <style>
-  .problem-section {
-    --problem-ease: cubic-bezier(0.16, 1, 0.3, 1);
-    --rv-x: 0px;
-    --rv-y: 36px;
-    --rv-s: .97;
-    --rv-duration: 1100ms;
-
-    position: relative;
-    isolation: isolate;
-    background-color: #07132B;
-    background-image:
-      radial-gradient(ellipse at 50% 0%, rgba(37, 99, 235, .15), transparent 48%),
-      linear-gradient(180deg, #08172F 0%, #0D2042 48%, #08152D 100%);
-  }
-
-  .problem-bg {
-    contain: paint;
-  }
-
-  .problem-grid {
-    opacity: .13;
-    background-image:
-      linear-gradient(rgba(96, 165, 250, .20) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(96, 165, 250, .20) 1px, transparent 1px);
-    background-size: 48px 48px;
-    mask-image: linear-gradient(to bottom, transparent, black 12%, black 82%, transparent);
-  }
-
-  .problem-light {
-    pointer-events: none;
-    opacity: .9;
-  }
-
-  .problem-light-one {
-    background: radial-gradient(circle, rgba(37, 99, 235, .38) 0%, transparent 68%);
-  }
-
-  .problem-light-two {
-    background: radial-gradient(circle, rgba(124, 58, 237, .32) 0%, transparent 68%);
-  }
-
-  .problem-light-three {
-    background: radial-gradient(circle, rgba(14, 165, 233, .28) 0%, transparent 68%);
-  }
-
-  .problem-aura {
-    background: radial-gradient(circle, rgba(59, 130, 246, .32) 0%, rgba(124, 58, 237, .12) 42%, transparent 72%);
-  }
-
-  .problem-particle {
-    box-shadow: 0 0 16px 4px rgba(56, 189, 248, .48);
-    opacity: .8;
-  }
-
-  .problem-particle-two {
-    box-shadow: 0 0 18px 5px rgba(167, 139, 250, .42);
-  }
-
-  .problem-heading {
-    text-wrap: balance;
-    text-shadow: 0 5px 35px rgba(56, 189, 248, .17);
-  }
-
-  .problem-frame-glow {
-    background: linear-gradient(90deg, transparent, rgba(125, 211, 252, .8), rgba(167, 139, 250, .7), transparent);
-    opacity: .9;
-  }
-
-  .problem-card-glow {
-    background: linear-gradient(110deg, rgba(56, 189, 248, .11), transparent 48%, rgba(139, 92, 246, .12));
-    opacity: .35;
-    transition: opacity 350ms ease;
-  }
-
-  .problem-card-line {
-    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, .35), rgba(167, 139, 250, .35), transparent);
-    opacity: .5;
-  }
-
-  .problem-card-icon,
-  .problem-card-title,
-  .problem-card-arrow {
-    transition: transform 350ms ease, color 350ms ease, border-color 350ms ease, box-shadow 350ms ease;
-  }
-
-  .problem-visual {
-    --rv-x: -40px;
-  }
-
-  .problem-card {
-    --rv-x: 40px;
-  }
-
-  /* Las entradas solo se activan cuando JavaScript está disponible.
-     Se usa translate/scale para no chocar con el hover (transform). */
-  .problem-section.motion-ready .problem-reveal {
-    opacity: 0;
-    translate: var(--rv-x) var(--rv-y);
-    scale: var(--rv-s);
-    transition: none;
-  }
-
-  .problem-section.motion-ready .problem-reveal.is-visible {
-    opacity: 1;
-    translate: 0 0;
-    scale: 1;
-    transition:
-      opacity var(--rv-duration) var(--problem-ease) var(--delay, 0ms),
-      translate var(--rv-duration) var(--problem-ease) var(--delay, 0ms),
-      scale var(--rv-duration) var(--problem-ease) var(--delay, 0ms),
-      transform 400ms var(--problem-ease),
-      border-color 350ms ease,
-      box-shadow 400ms ease;
-  }
-
-  /* Detalles extra solo en PC y laptop */
-  .problem-section.motion-ready[data-motion="full"] .problem-card:not(.is-visible) .problem-card-icon {
-    scale: .6;
-    rotate: -20deg;
-  }
-
-  .problem-section.motion-ready[data-motion="full"] .problem-card.is-visible .problem-card-icon {
-    transition:
-      scale 900ms var(--problem-ease) calc(var(--delay) + 300ms),
-      rotate 900ms var(--problem-ease) calc(var(--delay) + 300ms),
-      transform 350ms ease,
-      border-color 350ms ease,
-      box-shadow 350ms ease;
-  }
-
-  .problem-section.motion-ready[data-motion="full"] .problem-visual:not(.is-visible) :is(.problem-documents, .problem-panel, .problem-clock) {
-    opacity: 0;
-    translate: 0 28px;
-  }
-
-  .problem-section.motion-ready[data-motion="full"] .problem-visual.is-visible :is(.problem-documents, .problem-panel, .problem-clock) {
-    transition:
-      opacity 1000ms ease var(--pieza),
-      translate 1200ms var(--problem-ease) var(--pieza);
-  }
-
-  .problem-documents { --pieza: 500ms; }
-  .problem-panel { --pieza: 800ms; }
-  .problem-clock { --pieza: 1100ms; }
-
-  /* Movimiento completo */
-  .problem-section[data-motion="full"] .problem-light {
-    animation: problem-light-breathe 12s ease-in-out infinite alternate;
-  }
-
-  .problem-section[data-motion="full"] .problem-light-two {
-    animation-delay: -5s;
-  }
-
-  .problem-section[data-motion="full"] .problem-light-three {
-    animation-delay: -8s;
-  }
-
-  .problem-section[data-motion="full"] .problem-aura {
-    animation: problem-aura 8s ease-in-out infinite alternate;
-  }
-
-  .problem-section[data-motion="full"] .problem-particle {
-    animation: problem-particle-pulse 3.5s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-particle-two {
-    animation-delay: -1.2s;
-  }
-
-  .problem-section[data-motion="full"] .problem-particle-three {
-    animation-delay: -2.2s;
-  }
-
-  .problem-section[data-motion="full"] .problem-ping {
-    animation: problem-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-float {
-    animation: problem-float 6s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-float-reverse {
-    animation: problem-float-reverse 6.5s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-documents {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: problem-float 6s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-panel {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: problem-float-reverse 6.5s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-clock {
-    animation: problem-float 5.5s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-alert {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: problem-blink 2.8s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-orbit {
-    transform-origin: 260px 230px;
-    animation: problem-spin 90s linear infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-hand {
-    transform-origin: 392px 98px;
-    animation: problem-spin 12s linear infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-hand-slow {
-    transform-origin: 392px 98px;
-    animation: problem-spin 60s linear infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-dash {
-    animation: problem-dash 16s linear infinite;
-  }
-
-  .problem-section[data-motion="full"] .problem-cell-error {
-    animation: problem-blink 3s ease-in-out infinite;
-  }
-
-  /* Movimiento ligero */
-  .problem-section[data-motion="lite"] {
-    --rv-duration: 900ms;
-    --rv-s: 1;
-  }
-
-  .problem-section[data-motion="lite"] .problem-float {
-    animation: problem-float 7s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="lite"] .problem-float-reverse {
-    animation: problem-float-reverse 7.5s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="lite"] .problem-hand {
-    transform-origin: 392px 98px;
-    animation: problem-spin 12s linear infinite;
-  }
-
-  .problem-section[data-motion="lite"] .problem-alert {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: problem-blink 3s ease-in-out infinite;
-  }
-
-  .problem-section[data-motion="lite"] .problem-particle {
-    animation: problem-particle-fade 4s ease-in-out infinite;
-  }
-
-  /* Efectos reducidos en dispositivos modestos */
-  .problem-section:not([data-motion="full"]) .problem-ping {
-    display: none;
-  }
-
-  .problem-section:not([data-motion="full"]) .problem-particle-two,
-  .problem-section:not([data-motion="full"]) .problem-particle-three {
-    display: none;
-  }
-
-  /* Sin movimiento */
-  .problem-section[data-motion="off"] *,
-  .problem-section[data-motion="off"] *::before,
-  .problem-section[data-motion="off"] *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .problem-section[data-motion="off"] .problem-reveal {
-    opacity: 1 !important;
-    translate: none !important;
-    scale: none !important;
-  }
-
-  /* Pausar animaciones cuando la sección no está visible */
-  .problem-section:not(.is-inview) .problem-light,
-  .problem-section:not(.is-inview) .problem-aura,
-  .problem-section:not(.is-inview) .problem-particle,
-  .problem-section:not(.is-inview) .problem-ping,
-  .problem-section:not(.is-inview) .problem-float,
-  .problem-section:not(.is-inview) .problem-float-reverse,
-  .problem-section:not(.is-inview) .problem-documents,
-  .problem-section:not(.is-inview) .problem-panel,
-  .problem-section:not(.is-inview) .problem-clock,
-  .problem-section:not(.is-inview) .problem-alert,
-  .problem-section:not(.is-inview) .problem-orbit,
-  .problem-section:not(.is-inview) .problem-hand,
-  .problem-section:not(.is-inview) .problem-hand-slow,
-  .problem-section:not(.is-inview) .problem-dash,
-  .problem-section:not(.is-inview) .problem-cell-error {
-    animation-play-state: paused !important;
-  }
-
-  /* Interacción con mouse */
-  @media (hover: hover) and (pointer: fine) {
-    .problem-illustration-frame {
-      transition: border-color 450ms ease, box-shadow 450ms ease, transform 500ms var(--problem-ease);
-    }
-
-    .problem-illustration-frame:hover {
-      border-color: rgba(125, 211, 252, .5);
-      box-shadow: 0 35px 110px -40px rgba(14, 165, 233, .48);
-      transform: translateY(-5px);
-    }
-
-    .problem-card {
-      transition:
-        border-color 350ms ease,
-        background-color 350ms ease,
-        box-shadow 400ms ease,
-        transform 400ms var(--problem-ease);
-    }
-
-    .problem-section .problem-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(125, 211, 252, .45);
-      box-shadow: 0 22px 55px -25px rgba(56, 189, 248, .3);
-    }
-
-    .problem-card:hover .problem-card-glow {
-      opacity: 1;
-    }
-
-    .problem-card:hover .problem-card-icon {
-      transform: scale(1.07);
-      border-color: rgba(125, 211, 252, .55);
-      box-shadow: 0 0 28px rgba(56, 189, 248, .2);
-    }
-
-    .problem-card:hover .problem-card-title {
-      color: #BAE6FD;
-    }
-
-    .problem-card:hover .problem-card-arrow {
-      transform: translate(4px, -4px);
-      color: #A5B4FC;
-    }
-  }
-
-  @keyframes problem-float {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-8px); }
-  }
-
-  @keyframes problem-float-reverse {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(7px); }
-  }
-
-  @keyframes problem-spin {
-    to { transform: rotate(360deg); }
-  }
-
-  @keyframes problem-dash {
-    to { stroke-dashoffset: -100; }
-  }
-
-  @keyframes problem-blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: .55; }
-  }
-
-  @keyframes problem-light-breathe {
-    0% { opacity: .55; transform: scale(.92); }
-    100% { opacity: 1; transform: scale(1.12); }
-  }
-
-  @keyframes problem-particle-pulse {
-    0%, 100% { opacity: .55; transform: scale(.85); }
-    50% { opacity: 1; transform: scale(1.2); }
-  }
-
-  @keyframes problem-particle-fade {
-    0%, 100% { opacity: .4; }
-    50% { opacity: .9; }
-  }
-
-  @keyframes problem-aura {
-    from { opacity: .6; transform: scale(.94); }
-    to { opacity: 1; transform: scale(1.08); }
-  }
-
-  @keyframes problem-ping {
-    75%, 100% { transform: scale(2); opacity: 0; }
-  }
-
-  /* Accesibilidad */
-  @media (prefers-reduced-motion: reduce) {
-    .problem-section *,
-    .problem-section *::before,
-    .problem-section *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-
-    .problem-section .problem-reveal {
-      opacity: 1 !important;
-      translate: none !important;
-    scale: none !important;
-    }
-  }
-
-  /* Ajustes para pantallas pequeñas */
-  @media (max-width: 420px) {
-    .problem-section {
-      padding-top: 4.5rem;
-      padding-bottom: 4.5rem;
-    }
-
-    .problem-card {
-      padding: 1rem;
-      gap: .85rem;
-    }
-
-    .problem-card-icon {
-      width: 2.75rem;
-      height: 2.75rem;
-    }
-
-    .problem-card-title {
-      font-size: .95rem;
-    }
-  }
+  .pg {
+    --navy: #0f1e3d; --blue: #0f6ad8; --indigo: #4f46e5;
+    --grad: linear-gradient(100deg, var(--blue), var(--indigo));
+    padding: 72px 0 80px; overflow: clip; color: var(--navy);
+    background:
+      radial-gradient(ellipse at 90% 20%, rgba(99,102,241,.2), transparent 50%),
+      linear-gradient(180deg, #f7f9ff, #eaf0ff 60%, #f7f9ff);
+  }
+  .wrap { max-width: 1248px; margin: auto; padding: 0 24px; }
+  header { margin-bottom: 40px; text-align: center; }
+  .pill { display: inline-block; margin: 0; padding: 9px 18px; border: 1px solid #c7d2fe; border-radius: 40px; background: #fff; color: #3730a3; font-size: 13px; font-weight: 800; box-shadow: 0 6px 18px rgba(79,70,229,.12); }
+  .pill::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; border-radius: 50%; background: var(--indigo); box-shadow: 0 0 0 4px rgba(79,70,229,.16); vertical-align: 1px; }
+  header::after { content: ""; display: block; width: 96px; height: 5px; margin: 18px auto 0; border-radius: 9px; background: var(--grad); }
+  h2 { max-width: 820px; margin: 18px auto 0; font-size: clamp(30px, 4.4vw, 52px); font-weight: 800; line-height: 1.08; letter-spacing: -.035em; text-wrap: balance; }
+  .grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+  .card { position: relative; display: flex; flex-direction: column; padding: 12px; border: 1px solid #dbe2ff; border-radius: 22px; background: #fff; box-shadow: 0 22px 44px -26px rgba(79,70,229,.55); transition: translate .3s; }
+  /* Línea de color y número de cada reto */
+  .card::before { content: ""; position: absolute; top: -1px; right: 28px; left: 28px; height: 4px; border-radius: 0 0 8px 8px; background: var(--grad); }
+  .num { position: absolute; top: 22px; left: 22px; padding: 4px 10px; border-radius: 20px; background: #fff; color: #3730a3; font-size: 12px; font-weight: 800; box-shadow: 0 4px 12px rgba(79,70,229,.18); }
+  /* La sombra del hover se dibuja una sola vez y solo cambia su opacidad */
+  .card::after { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; box-shadow: 0 30px 50px -24px rgba(79,70,229,.75); opacity: 0; transition: opacity .3s; }
+  h3 { margin: 18px 8px 16px; font-size: 19px; font-weight: 800; line-height: 1.3; }
+  .card p { display: flex; gap: 10px; margin: auto 0 0; padding: 14px; border-radius: 14px; background: linear-gradient(135deg, var(--navy), #312e81); color: #fff; align-items: center; font-size: 13.5px; font-weight: 600; line-height: 1.45; }
+  .card p span { display: grid; flex-shrink: 0; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: rgba(147,197,253,.18); color: #bfdbfe; font-weight: 900; }
+
+  .art { transition: scale .4s; display: block; width: 100%; height: auto; border-radius: 14px; background: linear-gradient(135deg, #e8f1ff, #e9e7ff); }
+  .halo { fill: #fff; opacity: .55; }
+  .ring { fill: none; stroke: #a5b4fc; stroke-dasharray: 3 7; }
+  .sheet { fill: #fff; stroke: #93b4f5; stroke-width: 2; }
+  .bar { fill: var(--indigo); }
+  .dial { fill: #eef2ff; }
+  .line, .err, .hand, .mark, .route { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .line { stroke: #bcc9ee; stroke-width: 5; }
+  .err { stroke: #fb7185; stroke-width: 7; }
+  .hand { stroke: var(--blue); stroke-width: 5; }
+  .mark { stroke: #fff; stroke-width: 3; }
+  .route { stroke: var(--blue); stroke-width: 3; stroke-dasharray: 2 9; }
+  .bad { fill: #e11d48; }
+
+  @media (hover: hover) {
+    .card:hover { translate: 0 -8px; }
+    .card:hover::after { opacity: 1; }
+  }
+  /* Entrada: cada tarjeta aparece cuando llega a la pantalla */
+  @media (prefers-reduced-motion: no-preference) {
+    .card.ready { opacity: 0; transform: translateY(20px); transition: opacity .4s, transform .5s ease-out, translate .3s; }
+    .card.ready.in { opacity: 1; transform: none; }
+  }
+  /* PC y laptop: entrada escalonada y flotado */
+  @media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .card.ready { transform: translateY(40px); transition: opacity .6s, transform .7s cubic-bezier(.16,1,.3,1), translate .3s; }
+    .card.ready.in { transform: none; transition-delay: calc(var(--i) * 100ms), calc(var(--i) * 100ms), 0s; }
+    .card.in .float { animation: float 3.5s ease-in-out infinite; }
+    .card.in .route { animation: route 2s linear infinite; }
+    .card.in .bad { transform-box: fill-box; transform-origin: center; animation: pulso 1.8s ease-in-out infinite; }
+    .card.in .err { animation: parpadeo 1.6s ease-in-out infinite; }
+    .card.in .hand { transform-origin: 120px 75px; animation: giro 4s linear infinite; }
+    .card.in .ring { transform-origin: 120px 75px; animation: giro 24s linear infinite; }
+    .card.in::before { animation: linea .9s ease-out both; animation-delay: calc(var(--i) * 150ms); }
+    .card:hover .art { scale: 1.04; }
+  }
+  :global(:root[data-motion="off"]) .card { opacity: 1; transform: none; transition: none; }
+  :global(:root[data-motion="off"]) .card :is(.bad, .err, .hand, .ring), :global(:root[data-motion="off"]) .card::before { animation: none; }
+  :global(:root[data-motion="off"]) .card .float, :global(:root[data-motion="off"]) .card .route { animation: none; }
+  @keyframes pulso { 50% { transform: scale(1.18); } }
+  @keyframes parpadeo { 50% { opacity: .25; } }
+  @keyframes giro { to { transform: rotate(360deg); } }
+  @keyframes linea { from { transform: scaleX(0); } }
+  @keyframes float { 50% { transform: translateY(-10px); } }
+  @keyframes route { to { stroke-dashoffset: -22; } }
+
+  @media (max-width: 1000px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .pg { padding: 52px 0 64px; } .grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 
 <script>
-  type Level = 'full' | 'lite' | 'off';
+  let observer: IntersectionObserver | undefined;
 
-  function resolveLevel(): Level {
-    const preset = document.documentElement.dataset.motion;
+  const initPg = () => {
+    const root = document.querySelector<HTMLElement>('[data-pg]:not([data-init])');
+    if (!root || !('IntersectionObserver' in window)) return;
+    root.dataset.init = '';
+    observer?.disconnect();
 
-    if (preset === 'full' || preset === 'lite' || preset === 'off') {
-      return preset;
-    }
-
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = nav.connection?.saveData === true;
-
-    if (reduceMotion) return 'off';
-    if (saveData) return 'lite';
-
-    const smallScreen = window.matchMedia('(max-width: 1023px)').matches;
-    const touchDevice = window.matchMedia('(pointer: coarse)').matches;
-    // PC y laptop: todo. Celular y tablet: ligero.
-    if (smallScreen || touchDevice) {
-      return 'lite';
-    }
-
-    return 'full';
-  }
-
-  function initProblemAnimations() {
-    const sections = document.querySelectorAll<HTMLElement>('.problem-section');
-
-    sections.forEach((section) => {
-      if (section.dataset.motionInitialized === 'true') return;
-
-      section.dataset.motionInitialized = 'true';
-
-      const level = resolveLevel();
-      section.dataset.motion = level;
-
-      const items = section.querySelectorAll<HTMLElement>('.problem-reveal');
-
-      if (level === 'off' || !('IntersectionObserver' in window)) {
-        items.forEach((item) => item.classList.add('is-visible'));
-        section.classList.add('is-inview');
-        return;
-      }
-
-      section.classList.add('motion-ready');
-
-      const presence = new IntersectionObserver(
-        ([entry]) => {
-          section.classList.toggle('is-inview', entry.isIntersecting);
-        },
-        { rootMargin: '200px 0px' }
-      );
-
-      presence.observe(section);
-
-      // Aparece al verse un poco; se reinicia solo cuando sale por completo.
-      const reveal = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            const element = entry.target as HTMLElement;
-
-            if (!entry.isIntersecting) {
-              // Si salió por arriba, regresa bajando; si salió por abajo, subiendo.
-              const arriba = entry.boundingClientRect.top < 0;
-              element.style.setProperty('--rv-y', arriba ? '-36px' : '36px');
-              element.classList.remove('is-visible');
-            } else if (entry.intersectionRatio >= 0.12) {
-              element.classList.add('is-visible');
-            }
-          });
-        },
-        { threshold: [0, 0.12] }
-      );
-
-      items.forEach((item) => reveal.observe(item));
-
-      // Al volver a la pestaña, se repite.
-      const alCambiarPestana = () => {
-        items.forEach((item) => {
-          if (document.hidden) {
-            item.classList.remove('is-visible');
-            reveal.unobserve(item);
-          } else {
-            reveal.observe(item);
-          }
-        });
-      };
-      document.addEventListener('visibilitychange', alCambiarPestana);
-
-      document.addEventListener(
-        'astro:before-swap',
-        () => {
-          presence.disconnect();
-          reveal.disconnect();
-          document.removeEventListener('visibilitychange', alCambiarPestana);
-        },
-        { once: true }
-      );
+    // Aparece al entrar y se reinicia solo cuando la tarjeta sale por completo
+    observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => {
+        if (e.intersectionRatio >= 0.15) e.target.classList.add('in');
+        else if (!e.isIntersecting) e.target.classList.remove('in');
+      }),
+      { threshold: [0, 0.15] }
+    );
+    root.querySelectorAll('.card').forEach((card) => {
+      card.classList.add('ready');
+      observer!.observe(card);
     });
-  }
+  };
 
-  initProblemAnimations();
-  document.addEventListener('astro:page-load', initProblemAnimations);
+  initPg();
+  document.addEventListener('astro:page-load', initPg);
+  document.addEventListener('astro:before-swap', () => {
+    observer?.disconnect();
+    document.querySelector('[data-pg]')?.removeAttribute('data-init');
+  });
 </script>
