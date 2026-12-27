@@ -3,709 +3,245 @@ import { Icon } from 'astro-icon/components';
 import { site } from '../data/site';
 
 const trust = site.trust;
-
-// Imagen de la sección. Hoy viene del sitio de Spira Tech.
-// Para que no dependa de otro sitio, descárgala a public/images y usa:
-// const trustImage = `${base}images/hero-4.webp`;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const trustImage = "https://spiratech.pe/images/hero-4.webp";
-
-const visualIcons = [
-  "lucide:building-2",
-  "lucide:map-pin",
-  "lucide:shield-check",
-  "lucide:activity",
-  "lucide:headset"
+const image = 'https://spiratech.pe/images/hero-4.webp';
+const icons = ['building-2', 'map-pin', 'shield-check', 'activity', 'headset'];
+const data = [
+  { icon: 'lucide:badge-check', label: 'RUC', value: site.contact.ruc },
+  { icon: 'lucide:map-pin', label: 'Dirección', value: site.contact.address },
 ];
-
-const trustItems = trust.items.map((item, i) => ({
-  ...item,
-  number: `0${i + 1}`,
-  icon: visualIcons[i] ?? "lucide:check-circle"
-}));
 ---
 
-<section
-  id={trust.id}
-  class="trust-section relative isolate overflow-hidden py-24 sm:py-28 lg:py-32"
-  data-trust-section
-  aria-labelledby="trust-titulo"
->
-  <!-- Fondo tecnológico (degradados radiales: sin blur pesado) -->
-  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
-    <div class="trust-grid absolute inset-0"></div>
-
-    <div class="trust-orb trust-orb-one absolute -left-48 -top-48 size-[650px] rounded-full"></div>
-    <div class="trust-orb trust-orb-two absolute -right-56 top-1/4 size-[650px] rounded-full"></div>
-    <div class="trust-orb trust-orb-three absolute -bottom-64 left-1/4 size-[550px] rounded-full"></div>
-
-    <div class="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/40 to-transparent"></div>
-    <div class="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-indigo-400/30 to-transparent"></div>
-
-    <div class="trust-light absolute left-1/2 top-0 h-[500px] w-[900px] -translate-x-1/2"></div>
-  </div>
-
-  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-
-    <!-- ENCABEZADO -->
-    <header class="trust-reveal mx-auto mb-14 max-w-4xl text-center sm:mb-16 lg:mb-20">
-
-      <div class="trust-glass mb-6 inline-flex items-center gap-3 rounded-full border border-sky-400/30 bg-[#0d2347]/90 px-5 py-2.5">
-        <span class="relative flex size-2" aria-hidden="true">
-          <span class="trust-ping absolute inline-flex size-full rounded-full bg-sky-400 opacity-70"></span>
-          <span class="relative inline-flex size-2 rounded-full bg-sky-400"></span>
-        </span>
-
-        <span class="text-[11px] font-extrabold tracking-[0.22em] text-sky-200 uppercase">
-          RESPALDO Y CONFIANZA
-        </span>
-      </div>
-
-      <h2 id="trust-titulo" class="text-3xl leading-[1.12] font-extrabold tracking-[-0.045em] text-white sm:text-4xl md:text-5xl lg:text-[3.8rem]">
-        Tecnología con
-        <span class="trust-title-gradient mt-2 block">
-          respaldo real.
-        </span>
-      </h2>
-
-      <p class="mx-auto mt-6 max-w-2xl text-base leading-8 text-slate-300 sm:text-lg">
-        Detrás de nuestras soluciones existe una empresa peruana comprometida con el desarrollo tecnológico, la transparencia y el acompañamiento de sus clientes.
-      </p>
-
-      <div class="mx-auto mt-8 flex items-center justify-center gap-2" aria-hidden="true">
-        <span class="h-[3px] w-8 rounded-full bg-sky-400"></span>
-        <span class="h-[3px] w-14 rounded-full bg-gradient-to-r from-sky-400 to-violet-500"></span>
-        <span class="h-[3px] w-8 rounded-full bg-violet-500"></span>
-      </div>
+<section id={trust.id} class="trust" data-trust aria-labelledby="trust-titulo">
+  <div class="wrap">
+    <header class="head rv">
+      <p class="tag">Respaldo y confianza</p>
+      <h2 id="trust-titulo">Tecnología con <span>respaldo real.</span></h2>
+      <p>Detrás de SpiraGrados hay una empresa peruana comprometida con la transparencia y el acompañamiento a su universidad.</p>
     </header>
 
-    <!-- PANEL PRINCIPAL -->
-    <div class="trust-reveal trust-main-shell relative rounded-[2rem] p-[1px] sm:rounded-[2.5rem]">
-
-      <div class="trust-main relative overflow-hidden rounded-[2rem] sm:rounded-[2.5rem]">
-
-        <!-- Luces interiores -->
-        <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div class="trust-main-grid absolute inset-0"></div>
-          <div class="trust-main-glow absolute -right-40 -top-40 size-[550px] rounded-full"></div>
-          <div class="trust-main-glow-two absolute -bottom-48 left-0 size-[500px] rounded-full"></div>
-          <div class="absolute left-1/2 top-0 h-px w-3/4 -translate-x-1/2 bg-gradient-to-r from-transparent via-sky-300/40 to-transparent"></div>
-        </div>
-
-        <div class="relative grid items-center lg:grid-cols-2">
-
-          <!-- INFORMACIÓN DE LA EMPRESA -->
-          <div class="trust-company relative z-10 p-7 sm:p-12 lg:p-14 xl:p-16">
-
-            <div class="relative mb-8 flex size-[4.5rem] items-center justify-center rounded-2xl border border-sky-300/25 bg-gradient-to-br from-sky-400/20 to-indigo-500/10" aria-hidden="true">
-              <Icon name="lucide:landmark" class="relative z-10 size-9 text-sky-200" aria-hidden="true" />
+    <div class="panel rv">
+      <div class="info">
+        <p class="legal">Nuestra empresa</p>
+        <h3>SPIRA TECH <small>S.A.C.S.</small></h3>
+        <p class="text">Desarrollamos software, automatización e inteligencia artificial para convertir ideas en soluciones digitales.</p>
+        <dl>
+          {data.map((d) => (
+            <div class="row">
+              <Icon name={d.icon} aria-hidden="true" />
+              <div><dt>{d.label}</dt><dd>{d.value}</dd></div>
             </div>
+          ))}
+        </dl>
+        <a class="cta" href={site.contact.whatsappLink} target="_blank" rel="noopener noreferrer">
+          Escríbanos por WhatsApp <span class="sr">(se abre en una pestaña nueva)</span>
+          <Icon name="lucide:arrow-up-right" aria-hidden="true" />
+        </a>
+      </div>
 
-            <p class="mb-3 text-[11px] font-extrabold tracking-[0.23em] text-sky-200 uppercase">
-              NUESTRA EMPRESA
-            </p>
-
-            <h3 class="text-3xl leading-tight font-extrabold tracking-tight text-white sm:text-4xl lg:text-[2.8rem]">
-              SPIRA TECH
-              <span class="mt-1 block text-xl font-bold text-sky-200 sm:text-2xl">
-                S.A.C.S.
-              </span>
-            </h3>
-
-            <p class="mt-6 max-w-md text-sm leading-7 text-slate-300 sm:text-base">
-              Una empresa peruana de tecnología que desarrolla software, automatización e inteligencia artificial para convertir ideas en soluciones digitales.
-            </p>
-
-            <!-- DATOS -->
-            <div class="mt-9 space-y-3">
-
-              <div class="trust-info-row flex items-center gap-4 rounded-2xl border border-white/[0.14] bg-white/[0.05] p-4">
-                <div class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/10" aria-hidden="true">
-                  <Icon name="lucide:badge-check" class="size-5 text-sky-200" aria-hidden="true" />
-                </div>
-
-                <div class="min-w-0">
-                  <p class="text-[10px] font-extrabold tracking-[0.17em] text-slate-300 uppercase sm:text-[11px]">
-                    REGISTRO ÚNICO DE CONTRIBUYENTES
-                  </p>
-                  <p class="mt-1.5 text-sm font-bold text-white">
-                    RUC: {site.contact.ruc}
-                  </p>
-                </div>
-
-                <Icon name="lucide:check-circle-2" class="ml-auto size-4 shrink-0 text-sky-300" aria-hidden="true" />
-              </div>
-
-              <div class="trust-info-row flex items-center gap-4 rounded-2xl border border-white/[0.14] bg-white/[0.05] p-4">
-                <div class="flex size-11 shrink-0 items-center justify-center rounded-xl border border-violet-400/20 bg-violet-400/10" aria-hidden="true">
-                  <Icon name="lucide:map-pin" class="size-5 text-violet-200" aria-hidden="true" />
-                </div>
-
-                <div class="min-w-0">
-                  <p class="text-[10px] font-extrabold tracking-[0.17em] text-slate-300 uppercase sm:text-[11px]">
-                    UBICACIÓN
-                  </p>
-                  <p class="mt-1.5 text-sm font-bold text-white">
-                    Ayacucho, Perú
-                  </p>
-                  <p class="mt-1 text-xs leading-relaxed text-slate-300">
-                    {site.contact.address}
-                  </p>
-                </div>
-
-                <Icon name="lucide:map" class="ml-auto size-4 shrink-0 text-violet-200" aria-hidden="true" />
-              </div>
-
-            </div>
-
-            <!-- CTA -->
-            <a
-              href={site.contact.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="trust-cta mt-9 inline-flex items-center gap-3 rounded-xl bg-gradient-to-r from-sky-600 via-blue-600 to-indigo-600 px-6 py-4 text-sm font-bold text-white shadow-[0_12px_35px_rgba(37,99,235,0.25)]"
-            >
-              Conoce nuestra empresa
-              <span class="sr-only">(se abre en una pestaña nueva)</span>
-              <Icon name="lucide:arrow-up-right" class="size-5" aria-hidden="true" />
-            </a>
-
+      <figure class="visual">
+        <div class="stage">
+          <div class="orbit" aria-hidden="true">
+            <span><Icon name="lucide:graduation-cap" /></span>
+            <span><Icon name="lucide:file-check" /></span>
+            <span><Icon name="lucide:shield-check" /></span>
           </div>
-
-          <!-- IMAGEN TECNOLÓGICA -->
-          <div class="trust-visual relative flex min-h-[420px] items-center justify-center overflow-hidden px-5 py-12 sm:min-h-[550px] lg:min-h-[650px]">
-
-            <!-- Aros -->
-            <div class="trust-orbit trust-orbit-outer absolute left-1/2 top-1/2 size-[350px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-sky-400/20 sm:size-[480px] lg:size-[540px]" aria-hidden="true"></div>
-            <div class="trust-orbit trust-orbit-inner absolute left-1/2 top-1/2 size-[275px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-indigo-400/25 sm:size-[375px] lg:size-[420px]" aria-hidden="true"></div>
-
-            <div class="trust-center-glow absolute left-1/2 top-1/2 size-[300px] -translate-x-1/2 -translate-y-1/2 rounded-full sm:size-[420px]" aria-hidden="true"></div>
-
-            <!-- Partículas -->
-            <div class="trust-particle absolute left-[19%] top-[25%] size-2 rounded-full bg-sky-300" aria-hidden="true"></div>
-            <div class="trust-particle trust-particle-two absolute right-[20%] top-[30%] size-1.5 rounded-full bg-violet-300" aria-hidden="true"></div>
-            <div class="trust-particle trust-particle-three absolute bottom-[23%] left-[27%] size-2 rounded-full bg-blue-300" aria-hidden="true"></div>
-
-            <!-- Imagen -->
-            <div class="trust-image-wrap relative z-10 flex w-full items-center justify-center">
-              <img
-                src={trustImage}
-                alt="Inteligencia artificial y tecnología de Spira Tech"
-                width="900"
-                height="700"
-                class="trust-image h-[340px] w-full object-contain sm:h-[460px] lg:h-[510px]"
-                loading="lazy"
-                decoding="async"
-              />
-            </div>
-
-            <!-- Etiqueta flotante superior -->
-            <div class="trust-float trust-float-top trust-glass absolute right-4 top-7 z-20 rounded-2xl border border-sky-300/25 bg-[#101d39]/95 px-4 py-3 sm:right-8 sm:top-10">
-              <div class="flex items-center gap-2.5">
-                <span class="flex size-8 items-center justify-center rounded-lg bg-sky-400/15" aria-hidden="true">
-                  <Icon name="lucide:shield-check" class="size-4 text-sky-200" aria-hidden="true" />
-                </span>
-                <div>
-                  <p class="text-xs font-bold text-white">Empresa peruana</p>
-                  <p class="mt-0.5 text-[11px] text-slate-300">Tecnología e innovación</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Etiqueta flotante inferior -->
-            <div class="trust-float trust-float-bottom trust-glass absolute bottom-8 left-3 z-20 rounded-2xl border border-white/15 bg-[#101d39]/95 p-4 sm:bottom-14 sm:left-8">
-              <div class="flex items-center gap-3">
-                <div class="flex size-11 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-violet-600" aria-hidden="true">
-                  <Icon name="lucide:brain-circuit" class="size-5 text-white" aria-hidden="true" />
-                </div>
-
-                <div>
-                  <p class="text-sm font-bold text-white">Innovación digital</p>
-                  <p class="mt-1 text-[11px] text-slate-300 sm:text-xs">
-                    Software + IA + Automatización
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Etiqueta lateral -->
-            <div class="trust-side-label trust-glass absolute bottom-8 right-3 z-20 hidden items-center gap-2 rounded-xl border border-white/15 bg-[#101d39]/95 px-3 py-2 sm:flex">
-              <span class="size-1.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
-              <span class="text-[11px] font-semibold text-slate-200">Desarrollo tecnológico</span>
-            </div>
-
-          </div>
+          <img src={image} alt="Inteligencia artificial y tecnología de Spira Tech" width="900" height="700" loading="lazy" decoding="async" />
         </div>
+        <figcaption><strong>Innovación digital</strong>Software, IA y automatización</figcaption>
+      </figure>
 
-        <!-- FRANJA INFERIOR -->
-        <div class="relative z-10 border-t border-white/[0.12] bg-white/[0.03] px-7 py-6 sm:px-12">
-
-          <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-center">
-
-            <div>
-              <p class="text-sm font-bold text-white sm:text-base">
-                Compromiso, tecnología y confianza.
-              </p>
-              <p class="mt-1.5 text-xs leading-relaxed text-slate-300">
-                Soluciones digitales desarrolladas para crecer contigo.
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-x-6 gap-y-3">
-              <span class="flex items-center gap-2 text-xs font-semibold text-slate-200">
-                <Icon name="lucide:check-circle-2" class="size-4 text-sky-300" aria-hidden="true" />
-                Empresa formal
-              </span>
-
-              <span class="flex items-center gap-2 text-xs font-semibold text-slate-200">
-                <Icon name="lucide:check-circle-2" class="size-4 text-sky-300" aria-hidden="true" />
-                Atención personalizada
-              </span>
-            </div>
-
-          </div>
-        </div>
-
+      <div class="promise">
+        <p><strong>Compromiso, tecnología y confianza.</strong> Soluciones digitales para crecer con usted.</p>
+        <ul>
+          {['Empresa formal', 'Atención personalizada', 'Desarrollo tecnológico'].map((t) => (
+            <li><Icon name="lucide:check-circle-2" aria-hidden="true" />{t}</li>
+          ))}
+        </ul>
       </div>
     </div>
 
-    <!-- TARJETAS DE CONFIANZA -->
-    <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-
-      {trustItems.map((item, i) => (
-        <article
-          class="trust-card"
-          style={`--card-delay: ${i * 120}ms`}
-          aria-labelledby={`trust-card-${i + 1}`}
-        >
-          <div class="trust-card-body group relative isolate h-full overflow-hidden rounded-2xl border border-white/[0.14] bg-gradient-to-br from-white/[0.08] to-white/[0.03] p-6">
-
-            <div class="trust-card-glow pointer-events-none absolute -right-14 -top-14 -z-10 size-44 rounded-full" aria-hidden="true"></div>
-
-            <div class="mb-6 flex items-center justify-between">
-              <div class="trust-card-icon flex size-12 items-center justify-center rounded-xl border border-sky-400/20 bg-gradient-to-br from-sky-400/15 to-indigo-500/10 text-sky-200" aria-hidden="true">
-                <Icon name={item.icon} class="size-5" aria-hidden="true" />
-              </div>
-
-              <span class="trust-card-number text-xs font-extrabold tracking-[0.16em] text-slate-400" aria-hidden="true">
-                {item.number}
-              </span>
-            </div>
-
-            <h3 id={`trust-card-${i + 1}`} class="trust-card-title text-base font-bold text-white">
-              {item.title}
-            </h3>
-
-            <p class="mt-3 text-[13px] leading-6 text-slate-300">
-              {item.text}
-            </p>
-
-            <div class="trust-card-line absolute bottom-0 left-0 h-[2px] w-full origin-left scale-x-0 bg-gradient-to-r from-sky-400 via-blue-500 to-violet-500" aria-hidden="true"></div>
-          </div>
+    <div class="cards">
+      {trust.items.map((item, i) => (
+        <article class="card rv" style={`--d:${i * 90}ms`}>
+          <span class="icon"><Icon name={`lucide:${icons[i] ?? 'check-circle'}`} aria-hidden="true" /></span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
         </article>
       ))}
-
     </div>
-
   </div>
 </section>
 
 <style>
-  /* =========================================
-     FONDO Y ESTILOS BASE
-  ========================================= */
+  .trust { --ink:#0f1e3d; --blue:#0f6ad8; --indigo:#4f46e5; --soft:#3d4b75; --grad:linear-gradient(100deg,var(--blue),var(--indigo)); position:relative; isolation:isolate; overflow:hidden; padding:72px 0; color:var(--ink); background:radial-gradient(circle at 5% 25%,rgba(34,184,240,.22),transparent 30%),radial-gradient(circle at 95% 60%,rgba(99,102,241,.24),transparent 32%),linear-gradient(#f7f9ff,#eaf0ff 60%,#f7f9ff); }
+  .trust * { box-sizing:border-box; }
+  h2, h3, p, dl, dd, ul, figure { margin:0; padding:0; }
+  ul { list-style:none; }
+  .trust :global(svg) { width:20px; height:20px; flex-shrink:0; }
+  .wrap { max-width:1180px; margin:auto; padding:0 20px; }
 
-  .trust-section {
-    background:
-      radial-gradient(ellipse at 50% 0%, rgba(30, 64, 140, 0.35), transparent 55%),
-      linear-gradient(180deg, #071329 0%, #0a1a38 50%, #071329 100%);
-    color: #f8faff;
+  .head { max-width:760px; margin:0 auto 40px; text-align:center; }
+  .tag { display:inline-block; padding:8px 17px; border-radius:40px; background:var(--grad); color:#fff; font-size:13px; font-weight:800; }
+  h2 { margin-top:14px; font-size:clamp(30px,4.4vw,52px); font-weight:800; line-height:1.12; letter-spacing:-.035em; }
+  h2 span { display:block; color:var(--indigo); }
+  .head > p:last-child { margin-top:14px; color:var(--soft); font-size:17px; line-height:1.7; }
+
+  .panel { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); overflow:hidden; border:3px solid transparent; border-radius:30px; background:linear-gradient(#fff,#fff) padding-box,linear-gradient(120deg,#22b8f0,#2563eb,#8b5cf6,#22b8f0) border-box; background-size:100% 100%,300% 100%; box-shadow:0 30px 60px -28px rgba(79,70,229,.55); }
+  .info { padding:44px; }
+  .legal { color:var(--indigo); font-size:13px; font-weight:800; }
+  .info h3 { margin-top:6px; font-size:clamp(30px,3.4vw,42px); font-weight:800; line-height:1.1; }
+  .info small { display:block; color:var(--blue); font-size:20px; }
+  .text { margin-top:16px; color:var(--soft); line-height:1.7; }
+  dl { display:grid; gap:10px; margin-top:24px; }
+  .row { display:flex; align-items:center; gap:14px; padding:14px 16px; border:1px solid #c7d2fe; border-radius:16px; background:#eef2ff; color:var(--indigo); transition:translate .25s; }
+  dt { color:var(--soft); font-size:12px; }
+  dd { color:var(--ink); font-size:14px; font-weight:700; line-height:1.5; overflow-wrap:anywhere; }
+  .cta { display:inline-flex; align-items:center; justify-content:center; gap:10px; min-height:52px; margin-top:26px; padding:12px 24px; border-radius:14px; background:var(--grad); color:#fff; font-weight:800; text-decoration:none; transition:translate .25s; }
+  .cta:focus-visible { outline:3px solid #22b8f0; outline-offset:3px; }
+  .sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+
+  .visual { display:flex; flex-direction:column; justify-content:center; gap:24px; margin:12px; padding:24px; overflow:hidden; border-radius:22px; background:linear-gradient(145deg,#e0f6ff,#e6ecff 50%,#f0e7ff); }
+  .stage { position:relative; padding:24px 0; }
+  .visual img { position:relative; display:block; width:100%; height:clamp(260px,34vw,420px); object-fit:contain; filter:drop-shadow(0 22px 24px rgba(79,70,229,.3)); }
+
+  /* Orbit más grande y con iconos un poco más grandes */
+  .orbit { position:absolute; z-index:1; top:50%; left:50%; width:min(390px,86%); aspect-ratio:1; translate:-50% -50%; border:2px dashed rgba(79,70,229,.4); border-radius:50%; pointer-events:none; }
+  .orbit span { position:absolute; display:grid; place-items:center; width:54px; height:54px; border-radius:50%; background:#fff; color:var(--indigo); box-shadow:0 10px 22px rgba(79,70,229,.3); }
+  .orbit span :global(svg) { width:24px; height:24px; }
+  .orbit span:nth-child(1) { top:-27px; left:calc(50% - 27px); }
+  .orbit span:nth-child(2) { bottom:11%; left:-9px; }
+  .orbit span:nth-child(3) { bottom:11%; right:-9px; }
+
+  figcaption { padding:14px 18px; border-radius:16px; background:#fff; color:var(--soft); font-size:13px; box-shadow:0 14px 28px -12px rgba(79,70,229,.45); }
+  figcaption strong { display:block; color:var(--ink); font-size:15px; }
+
+  .promise { grid-column:1/-1; display:flex; flex-wrap:wrap; justify-content:space-between; gap:16px; padding:22px 44px; background:var(--grad); color:#fff; font-size:14px; }
+  .promise ul { display:flex; flex-wrap:wrap; gap:10px 22px; font-weight:700; }
+  .promise li { display:flex; align-items:center; gap:8px; }
+
+  .cards { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px; margin-top:24px; }
+  .card { --c:#0369a1; padding:22px; border:1px solid color-mix(in srgb,var(--c) 30%,#fff); border-top:4px solid var(--c); border-radius:20px; background:linear-gradient(160deg,color-mix(in srgb,var(--c) 11%,#fff),#fff 65%); box-shadow:0 16px 32px -18px rgba(79,70,229,.5); }
+  .card:nth-child(2) { --c:#2563eb; }
+  .card:nth-child(3) { --c:#4f46e5; }
+  .card:nth-child(4) { --c:#7c3aed; }
+  .card:nth-child(5) { --c:#0f766e; }
+  .icon { display:grid; place-items:center; width:46px; height:46px; border-radius:14px; background:var(--c); color:#fff; transition:rotate .3s, scale .3s; }
+  .card h3 { margin-top:16px; font-size:16px; font-weight:800; }
+  .card p { margin-top:8px; color:var(--soft); font-size:13.5px; line-height:1.65; }
+
+  @media (hover:hover) {
+    .row:hover { translate:6px 0; }
+    .cta:hover { translate:0 -3px; }
+    .card:hover .icon { rotate:-6deg; scale:1.12; }
   }
 
-  .trust-grid {
-    opacity: 0.16;
-    background-image:
-      linear-gradient(rgba(115, 157, 224, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(115, 157, 224, 0.1) 1px, transparent 1px);
-    background-size: 55px 55px;
-    mask-image: linear-gradient(to bottom, transparent, black 20%, black 80%, transparent);
+  /* Entrada al hacer scroll (la clase la pone el script) */
+  .trust:global(.motion) .rv { opacity:0; translate:0 44px; transition:opacity .7s ease var(--d,0ms), translate .9s cubic-bezier(.16,1,.3,1) var(--d,0ms); }
+  .trust:global(.motion) .rv:global(.in) { opacity:1; translate:none; }
+
+  /* ===== Animaciones continuas =====
+     Solo corren cuando el bloque está en pantalla (.live) → ahorro real de CPU */
+  .trust:global(.live) .panel { animation:border 7s linear infinite; }
+  .trust:global(.live) .orbit { animation:spin 18s linear infinite; }
+  .trust:global(.live) .orbit span { animation:spin 18s linear infinite reverse; }
+  .trust:global(.live) .visual img { animation:float 6s ease-in-out infinite; }
+  .trust:global(.live) figcaption { animation:float 5s ease-in-out -2s infinite; }
+  .trust:global(.live) h2 span { width:fit-content; margin-inline:auto; background:linear-gradient(90deg,#2563eb,#22b8f0,#8b5cf6,#2563eb); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:flow 6s linear infinite; }
+
+  @keyframes flow { to { background-position:-300% 0; } }
+  @keyframes border { to { background-position:0 0,-300% 0; } }
+  @keyframes spin { to { rotate:360deg; } }
+  @keyframes float { 50% { transform:translateY(-10px); } }
+
+  /* motion=lite: el giro y los repaints se apagan; queda solo la flotación suave */
+  .trust[data-motion="lite"] .orbit,
+  .trust[data-motion="lite"] .orbit span,
+  .trust[data-motion="lite"] .panel,
+  .trust[data-motion="lite"] h2 span { animation:none; }
+
+  /* motion=off: sin animaciones ni transiciones */
+  .trust[data-motion="off"] *,
+  .trust[data-motion="off"] *::before,
+  .trust[data-motion="off"] *::after { animation:none !important; transition:none !important; }
+  .trust[data-motion="off"] .rv { opacity:1 !important; translate:none !important; }
+
+  @media (max-width:1023px) {
+    .panel { grid-template-columns:minmax(0,1fr); }
+    .cards { grid-template-columns:repeat(2,minmax(0,1fr)); }
   }
-
-  /* Luces: degradado radial en lugar de blur gigante */
-  .trust-orb-one { background: radial-gradient(circle, rgba(37, 99, 235, 0.28), transparent 68%); }
-  .trust-orb-two { background: radial-gradient(circle, rgba(99, 72, 255, 0.24), transparent 68%); }
-  .trust-orb-three { background: radial-gradient(circle, rgba(14, 165, 233, 0.2), transparent 68%); }
-
-  .trust-light {
-    background: radial-gradient(ellipse at 50% 0%, rgba(56, 189, 248, 0.16), transparent 65%);
+  @media (max-width:600px) {
+    .trust { padding:52px 0; }
+    .wrap { padding:0 14px; }
+    .info { padding:24px 18px; }
+    .visual { margin:8px; padding:16px; }
+    .promise { padding:20px 18px; }
+    .cards { grid-template-columns:minmax(0,1fr); }
+    .cta { width:100%; }
+    .orbit { width:min(300px,92%); }
+    .orbit span { width:46px; height:46px; }
+    .orbit span :global(svg) { width:22px; height:22px; }
+    .orbit span:nth-child(1) { top:-23px; left:calc(50% - 23px); }
+    .orbit span:nth-child(2) { bottom:9%; left:-7px; }
+    .orbit span:nth-child(3) { bottom:9%; right:-7px; }
   }
-
-  .trust-title-gradient {
-    background: linear-gradient(100deg, #61b3ff, #80a6ff 48%, #b19aff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .trust-main-shell {
-    background: linear-gradient(
-      135deg,
-      rgba(56, 189, 248, 0.6),
-      rgba(99, 102, 241, 0.4) 48%,
-      rgba(167, 139, 250, 0.55)
-    );
-    box-shadow: 0 35px 90px -35px rgba(0, 0, 0, 0.6);
-  }
-
-  .trust-main {
-    background:
-      radial-gradient(ellipse at 10% 15%, rgba(14, 165, 233, 0.1), transparent 38%),
-      radial-gradient(ellipse at 95% 90%, rgba(99, 102, 241, 0.12), transparent 42%),
-      linear-gradient(145deg, #0b1934 0%, #0a1730 50%, #101c3b 100%);
-  }
-
-  .trust-main-grid {
-    opacity: 0.14;
-    background-image:
-      linear-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.15) 1px, transparent 1px);
-    background-size: 38px 38px;
-    mask-image: linear-gradient(to bottom, black, transparent 85%);
-  }
-
-  .trust-main-glow { background: radial-gradient(circle, rgba(124, 58, 237, 0.24), transparent 68%); }
-  .trust-main-glow-two { background: radial-gradient(circle, rgba(14, 165, 233, 0.2), transparent 68%); }
-  .trust-center-glow { background: radial-gradient(circle, rgba(59, 130, 246, 0.28), transparent 65%); }
-
-  /* Cristal esmerilado: solo PC */
-  .trust-glass { backdrop-filter: none; }
-  .trust-section[data-motion="full"] .trust-glass { backdrop-filter: blur(14px); }
-
-  /* Sombra de la imagen: solo PC */
-  .trust-section[data-motion="full"] .trust-image {
-    filter: drop-shadow(0 0 40px rgba(56, 189, 248, 0.25));
-  }
-
-  /* Destellos de partículas: sin sombras de brillo en lite */
-  .trust-particle { opacity: 0.8; }
-  .trust-section[data-motion="full"] .trust-particle { box-shadow: 0 0 15px currentColor; }
-
-  /* =========================================
-     BOTÓN
-  ========================================= */
-
-  .trust-cta { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-
-  .trust-cta:focus-visible {
-    outline: 3px solid #7dd3fc;
-    outline-offset: 4px;
-  }
-
-  /* =========================================
-     TARJETAS
-  ========================================= */
-
-  .trust-card-body {
-    transition: transform 0.4s ease, border-color 0.3s ease, box-shadow 0.4s ease;
-  }
-
-  .trust-card-glow {
-    background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 68%);
-    opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .trust-card-icon { transition: transform 0.4s ease, color 0.3s ease, border-color 0.3s ease; }
-  .trust-card-title { transition: color 0.3s ease; }
-  .trust-card-number { transition: color 0.3s ease; }
-  .trust-card-line { transition: transform 0.45s ease; }
-
-  /* Hover: solo con mouse */
-  @media (hover: hover) and (pointer: fine) {
-    .trust-card-body:hover {
-      transform: translateY(-8px);
-      border-color: rgba(56, 189, 248, 0.45);
-      box-shadow: 0 20px 45px rgba(37, 99, 235, 0.16);
-    }
-    .trust-card-body:hover .trust-card-glow { opacity: 1; }
-    .trust-card-body:hover .trust-card-icon { transform: scale(1.1) rotate(3deg); border-color: rgba(125, 211, 252, 0.4); color: #fff; }
-    .trust-card-body:hover .trust-card-title { color: #e0f2fe; }
-    .trust-card-body:hover .trust-card-number { color: #7dd3fc; }
-    .trust-card-body:hover .trust-card-line { transform: scaleX(1); }
-
-    .trust-info-row { transition: border-color 0.3s ease, background-color 0.3s ease; }
-    .trust-info-row:hover { border-color: rgba(56, 189, 248, 0.4); background-color: rgba(56, 189, 248, 0.08); }
-
-    .trust-cta:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 45px rgba(56, 189, 248, 0.35);
-    }
-  }
-
-  /* =========================================
-     ANIMACIONES CONTINUAS (solo PC, solo si la sección se ve)
-  ========================================= */
-
-  .trust-ping { display: none; }
-  .trust-section[data-motion="full"] .trust-ping {
-    display: inline-flex;
-    animation: trust-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
-  }
-
-  @keyframes trust-ping {
-    75%, 100% { transform: scale(2); opacity: 0; }
-  }
-
-  @keyframes trust-breathe {
-    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.7; }
-    50% { transform: translate(-50%, -50%) scale(1.04); opacity: 1; }
-  }
-
-  @keyframes trust-float {
-    0%, 100% { transform: translate3d(0, 0, 0); }
-    50% { transform: translate3d(0, -9px, 0); }
-  }
-
-  @keyframes trust-twinkle {
-    0%, 100% { opacity: 0.35; }
-    50% { opacity: 1; }
-  }
-
-  /* lite: solo un parpadeo suave de partículas (opacidad) */
-  .trust-section[data-motion="lite"] .trust-particle { animation: trust-twinkle 3.6s ease-in-out infinite; }
-  .trust-section[data-motion="lite"] .trust-particle-two { animation-delay: -1.2s; }
-  .trust-section[data-motion="lite"] .trust-particle-three { animation-delay: -2.4s; }
-
-  /* full: aros, flotación de etiquetas e imagen, partículas */
-  .trust-section[data-motion="full"] .trust-orbit-outer { animation: trust-breathe 7s ease-in-out infinite; }
-  .trust-section[data-motion="full"] .trust-orbit-inner { animation: trust-breathe 5.5s ease-in-out infinite reverse; }
-  .trust-section[data-motion="full"] .trust-image { animation: trust-float 8s ease-in-out infinite; }
-  .trust-section[data-motion="full"] .trust-float-top { animation: trust-float 6s ease-in-out infinite; }
-  .trust-section[data-motion="full"] .trust-float-bottom { animation: trust-float 7s ease-in-out -2s infinite; }
-  .trust-section[data-motion="full"] .trust-particle { animation: trust-float 5s ease-in-out infinite, trust-twinkle 3.6s ease-in-out infinite; }
-  .trust-section[data-motion="full"] .trust-particle-two { animation-delay: -1.5s, -1.2s; }
-  .trust-section[data-motion="full"] .trust-particle-three { animation-delay: -3s, -2.4s; }
-
-  /* Se pausan cuando la sección no se ve */
-  .trust-section:not(.is-live) *,
-  .trust-section:not(.is-live) *::before {
-    animation-play-state: paused !important;
-  }
-
-  /* =========================================
-     ENTRADA AL HACER SCROLL
-     lite = fundido + subida corta, una sola vez
-     full = desenfoque de arriba hacia abajo, se repite
-  ========================================= */
-
-  /* lite */
-  .trust-section[data-motion="lite"].motion-ready .trust-reveal:not(.is-in-view),
-  .trust-section[data-motion="lite"].motion-ready .trust-card:not(.is-in-view) {
-    opacity: 0;
-    transform: translate3d(0, 18px, 0);
-  }
-
-  .trust-section[data-motion="lite"].motion-ready .trust-reveal,
-  .trust-section[data-motion="lite"].motion-ready .trust-card {
-    transition: opacity 0.5s ease, transform 0.55s ease-out;
-  }
-
-  .trust-section[data-motion="lite"].motion-ready .trust-card {
-    transition-delay: calc(var(--card-delay, 0ms) / 2);
-  }
-
-  /* full */
-  .trust-section[data-motion="full"].motion-ready .trust-reveal:not(.is-in-view),
-  .trust-section[data-motion="full"].motion-ready .trust-card:not(.is-in-view) {
-    opacity: 0;
-    transform: translate3d(0, -38px, 0) scale(0.985);
-    filter: blur(7px);
-    will-change: opacity, transform, filter;
-  }
-
-  .trust-section[data-motion="full"].motion-ready .trust-reveal,
-  .trust-section[data-motion="full"].motion-ready .trust-card {
-    transition:
-      opacity 800ms ease,
-      transform 1000ms cubic-bezier(0.16, 1, 0.3, 1),
-      filter 850ms ease;
-  }
-
-  .trust-section[data-motion="full"].motion-ready .trust-card {
-    transition-delay: var(--card-delay, 0ms);
-  }
-
-  .trust-section.motion-ready .is-in-view {
-    opacity: 1;
-    transform: none;
-    filter: none;
-  }
-
-  /* =========================================
-     SIN MOVIMIENTO
-  ========================================= */
-
-  .trust-section[data-motion="off"] *,
-  .trust-section[data-motion="off"] *::before,
-  .trust-section[data-motion="off"] *::after {
-    animation: none !important;
-    transition: none !important;
-  }
-
-  .trust-section[data-motion="off"] .trust-reveal,
-  .trust-section[data-motion="off"] .trust-card {
-    opacity: 1 !important;
-    transform: none !important;
-    filter: none !important;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .trust-section *,
-    .trust-section *::before,
-    .trust-section *::after {
-      animation: none !important;
-      transition: none !important;
-    }
-
-    .trust-reveal,
-    .trust-card {
-      opacity: 1 !important;
-      transform: none !important;
-      filter: none !important;
-    }
+  @media (prefers-reduced-motion:reduce) {
+    .trust * { animation:none !important; transition:none !important; }
   }
 </style>
 
 <script>
-  type Level = 'full' | 'lite' | 'off';
+  type TrustRoot = HTMLElement & { _trustCleanup?: () => void };
 
-  /* Nivel de movimiento: usa el del <html> si existe; si no, lo calcula */
-  function detectLevel(): Level {
-    const fromRoot = document.documentElement.dataset.motion as Level | undefined;
-    if (fromRoot === 'full' || fromRoot === 'lite' || fromRoot === 'off') return fromRoot;
+  const initTrust = () => {
+    document.querySelectorAll<TrustRoot>('[data-trust]:not([data-ready])').forEach((root) => {
+      root.dataset.ready = '';
 
-    const nav = navigator as Navigator & {
-      deviceMemory?: number;
-      connection?: { saveData?: boolean };
-    };
-    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = !!nav.connection?.saveData;
-    const small = matchMedia('(max-width: 1024px)').matches;
-    const touch = matchMedia('(pointer: coarse)').matches;
-    const cores = navigator.hardwareConcurrency || 4;
-    const mem = nav.deviceMemory || 4;
+      const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
+      const off = matchMedia('(prefers-reduced-motion: reduce)').matches || nav.connection?.saveData === true;
 
-    if (reduce || saveData) return 'off';
-    if (small || touch || cores <= 4 || mem <= 4) return 'lite';
-    return 'full';
-  }
+      // ✅ Solo se considera "lite" en táctil real o equipos muy modestos.
+      // Antes incluía max-width:1024px y <=4 cores/RAM, y por eso en tu PC se apagaba el giro.
+      const lite =
+        matchMedia('(pointer: coarse)').matches ||
+        (nav.hardwareConcurrency ?? 8) <= 2 ||
+        (nav.deviceMemory ?? 8) <= 2;
 
-  /* Si una PC va lenta (~24 cuadros), baja sola a "lite" */
-  function watchPerformance(section: HTMLElement) {
-    if (section.dataset.motion !== 'full') return;
+      root.dataset.motion = off ? 'off' : lite ? 'lite' : 'full';
 
-    let frames = 0;
-    let last = 0;
-    let total = 0;
+      if (off || !('IntersectionObserver' in window)) return;
 
-    const tick = (now: number) => {
-      if (last) {
-        total += now - last;
-        frames++;
-      }
-      last = now;
+      root.classList.add('motion');
 
-      if (frames < 24) {
-        requestAnimationFrame(tick);
-        return;
-      }
-      if (total / frames > 34) section.dataset.motion = 'lite';
-    };
-
-    requestAnimationFrame(tick);
-  }
-
-  function initTrustSection() {
-    const sections = document.querySelectorAll<HTMLElement>('[data-trust-section]');
-
-    sections.forEach((el) => {
-      if (el.dataset.trustInitialized === 'true') return;
-      el.dataset.trustInitialized = 'true';
-
-      const level = detectLevel();
-      el.dataset.motion = level;
-
-      const revealElements = Array.from(
-        el.querySelectorAll<HTMLElement>('.trust-reveal, .trust-card')
-      );
-
-      if (level === 'off' || !('IntersectionObserver' in window)) {
-        revealElements.forEach((e) => e.classList.add('is-in-view'));
-        el.classList.add('is-live');
-        return;
-      }
-
-      el.classList.add('motion-ready');
-
-      const repeat = level === 'full';
-      let perfChecked = false;
-
-      /* ---------- Entrada al hacer scroll ---------- */
-
-      const observer = new IntersectionObserver(
+      const reveal = new IntersectionObserver(
         (entries) => {
-          entries.forEach((entry) => {
-            const target = entry.target as HTMLElement;
-
-            if (entry.isIntersecting) {
-              target.classList.add('is-in-view');
-              if (!repeat) observer.unobserve(target);
-            } else if (repeat) {
-              target.classList.remove('is-in-view');
-            }
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add('in');
+            else e.target.classList.remove('in');
           });
         },
-        { threshold: 0.12, rootMargin: '0px 0px -45px 0px' }
+        { threshold: 0.08, rootMargin: '0px 0px -8% 0px' }
       );
 
-      revealElements.forEach((e) => observer.observe(e));
-
-      /* ---------- Pausa de animaciones fuera de pantalla ---------- */
-
-      const liveObserver = new IntersectionObserver(
-        (entries) => {
-          const visible = entries.some((e) => e.isIntersecting);
-          el.classList.toggle('is-live', visible);
-
-          if (visible && !perfChecked) {
-            perfChecked = true;
-            watchPerformance(el);
-          }
-        },
+      const live = new IntersectionObserver(
+        ([e]) => root.classList.toggle('live', e.isIntersecting),
         { threshold: 0 }
       );
-      liveObserver.observe(el);
 
-      /* ---------- Cambio de preferencia de movimiento ---------- */
+      root.querySelectorAll('.rv').forEach((el) => reveal.observe(el));
+      live.observe(root);
 
-      matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', (event) => {
-        if (!event.matches) return;
-
-        observer.disconnect();
-        liveObserver.disconnect();
-
-        el.dataset.motion = 'off';
-        el.classList.remove('motion-ready');
-        revealElements.forEach((e) => e.classList.add('is-in-view'));
-      });
+      root._trustCleanup = () => {
+        reveal.disconnect();
+        live.disconnect();
+        root.classList.remove('motion', 'live', 'in');
+        delete root.dataset.ready;
+      };
     });
-  }
+  };
 
-  document.addEventListener('astro:page-load', initTrustSection);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initTrustSection, { once: true });
-  } else {
-    initTrustSection();
-  }
+  initTrust();
+  document.addEventListener('astro:page-load', initTrust);
+  document.addEventListener('astro:before-swap', () => {
+    document.querySelectorAll<TrustRoot>('[data-trust]').forEach((root) => root._trustCleanup?.());
+  });
 </script>
